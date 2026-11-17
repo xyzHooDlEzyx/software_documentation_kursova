@@ -1,8 +1,8 @@
 """Management command to idempotently seed the shared fitness catalog.
 
 Seeds:
-- 10 exercises (strength, cardio, yoga, verified C2024 codes and 1 null-MET)
-- 6 workouts (with valid compositions and parameters per BR-002)
+- 10 exercises (strength, cardio, yoga, with verified Compendium 2024 MET data)
+- 6 workouts (valid compositions, parameters, and fallback MET data per BR-002/013)
 - 6 published program templates (3 paired sets for Phase 4 strategies per BR-003)
 """
 
@@ -44,7 +44,8 @@ class Command(BaseCommand):
                 "met_activity_code": "02052",
                 "met_reference_version": "Compendium 2024",
                 "met_activity_description": (
-                    "resistance training, squats, vigorous effort"
+                    "Resistance (weight) training, squats, deadlift, slow or "
+                    "explosive effort"
                 ),
             },
             {
@@ -53,11 +54,12 @@ class Command(BaseCommand):
                 "description": (
                     "Класичний жим штанги на горизонтальній лаві для грудей."
                 ),
-                "met_value": Decimal("6.00"),
+                "met_value": Decimal("3.50"),
                 "met_activity_code": "02054",
                 "met_reference_version": "Compendium 2024",
                 "met_activity_description": (
-                    "resistance training, power lifting, vigorous effort"
+                    "Resistance (weight) training, multiple exercises, 8-15 reps at "
+                    "varied resistance"
                 ),
             },
             {
@@ -66,11 +68,12 @@ class Command(BaseCommand):
                 "description": (
                     "Фундаментальна вправа для розвитку заднього ланцюга м'язів."
                 ),
-                "met_value": Decimal("6.00"),
-                "met_activity_code": "02054",
+                "met_value": Decimal("5.00"),
+                "met_activity_code": "02052",
                 "met_reference_version": "Compendium 2024",
                 "met_activity_description": (
-                    "resistance training, power lifting, vigorous effort"
+                    "Resistance (weight) training, squats, deadlift, slow or "
+                    "explosive effort"
                 ),
             },
             {
@@ -79,10 +82,13 @@ class Command(BaseCommand):
                 "description": (
                     "Вправа з власною вагою на перекладині для м'язів спини."
                 ),
-                "met_value": Decimal("8.00"),
+                "met_value": Decimal("3.80"),
                 "met_activity_code": "02022",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": "calisthenics, vigorous effort",
+                "met_activity_description": (
+                    "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), "
+                    "moderate effort"
+                ),
             },
             # Cardio exercises
             {
@@ -91,10 +97,10 @@ class Command(BaseCommand):
                 "description": (
                     "Рівномірний біг середньої інтенсивності для витривалості."
                 ),
-                "met_value": Decimal("9.80"),
-                "met_activity_code": "12020",
+                "met_value": Decimal("8.50"),
+                "met_activity_code": "12030",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": "running, 6 mph (10 min/mile)",
+                "met_activity_description": "Running, 5.0 to 5.2 mph (12 min/mile)",
                 "tracks_distance": True,
             },
             {
@@ -104,9 +110,7 @@ class Command(BaseCommand):
                 "met_value": Decimal("6.80"),
                 "met_activity_code": "01200",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": (
-                    "bicycling, stationary, moderate to vigorous effort"
-                ),
+                "met_activity_description": "Bicycling, stationary, general",
                 "tracks_distance": True,
             },
             {
@@ -115,10 +119,13 @@ class Command(BaseCommand):
                 "description": (
                     "Високоінтенсивні кардіо-стрибки для координації та витривалості."
                 ),
-                "met_value": Decimal("12.30"),
-                "met_activity_code": "02024",
+                "met_value": Decimal("11.80"),
+                "met_activity_code": "15551",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": "rope jumping, moderate pace",
+                "met_activity_description": (
+                    "Rope jumping, moderate pace, general, 100 to 120 skips/min, 2 "
+                    "foot skip, plain bounce"
+                ),
                 "tracks_distance": False,
             },
             # Yoga exercises
@@ -128,31 +135,30 @@ class Command(BaseCommand):
                 "description": (
                     "Класичні асани на баланс, статику та дихальні практики."
                 ),
-                "met_value": Decimal("2.50"),
+                "met_value": Decimal("2.30"),
                 "met_activity_code": "02150",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": "yoga, Hatha",
+                "met_activity_description": "Yoga, Hatha",
             },
             {
                 "name": "Віньяса-йога",
                 "category": ExerciseCategory.YOGA,
                 "description": "Динамічний потік асан, синхронізованих з диханням.",
-                "met_value": Decimal("4.00"),
+                "met_value": Decimal("3.50"),
                 "met_activity_code": "02180",
                 "met_reference_version": "Compendium 2024",
-                "met_activity_description": "yoga, Power or Vinyasa",
+                "met_activity_description": "Yoga, Surya Namaskar",
             },
-            # Exercise without MET metadata (valid per model rules)
             {
                 "name": "Розминка та стретчинг",
                 "category": ExerciseCategory.YOGA,
                 "description": (
                     "Суглобова гімнастика та загальна розтяжка всього тіла."
                 ),
-                "met_value": None,
-                "met_activity_code": None,
-                "met_reference_version": None,
-                "met_activity_description": None,
+                "met_value": Decimal("2.30"),
+                "met_activity_code": "02101",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": "Stretching, mild",
             },
         ]
 
@@ -178,6 +184,13 @@ class Command(BaseCommand):
                 "name": "Силове тренування А",
                 "category": ExerciseCategory.STRENGTH,
                 "description": "Базовий спліт А: присідання, жим та підтягування.",
+                "met_value": Decimal("3.50"),
+                "met_activity_code": "02054",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": (
+                    "Resistance (weight) training, multiple exercises, 8-15 reps at "
+                    "varied resistance"
+                ),
                 "exercises": [
                     {
                         "exercise": exercise_map["Присідання зі штангою"],
@@ -206,6 +219,13 @@ class Command(BaseCommand):
                 "name": "Силове тренування Б",
                 "category": ExerciseCategory.STRENGTH,
                 "description": ("Базовий спліт Б: станова тяга, жим та підтягування."),
+                "met_value": Decimal("3.50"),
+                "met_activity_code": "02054",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": (
+                    "Resistance (weight) training, multiple exercises, 8-15 reps at "
+                    "varied resistance"
+                ),
                 "exercises": [
                     {
                         "exercise": exercise_map["Станова тяга"],
@@ -234,6 +254,10 @@ class Command(BaseCommand):
                 "name": "Функціональний мікс",
                 "category": ExerciseCategory.STRENGTH,
                 "description": "Функціональне силове кругове тренування.",
+                "met_value": Decimal("5.00"),
+                "met_activity_code": "02035",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": "Circuit training, moderate effort",
                 "exercises": [
                     {
                         "exercise": exercise_map["Присідання зі штангою"],
@@ -255,6 +279,10 @@ class Command(BaseCommand):
                 "name": "Кардіо сесія Інтервальна",
                 "category": ExerciseCategory.CARDIO,
                 "description": "Інтервальний кардіо тренінг: скакалка та біг.",
+                "met_value": Decimal("5.00"),
+                "met_activity_code": "02035",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": "Circuit training, moderate effort",
                 "exercises": [
                     {
                         "exercise": exercise_map["Стрибки на скакалці"],
@@ -275,6 +303,12 @@ class Command(BaseCommand):
                 "description": (
                     "Тривале аеробне тренування на велотренажері та доріжці."
                 ),
+                "met_value": Decimal("5.50"),
+                "met_activity_code": "02060",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": (
+                    "Health club exercise, general (Taylor Code 160)"
+                ),
                 "exercises": [
                     {
                         "exercise": exercise_map["Велотренажер"],
@@ -294,6 +328,10 @@ class Command(BaseCommand):
                 "name": "Ранкова Хатха-йога",
                 "category": ExerciseCategory.YOGA,
                 "description": "М'яка практика йоги для гнучкості та відновлення.",
+                "met_value": Decimal("2.30"),
+                "met_activity_code": "02150",
+                "met_reference_version": "Compendium 2024",
+                "met_activity_description": "Yoga, Hatha",
                 "exercises": [
                     {
                         "exercise": exercise_map["Розминка та стретчинг"],
@@ -316,13 +354,22 @@ class Command(BaseCommand):
                 defaults={
                     "category": w_spec["category"],
                     "description": w_spec["description"],
+                    "met_value": w_spec["met_value"],
+                    "met_activity_code": w_spec["met_activity_code"],
+                    "met_reference_version": w_spec["met_reference_version"],
+                    "met_activity_description": w_spec["met_activity_description"],
                     "is_archived": False,
                 },
             )
             if not created:
                 workout.category = w_spec["category"]
                 workout.description = w_spec["description"]
+                workout.met_value = w_spec["met_value"]
+                workout.met_activity_code = w_spec["met_activity_code"]
+                workout.met_reference_version = w_spec["met_reference_version"]
+                workout.met_activity_description = w_spec["met_activity_description"]
                 workout.is_archived = False
+                workout.full_clean()
                 workout.save()
 
             workout.workout_exercises.all().delete()
