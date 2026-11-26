@@ -2,7 +2,7 @@
 
 ## 1. Призначення і статус
 
-Контракт для React/TypeScript ↔ Django REST Framework у модульному моноліті та двох read-only Django Admin reports. Джерела: [вимоги](../analysis/requirements.md), [бізнес-правила](../analysis/business-rules.md), [Domain Model](./domain-model.md), [ERD](./erd.md), [додаткові GoF-пропозиції](./additional-gof-proposals.md) та [UML Class Diagram](../diagrams/class-diagram.drawio). У разі розбіжності пріоритет мають CONFIRMED вимоги та бізнес-рішення. **IMPLEMENTED: усі 47 REST-операцій і два окремі адмін-звіти R02/R03. D-2026-11-16 підтвердило BR-017–020/027/028, tie-break, half-up display і period filter/table/server-rendered chart/CSV для R02/R03. PostgreSQL runtime verification Phase 8 лишається reviewer gate.** Нижче `CONFIRMED` означає успадковане правило; маршрути, форми JSON і HTTP-політика є `PROPOSED`, якщо їх раніше не погоджено.
+Контракт для React/TypeScript ↔ Django REST Framework у модульному моноліті та двох read-only Django Admin reports. Джерела: [вимоги](../analysis/requirements.md), [бізнес-правила](../analysis/business-rules.md), [Domain Model](./domain-model.md), [ERD](./erd.md), [додаткові GoF-патерни](./additional-gof-proposals.md) та [UML Class Diagram](../diagrams/class-diagram.drawio). У разі розбіжності пріоритет мають CONFIRMED вимоги та бізнес-рішення. **IMPLEMENTED: усі 47 REST-операцій і два окремі адмін-звіти R02/R03. D-2026-11-16 підтвердило BR-017–020/027/028, tie-break, half-up display і period filter/table/server-rendered chart/CSV для R02/R03. PostgreSQL runtime verification Phase 8 лишається reviewer gate.** Нижче `CONFIRMED` означає успадковане правило; маршрути, форми JSON і HTTP-політика є `PROPOSED`, якщо їх раніше не погоджено.
 
 Актори: Guest, автентифікований User, Administrator через Django Group/Permissions, System як внутрішній процес. View/serializer розбирає JSON, перевіряє форму й права, форматує HTTP. Application Service виконує бізнес-операцію, блокування та `transaction.atomic()`; Django ORM і PostgreSQL додають FK/UQ/CHECK захист. Адміністрування спільного каталогу, деактивація акаунта і read-only R02/R03 — обмежений Django Admin, а не публічні CRUD/report-маршрути.
 
@@ -15,6 +15,11 @@ flowchart LR
   Services -. "Strategy: template selection" .-> Strategy["SelectionStrategy"]
   Services -. "Template Method: result validation" .-> Processor["ExerciseResultProcessor"]
   Services -. "Observer: local completion event" .-> Dispatcher["WorkoutCompletedDispatcher"]
+  Services -. "State: program lifecycle" .-> Lifecycle["ProgramLifecycle"]
+  Services -. "Prototype: template copy" .-> Prototype["ProgramTemplatePrototype"]
+  Services -. "Facade + Builder: E01 fact" .-> Builder["WorkoutCompletionService / CompletedSessionBuilder"]
+  Dispatcher -. "Decorator: after-commit, error isolation" .-> Decorators["AfterCommitHandler / ErrorIsolatingHandler"]
+  Dispatcher -. "Chain of Responsibility: achievements" .-> Chain["AchievementRule chain"]
 ```
 
 ## 2. Інвентар операцій і каналів
@@ -383,10 +388,10 @@ sequenceDiagram
 | P01–P04 | `ProfileService` | Profile, WeightEntry | BR-001; P02/P03 `atomic()` для ваги й запису, P04 owner read. |
 | P05/R01 | `StatisticsQueryService` | WeightEntry, CompletedSession, ExerciseResult | FR-031/032, BR-019/027/029; read-only SQL, включно з безперервною weekly activity projection. |
 | C01–C04 | catalog read selector | Exercise, Workout, WorkoutExercise | BR-002–004; тільки неархівний вибір, історія з E03. |
-| G01/G03 | `ProgramSelectionService` + три `SelectionStrategy` | ProgramTemplate, UserProgram, персональні входження | BR-005/009; G03 копіює атомарно. |
-| G02/G04–G09 | `ProgramPlanningService` | UserProgram, UserProgramWorkout/Exercise, ScheduledSession | BR-006–009/030; G06/G07/G09 та мутації слотів беруть lock програми; G09 відхиляє draft із persisted planned слотами. G08 read-only. |
+| G01/G03 | `ProgramSelectionService` + три `SelectionStrategy`; G03 копіює через `ProgramTemplatePrototype` | ProgramTemplate, UserProgram, персональні входження | BR-005/009; G03 копіює атомарно. |
+| G02/G04–G09 | `ProgramPlanningService` + `ProgramLifecycle` (State) | UserProgram, UserProgramWorkout/Exercise, ScheduledSession | BR-006–009/030; G06/G07/G09 та мутації слотів беруть lock програми; G09 відхиляє draft із persisted planned слотами. G08 read-only. |
 | S01–S05/N01–N03 | `ProgramPlanningService`, `ReminderService` | ScheduledSession, Notification | BR-008/023–026/030; S02/S04/S05 атомарно оновлюють слот і той самий reminder; S05 викликає спільну оцінку BR-007 без WorkoutCompleted. N03 атомарний read transition. |
-| E01 | `WorkoutCompletionService`, `ExerciseResultProcessor`, `CaloriesEstimator`, `PointsPolicy`, `WorkoutCompletedDispatcher` з обов'язковими handlers | CompletedSession, ExerciseResult, PointTransaction, ScheduledSession, UserProgram, UserAchievement, ChallengeParticipation, Notification | BR-010–016/029/030/033; одна `atomic()`, повтор за ключем до перевірки поточного стану, lock програми до факту, активний стан і останній committed персональний склад; спільна з S05 оцінка BR-007; UQ idempotency/slot/bonus, optional інформація лише після commit. |
+| E01 | `WorkoutCompletionService` (Facade), `CompletedSessionBuilder`, `ProgramLifecycle`, `ExerciseResultProcessor`, `CaloriesEstimator`, `PointsPolicy`, `WorkoutCompletedDispatcher` з обов'язковими handlers | CompletedSession, ExerciseResult, PointTransaction, ScheduledSession, UserProgram, UserAchievement, ChallengeParticipation, Notification | BR-010–016/029/030/033; одна `atomic()`, повтор за ключем до перевірки поточного стану, lock програми до факту, активний стан і останній committed персональний склад; спільна з S05 оцінка BR-007; UQ idempotency/slot/bonus, optional інформація лише після commit. |
 | E02/E03/M01–M04 | owner queries, `StatisticsQueryService` для сум | CompletedSession, ExerciseResult, PointTransaction, Achievement, UserAchievement | BR-015/016/021/029; тільки читання. |
 | R02/R03 | custom Django Admin views + `ReportQueryService` | CompletedSession, Workout, User | BR-018/020/028; read-only aggregates, staff group `Administrator` + dedicated report permission, без REST routes. |
 | H01–H04 | application logic участі, `ChallengeProgressEvaluator` | Challenge, ChallengeParticipation, CompletedSession | BR-022; H03 унікальний вступ; H04 прогрес із фактів. |
@@ -462,7 +467,7 @@ sequenceDiagram
 
 ### Confirmed
 
-- Django + DRF, React/TypeScript, PostgreSQL, modular monolith/Service Layer; Strategy, Observer, Template Method (NFR-002/007).
+- Django + DRF, React/TypeScript, PostgreSQL, modular monolith/Service Layer; GoF: Strategy, Observer, Template Method, а також State, Prototype, Facade, Builder, Decorator, Chain of Responsibility (NFR-002/007, D-2026-11-26).
 - Сім фітнес-полів Profile плюс два необов’язкові приватні іменні поля, відновлення пароля за email без обов'язкового checkbox під час реєстрації (D-2026-10-31 (Profile/recovery), BR-034/035); історичний WeightEntry, обов'язковий Profile для E01, вікова межа нового профілю, відсутня kcal-оцінка після 60 років або без MET (BR-001/011–013, D-2026-11-14).
 - Незалежний UserProgram, `status` + `is_archived`, поточний прогрес, frozen bonus threshold та окремий критерій +50; архівація активної програми й відновлення поза MVP (BR-005–009).
 - Атомарне й ідемпотентне завершення, тривалість до 300 хв, незмінна історія та ledger, CONFIRMED формула workout points, локальний reminder у транзакції зі слотом, opt-in рейтинг, п'ять досягнень, правила челенджів і три звіти; R02/R03 — лише Django Admin (BR-008/010–016/021–030, D-2026-11-14).

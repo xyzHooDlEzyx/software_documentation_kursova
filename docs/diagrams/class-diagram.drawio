@@ -8,7 +8,7 @@
           <mxGeometry x="40" y="15" width="4620" height="80" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
-          <mxGeometry x="4120" y="105" width="540" height="393" as="geometry" />
+          <mxGeometry x="4120" y="105" width="540" height="525" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="overview-legend" data-kind="legend-title" data-legend-child="1">
           <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
@@ -34,86 +34,122 @@
         <mxCell id="overview-legend-gof-observer-label" value="Observer — реакції на завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
           <mxGeometry x="40" y="111" width="484" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="overview-legend-gof-state-swatch" value="" style="rounded=0;html=1;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="136" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-state-label" value="State — життєвий цикл персональної програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="133" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-prototype-swatch" value="" style="rounded=0;html=1;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="158" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-prototype-label" value="Prototype — глибока копія шаблону в програму користувача" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="155" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-builder-swatch" value="" style="rounded=0;html=1;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="180" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-builder-label" value="Builder — покрокове створення факту тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="177" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-facade-swatch" value="" style="rounded=0;html=1;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="202" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-facade-label" value="Facade — єдина точка входу для завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="199" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-decorator-swatch" value="" style="rounded=0;html=1;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="224" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-decorator-label" value="Decorator — відкладене й ізольоване виконання обробників" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="221" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-chain-swatch" value="" style="rounded=0;html=1;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.5;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="246" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="overview-legend-gof-chain-label" value="Chain of Responsibility — ланцюжок правил досягнень" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="243" width="484" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="overview-legend-module-heading" value="&lt;b&gt;Модуль (блідий фон блоку)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="overview-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="143" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="275" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-identity-swatch" value="" style="rounded=0;html=1;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-identity-label" value="Ідентичність" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-catalog-swatch" value="" style="rounded=0;html=1;fillColor=#E9F7F0;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-catalog-label" value="Спільний каталог" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-planning-swatch" value="" style="rounded=0;html=1;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-planning-label" value="Персональне планування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-execution-swatch" value="" style="rounded=0;html=1;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-execution-label" value="Виконання" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-engagement-swatch" value="" style="rounded=0;html=1;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-engagement-label" value="Бали та залучення" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-reminders-swatch" value="" style="rounded=0;html=1;fillColor=#E6F6F8;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="overview-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-module-reminders-label" value="Нагадування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-relations-heading" value="&lt;b&gt;Зв'язки&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="overview-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="240" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="372" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-relation-association-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=none;dashed=0;" edge="1" parent="overview-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="272" as="sourcePoint" />
-            <mxPoint x="64" y="272" as="targetPoint" />
+            <mxPoint x="16" y="404" as="sourcePoint" />
+            <mxPoint x="64" y="404" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="overview-legend-relation-association-label" value="association" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="261" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="393" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-relation-dependency-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="overview-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="294" as="sourcePoint" />
-            <mxPoint x="64" y="294" as="targetPoint" />
+            <mxPoint x="16" y="426" as="sourcePoint" />
+            <mxPoint x="64" y="426" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="overview-legend-relation-dependency-label" value="dependency" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="283" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="415" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-relation-inheritance-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=block;endFill=0;dashed=0;" edge="1" parent="overview-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="316" as="sourcePoint" />
-            <mxPoint x="64" y="316" as="targetPoint" />
+            <mxPoint x="16" y="448" as="sourcePoint" />
+            <mxPoint x="64" y="448" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="overview-legend-relation-inheritance-label" value="inheritance/realization" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="305" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="437" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-relation-composition-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;dashed=0;" edge="1" parent="overview-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="338" as="sourcePoint" />
-            <mxPoint x="64" y="338" as="targetPoint" />
+            <mxPoint x="16" y="470" as="sourcePoint" />
+            <mxPoint x="64" y="470" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="overview-legend-relation-composition-label" value="composition" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="327" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="459" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="overview-legend-multiplicity" value="Кратності позначено біля кінців ребер" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="overview-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="16" y="359" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="491" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="overview-accounts" value="&lt;b&gt;Ідентичність&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;fontColor=#345F9A;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="identity">
           <mxGeometry x="40" y="105" width="540" height="930" as="geometry" />
@@ -538,8 +574,8 @@
         <mxCell id="overview-event" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompleted&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«event · Observer»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="90" y="1700" width="300" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="overview-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;register(handler, required)&lt;br&gt;dispatch_after_commit(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
-          <mxGeometry x="450" y="1700" width="390" height="113" as="geometry" />
+        <mxCell id="overview-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;handlers: list[WorkoutCompletedHandler]&lt;br&gt;register(handler, required)&lt;br&gt;dispatch(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
+          <mxGeometry x="450" y="1700" width="390" height="131" as="geometry" />
         </mxCell>
         <mxCell id="overview-handler" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«observer · Observer»&lt;/i&gt;&lt;hr&gt;handle(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="900" y="1700" width="340" height="94" as="geometry" />
@@ -586,7 +622,7 @@
         <mxCell id="overview-observer-note" value="Обов’язкові обробники створюють PointTransaction/UserAchievement або оновлюють ChallengeParticipation; необов’язкові запускаються після фіксації транзакції (commit)." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="1550" y="1730" width="1300" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="overview-gof-note" value="Колір заливки класу — роль GoF; блідий фон блоку — модуль." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+        <mxCell id="overview-gof-note" value="Колір заливки класу — роль GoF; блідий фон блоку — модуль. State, Prototype, Builder, Facade, Decorator і Chain of Responsibility показано на сторінці 05." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="2950" y="1730" width="820" height="90" as="geometry" />
         </mxCell>
       </root>
@@ -601,7 +637,7 @@
           <mxGeometry x="40" y="15" width="4620" height="80" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
-          <mxGeometry x="4120" y="105" width="540" height="393" as="geometry" />
+          <mxGeometry x="4120" y="105" width="540" height="525" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="cp-legend" data-kind="legend-title" data-legend-child="1">
           <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
@@ -627,86 +663,122 @@
         <mxCell id="cp-legend-gof-observer-label" value="Observer — реакції на завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
           <mxGeometry x="40" y="111" width="484" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="cp-legend-gof-state-swatch" value="" style="rounded=0;html=1;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="136" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-state-label" value="State — життєвий цикл персональної програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="133" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-prototype-swatch" value="" style="rounded=0;html=1;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="158" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-prototype-label" value="Prototype — глибока копія шаблону в програму користувача" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="155" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-builder-swatch" value="" style="rounded=0;html=1;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="180" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-builder-label" value="Builder — покрокове створення факту тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="177" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-facade-swatch" value="" style="rounded=0;html=1;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="202" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-facade-label" value="Facade — єдина точка входу для завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="199" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-decorator-swatch" value="" style="rounded=0;html=1;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="224" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-decorator-label" value="Decorator — відкладене й ізольоване виконання обробників" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="221" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-chain-swatch" value="" style="rounded=0;html=1;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.5;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="246" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="cp-legend-gof-chain-label" value="Chain of Responsibility — ланцюжок правил досягнень" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="243" width="484" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="cp-legend-module-heading" value="&lt;b&gt;Модуль (блідий фон блоку)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="cp-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="143" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="275" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-identity-swatch" value="" style="rounded=0;html=1;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-identity-label" value="Ідентичність" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-catalog-swatch" value="" style="rounded=0;html=1;fillColor=#E9F7F0;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-catalog-label" value="Спільний каталог" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-planning-swatch" value="" style="rounded=0;html=1;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-planning-label" value="Персональне планування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-execution-swatch" value="" style="rounded=0;html=1;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-execution-label" value="Виконання" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-engagement-swatch" value="" style="rounded=0;html=1;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-engagement-label" value="Бали та залучення" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-reminders-swatch" value="" style="rounded=0;html=1;fillColor=#E6F6F8;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="cp-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-module-reminders-label" value="Нагадування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-relations-heading" value="&lt;b&gt;Зв'язки&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="cp-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="240" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="372" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-relation-association-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=none;dashed=0;" edge="1" parent="cp-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="272" as="sourcePoint" />
-            <mxPoint x="64" y="272" as="targetPoint" />
+            <mxPoint x="16" y="404" as="sourcePoint" />
+            <mxPoint x="64" y="404" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cp-legend-relation-association-label" value="association" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="261" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="393" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-relation-dependency-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="cp-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="294" as="sourcePoint" />
-            <mxPoint x="64" y="294" as="targetPoint" />
+            <mxPoint x="16" y="426" as="sourcePoint" />
+            <mxPoint x="64" y="426" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cp-legend-relation-dependency-label" value="dependency" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="283" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="415" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-relation-inheritance-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=block;endFill=0;dashed=0;" edge="1" parent="cp-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="316" as="sourcePoint" />
-            <mxPoint x="64" y="316" as="targetPoint" />
+            <mxPoint x="16" y="448" as="sourcePoint" />
+            <mxPoint x="64" y="448" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cp-legend-relation-inheritance-label" value="inheritance/realization" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="305" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="437" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-relation-composition-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;dashed=0;" edge="1" parent="cp-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="338" as="sourcePoint" />
-            <mxPoint x="64" y="338" as="targetPoint" />
+            <mxPoint x="16" y="470" as="sourcePoint" />
+            <mxPoint x="64" y="470" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cp-legend-relation-composition-label" value="composition" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="327" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="459" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="cp-legend-multiplicity" value="Кратності позначено біля кінців ребер" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="cp-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="16" y="359" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="491" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="cp-accounts" value="&lt;b&gt;Ідентичність&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;fontColor=#345F9A;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="identity">
           <mxGeometry x="40" y="105" width="650" height="1130" as="geometry" />
@@ -930,7 +1002,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="cp-strategy-note" value="ProgramSelectionService читає опубліковані ProgramTemplate, застосовує SelectionStrategy після спільних пріоритетів і створює незалежну копію UserProgram. Довгі залежності до верхніх блоків навмисно замінено цією приміткою." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+        <mxCell id="cp-strategy-note" value="ProgramSelectionService читає опубліковані ProgramTemplate, застосовує SelectionStrategy після спільних пріоритетів і створює незалежну копію UserProgram через ProgramTemplatePrototype (Prototype, сторінка 05). Довгі залежності до верхніх блоків навмисно замінено цією приміткою." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="100" y="2130" width="3100" height="105" as="geometry" />
         </mxCell>
       </root>
@@ -945,7 +1017,7 @@
           <mxGeometry x="40" y="15" width="4920" height="80" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
-          <mxGeometry x="4420" y="105" width="540" height="393" as="geometry" />
+          <mxGeometry x="4420" y="105" width="540" height="525" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="ee-legend" data-kind="legend-title" data-legend-child="1">
           <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
@@ -971,86 +1043,122 @@
         <mxCell id="ee-legend-gof-observer-label" value="Observer — реакції на завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
           <mxGeometry x="40" y="111" width="484" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="ee-legend-gof-state-swatch" value="" style="rounded=0;html=1;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="136" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-state-label" value="State — життєвий цикл персональної програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="133" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-prototype-swatch" value="" style="rounded=0;html=1;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="158" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-prototype-label" value="Prototype — глибока копія шаблону в програму користувача" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="155" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-builder-swatch" value="" style="rounded=0;html=1;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="180" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-builder-label" value="Builder — покрокове створення факту тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="177" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-facade-swatch" value="" style="rounded=0;html=1;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="202" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-facade-label" value="Facade — єдина точка входу для завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="199" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-decorator-swatch" value="" style="rounded=0;html=1;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="224" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-decorator-label" value="Decorator — відкладене й ізольоване виконання обробників" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="221" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-chain-swatch" value="" style="rounded=0;html=1;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.5;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="246" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-legend-gof-chain-label" value="Chain of Responsibility — ланцюжок правил досягнень" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="243" width="484" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="ee-legend-module-heading" value="&lt;b&gt;Модуль (блідий фон блоку)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="ee-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="143" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="275" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-identity-swatch" value="" style="rounded=0;html=1;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-identity-label" value="Ідентичність" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-catalog-swatch" value="" style="rounded=0;html=1;fillColor=#E9F7F0;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-catalog-label" value="Спільний каталог" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-planning-swatch" value="" style="rounded=0;html=1;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-planning-label" value="Персональне планування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-execution-swatch" value="" style="rounded=0;html=1;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-execution-label" value="Виконання" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-engagement-swatch" value="" style="rounded=0;html=1;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-engagement-label" value="Бали та залучення" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-reminders-swatch" value="" style="rounded=0;html=1;fillColor=#E6F6F8;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="ee-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-module-reminders-label" value="Нагадування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-relations-heading" value="&lt;b&gt;Зв'язки&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="ee-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="240" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="372" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-relation-association-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=none;dashed=0;" edge="1" parent="ee-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="272" as="sourcePoint" />
-            <mxPoint x="64" y="272" as="targetPoint" />
+            <mxPoint x="16" y="404" as="sourcePoint" />
+            <mxPoint x="64" y="404" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ee-legend-relation-association-label" value="association" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="261" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="393" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-relation-dependency-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="ee-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="294" as="sourcePoint" />
-            <mxPoint x="64" y="294" as="targetPoint" />
+            <mxPoint x="16" y="426" as="sourcePoint" />
+            <mxPoint x="64" y="426" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ee-legend-relation-dependency-label" value="dependency" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="283" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="415" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-relation-inheritance-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=block;endFill=0;dashed=0;" edge="1" parent="ee-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="316" as="sourcePoint" />
-            <mxPoint x="64" y="316" as="targetPoint" />
+            <mxPoint x="16" y="448" as="sourcePoint" />
+            <mxPoint x="64" y="448" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ee-legend-relation-inheritance-label" value="inheritance/realization" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="305" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="437" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-relation-composition-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;dashed=0;" edge="1" parent="ee-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="338" as="sourcePoint" />
-            <mxPoint x="64" y="338" as="targetPoint" />
+            <mxPoint x="16" y="470" as="sourcePoint" />
+            <mxPoint x="64" y="470" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ee-legend-relation-composition-label" value="composition" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="327" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="459" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="ee-legend-multiplicity" value="Кратності позначено біля кінців ребер" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ee-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="16" y="359" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="491" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="ee-execution" value="&lt;b&gt;Виконання&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;fontColor=#A84960;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="execution">
           <mxGeometry x="40" y="105" width="1700" height="970" as="geometry" />
@@ -1181,7 +1289,7 @@
         <mxCell id="ee-event" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompleted&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«event · Observer»&lt;/i&gt;&lt;hr&gt;session_id: int&lt;br&gt;user_id: int&lt;br&gt;completed_at: datetime&lt;br&gt;duration_min: decimal&lt;br&gt;scheduled_at: datetime?&lt;br&gt;user_program_id: int?&lt;br&gt;program_completed: bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="2130" y="1230" width="390" height="204" as="geometry" />
         </mxCell>
-        <mxCell id="ee-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;register(handler, required)&lt;br&gt;dispatch_required(event)&lt;br&gt;dispatch_after_commit(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
+        <mxCell id="ee-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;handlers: list[WorkoutCompletedHandler]&lt;br&gt;register(handler, required)&lt;br&gt;dispatch(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="2570" y="1230" width="450" height="131" as="geometry" />
         </mxCell>
         <mxCell id="ee-handler" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«observer · Observer»&lt;/i&gt;&lt;hr&gt;handle(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
@@ -1226,10 +1334,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="ee-observer-note" value="Обов’язкові обробники працюють до фіксації транзакції. Необов’язкові реєструються з required=false і запускаються через dispatch_after_commit()." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+        <mxCell id="ee-observer-note" value="Обов’язкові обробники працюють до фіксації транзакції. Необов’язкові реєструються з required=False і обгортаються в AfterCommitHandler(ErrorIsolatingHandler(...)) (Decorator, сторінка 05); dispatch() обходить єдиний список handlers." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="2200" y="1900" width="1540" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="ee-ach-eval" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy»&lt;/i&gt;&lt;hr&gt;evaluate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+        <mxCell id="ee-ach-eval" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy · CoR client»&lt;/i&gt;&lt;hr&gt;evaluate(...) → chain.handle(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
           <mxGeometry x="100" y="1920" width="400" height="94" as="geometry" />
         </mxCell>
         <mxCell id="ee-ch-eval" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeProgressEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy»&lt;/i&gt;&lt;hr&gt;evaluate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
@@ -1241,8 +1349,8 @@
         <mxCell id="ee-completion-eval" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramCompletionEvaluation&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«value object»&lt;/i&gt;&lt;hr&gt;completed_now: bool&lt;br&gt;bonus_eligible: bool&lt;br&gt;total_planned: int&lt;br&gt;completed_planned: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
           <mxGeometry x="100" y="2070" width="500" height="149" as="geometry" />
         </mxCell>
-        <mxCell id="ee-completion-fn" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;evaluate_program_completion&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«function»&lt;/i&gt;&lt;hr&gt;shared by E01 and S05" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
-          <mxGeometry x="650" y="2070" width="500" height="94" as="geometry" />
+        <mxCell id="ee-completion-fn" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;evaluate_program_completion&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«function»&lt;/i&gt;&lt;hr&gt;shared by E01 and S05&lt;br&gt;→ ProgramLifecycle.complete(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="650" y="2070" width="500" height="113" as="geometry" />
         </mxCell>
         <mxCell id="ee-policy-note" value="Політика завершення виконується під блокуванням UserProgram; award_program_completion_bonus створює єдиний запис бонусу в журналі балів." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="1200" y="2070" width="730" height="100" as="geometry" />
@@ -1259,7 +1367,7 @@
           <mxGeometry x="40" y="15" width="6720" height="80" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
-          <mxGeometry x="6220" y="105" width="540" height="393" as="geometry" />
+          <mxGeometry x="6220" y="105" width="540" height="525" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="sg-legend" data-kind="legend-title" data-legend-child="1">
           <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
@@ -1285,86 +1393,122 @@
         <mxCell id="sg-legend-gof-observer-label" value="Observer — реакції на завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
           <mxGeometry x="40" y="111" width="484" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="sg-legend-gof-state-swatch" value="" style="rounded=0;html=1;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="136" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-state-label" value="State — життєвий цикл персональної програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="133" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-prototype-swatch" value="" style="rounded=0;html=1;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="158" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-prototype-label" value="Prototype — глибока копія шаблону в програму користувача" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="155" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-builder-swatch" value="" style="rounded=0;html=1;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="180" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-builder-label" value="Builder — покрокове створення факту тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="177" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-facade-swatch" value="" style="rounded=0;html=1;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="202" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-facade-label" value="Facade — єдина точка входу для завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="199" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-decorator-swatch" value="" style="rounded=0;html=1;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="224" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-decorator-label" value="Decorator — відкладене й ізольоване виконання обробників" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="221" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-chain-swatch" value="" style="rounded=0;html=1;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.5;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="246" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-legend-gof-chain-label" value="Chain of Responsibility — ланцюжок правил досягнень" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="243" width="484" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="sg-legend-module-heading" value="&lt;b&gt;Модуль (блідий фон блоку)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="sg-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="143" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="275" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-identity-swatch" value="" style="rounded=0;html=1;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-identity-label" value="Ідентичність" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-catalog-swatch" value="" style="rounded=0;html=1;fillColor=#E9F7F0;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-catalog-label" value="Спільний каталог" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-planning-swatch" value="" style="rounded=0;html=1;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="16" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="16" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-planning-label" value="Персональне планування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="40" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="40" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-execution-swatch" value="" style="rounded=0;html=1;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="167" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="299" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-execution-label" value="Виконання" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="164" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="296" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-engagement-swatch" value="" style="rounded=0;html=1;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="189" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="321" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-engagement-label" value="Бали та залучення" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="186" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="318" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-reminders-swatch" value="" style="rounded=0;html=1;fillColor=#E6F6F8;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="sg-legend" data-kind="legend-swatch" data-legend-child="1">
-          <mxGeometry x="270" y="211" width="16" height="16" as="geometry" />
+          <mxGeometry x="270" y="343" width="16" height="16" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-module-reminders-label" value="Нагадування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="294" y="208" width="214" height="22" as="geometry" />
+          <mxGeometry x="294" y="340" width="214" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-relations-heading" value="&lt;b&gt;Зв'язки&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="sg-legend" data-kind="legend-heading" data-legend-child="1">
-          <mxGeometry x="16" y="240" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="372" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-relation-association-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=none;dashed=0;" edge="1" parent="sg-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="272" as="sourcePoint" />
-            <mxPoint x="64" y="272" as="targetPoint" />
+            <mxPoint x="16" y="404" as="sourcePoint" />
+            <mxPoint x="64" y="404" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-legend-relation-association-label" value="association" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="261" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="393" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-relation-dependency-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="sg-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="294" as="sourcePoint" />
-            <mxPoint x="64" y="294" as="targetPoint" />
+            <mxPoint x="16" y="426" as="sourcePoint" />
+            <mxPoint x="64" y="426" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-legend-relation-dependency-label" value="dependency" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="283" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="415" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-relation-inheritance-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=block;endFill=0;dashed=0;" edge="1" parent="sg-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="316" as="sourcePoint" />
-            <mxPoint x="64" y="316" as="targetPoint" />
+            <mxPoint x="16" y="448" as="sourcePoint" />
+            <mxPoint x="64" y="448" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-legend-relation-inheritance-label" value="inheritance/realization" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="305" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="437" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-relation-composition-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;dashed=0;" edge="1" parent="sg-legend" data-kind="legend-edge" data-legend-child="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="16" y="338" as="sourcePoint" />
-            <mxPoint x="64" y="338" as="targetPoint" />
+            <mxPoint x="16" y="470" as="sourcePoint" />
+            <mxPoint x="64" y="470" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-legend-relation-composition-label" value="composition" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="76" y="327" width="448" height="22" as="geometry" />
+          <mxGeometry x="76" y="459" width="448" height="22" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-multiplicity" value="Кратності позначено біля кінців ребер" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="sg-legend" data-kind="legend-row" data-legend-child="1">
-          <mxGeometry x="16" y="359" width="508" height="18" as="geometry" />
+          <mxGeometry x="16" y="491" width="508" height="18" as="geometry" />
         </mxCell>
         <mxCell id="sg-programs" value="&lt;b&gt;Персональні програми&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;fontColor=#A96B17;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="planning">
           <mxGeometry x="40" y="320" width="1060" height="1280" as="geometry" />
@@ -1372,7 +1516,7 @@
         <mxCell id="sg-scheduling" value="&lt;b&gt;Планування та нагадування&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;fontColor=#A96B17;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="planning">
           <mxGeometry x="1150" y="320" width="780" height="1030" as="geometry" />
         </mxCell>
-        <mxCell id="sg-completion" value="&lt;b&gt;Виконання · Template Method · Observer&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;fontColor=#A84960;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="execution">
+        <mxCell id="sg-completion" value="&lt;b&gt;Виконання · Facade · Template Method · Observer&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;fontColor=#A84960;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="execution">
           <mxGeometry x="1960" y="320" width="1200" height="1904" as="geometry" />
         </mxCell>
         <mxCell id="sg-engagement" value="&lt;b&gt;Бали та залучення&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;fontColor=#7051A1;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="engagement">
@@ -1460,7 +1604,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sg-program-note" value="Контекст ранжує опубліковані ProgramTemplate і створює незалежну копію UserProgram." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+        <mxCell id="sg-program-note" value="Контекст ранжує опубліковані ProgramTemplate і створює незалежну копію UserProgram через ProgramTemplatePrototype." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="100" y="1330" width="670" height="80" as="geometry" />
         </mxCell>
         <mxCell id="sg-schedule-view" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ScheduledSessionListCreateView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«DRF view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
@@ -1514,8 +1658,8 @@
         <mxCell id="sg-completion-view" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSessionCreateView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«DRF view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
           <mxGeometry x="2340" y="410" width="420" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-completion-service" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletionService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«service»&lt;/i&gt;&lt;hr&gt;complete(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
-          <mxGeometry x="2340" y="590" width="420" height="94" as="geometry" />
+        <mxCell id="sg-completion-service" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletionService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«service · facade»&lt;/i&gt;&lt;hr&gt;complete(...)&lt;br&gt;response_data(fact)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="2340" y="590" width="420" height="113" as="geometry" />
         </mxCell>
         <mxCell id="sg-completed-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSession&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
           <mxGeometry x="2000" y="810" width="330" height="62" as="geometry" />
@@ -1592,8 +1736,8 @@
         <mxCell id="sg-event" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompleted&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«event · Observer»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="1990" y="1530" width="300" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;register(handler, required)&lt;br&gt;dispatch_after_commit(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
-          <mxGeometry x="2340" y="1530" width="430" height="113" as="geometry" />
+        <mxCell id="sg-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«subject · Observer»&lt;/i&gt;&lt;hr&gt;handlers: list[WorkoutCompletedHandler]&lt;br&gt;register(handler, required)&lt;br&gt;dispatch(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
+          <mxGeometry x="2340" y="1530" width="430" height="131" as="geometry" />
         </mxCell>
         <mxCell id="sg-handler" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1E7B3C&quot;&gt;«observer · Observer»&lt;/i&gt;&lt;hr&gt;handle(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Observer" data-module="engagement">
           <mxGeometry x="2810" y="1530" width="300" height="94" as="geometry" />
@@ -1655,7 +1799,7 @@
         <mxCell id="sg-participation-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeParticipation&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
           <mxGeometry x="3370" y="810" width="420" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-ach-evaluator" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy»&lt;/i&gt;&lt;hr&gt;evaluate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+        <mxCell id="sg-ach-evaluator" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy · CoR client»&lt;/i&gt;&lt;hr&gt;evaluate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
           <mxGeometry x="3240" y="1030" width="330" height="94" as="geometry" />
         </mxCell>
         <mxCell id="sg-ch-evaluator" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeProgressEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«policy»&lt;/i&gt;&lt;hr&gt;evaluate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
@@ -1829,6 +1973,657 @@
         </mxCell>
         <mxCell id="sg-report-note" value="ReportAccess — модель без керованої таблиці, призначена лише для дозволу; R02/R03 читають агрегати через ReportQueryService." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
           <mxGeometry x="4980" y="1840" width="870" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="gof-additional" name="05 · Додаткові GoF-патерни">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4700" pageHeight="1865" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ga-title" value="&lt;b style=&quot;font-size:30px&quot;&gt;05 · Додаткові GoF-патерни&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px&quot;&gt;State, Prototype, Builder, Facade, Decorator і Chain of Responsibility · учасники, ролі та зв’язки&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#162C48;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;" vertex="1" parent="1" data-kind="title">
+          <mxGeometry x="40" y="15" width="4620" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
+          <mxGeometry x="4120" y="105" width="540" height="525" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="ga-legend" data-kind="legend-title" data-legend-child="1">
+          <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-heading" value="&lt;b&gt;Роль GoF (заливка й товста рамка класу)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="ga-legend" data-kind="legend-heading" data-legend-child="1">
+          <mxGeometry x="16" y="46" width="508" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-strategy-swatch" value="" style="rounded=0;html=1;fillColor=#F8B4B4;strokeColor=#B42318;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="70" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-strategy-label" value="Strategy — взаємозамінний вибір шаблону програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="67" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-template-swatch" value="" style="rounded=0;html=1;fillColor=#FFE066;strokeColor=#B08800;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="92" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-template-label" value="Template Method — спільний алгоритм перевірки результатів вправ" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="89" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-observer-swatch" value="" style="rounded=0;html=1;fillColor=#8FE3A6;strokeColor=#1E7B3C;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="114" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-observer-label" value="Observer — реакції на завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="111" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-state-swatch" value="" style="rounded=0;html=1;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="136" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-state-label" value="State — життєвий цикл персональної програми" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="133" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-prototype-swatch" value="" style="rounded=0;html=1;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="158" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-prototype-label" value="Prototype — глибока копія шаблону в програму користувача" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="155" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-builder-swatch" value="" style="rounded=0;html=1;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="180" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-builder-label" value="Builder — покрокове створення факту тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="177" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-facade-swatch" value="" style="rounded=0;html=1;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="202" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-facade-label" value="Facade — єдина точка входу для завершення тренування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="199" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-decorator-swatch" value="" style="rounded=0;html=1;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="224" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-decorator-label" value="Decorator — відкладене й ізольоване виконання обробників" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="221" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-chain-swatch" value="" style="rounded=0;html=1;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.5;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="246" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-gof-chain-label" value="Chain of Responsibility — ланцюжок правил досягнень" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="243" width="484" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-heading" value="&lt;b&gt;Модуль (блідий фон блоку)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="ga-legend" data-kind="legend-heading" data-legend-child="1">
+          <mxGeometry x="16" y="275" width="508" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-identity-swatch" value="" style="rounded=0;html=1;fillColor=#EAF2FF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="299" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-identity-label" value="Ідентичність" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="296" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-catalog-swatch" value="" style="rounded=0;html=1;fillColor=#E9F7F0;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="321" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-catalog-label" value="Спільний каталог" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="318" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-planning-swatch" value="" style="rounded=0;html=1;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="16" y="343" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-planning-label" value="Персональне планування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="40" y="340" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-execution-swatch" value="" style="rounded=0;html=1;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="270" y="299" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-execution-label" value="Виконання" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="294" y="296" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-engagement-swatch" value="" style="rounded=0;html=1;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="270" y="321" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-engagement-label" value="Бали та залучення" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="294" y="318" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-reminders-swatch" value="" style="rounded=0;html=1;fillColor=#E6F6F8;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="ga-legend" data-kind="legend-swatch" data-legend-child="1">
+          <mxGeometry x="270" y="343" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-module-reminders-label" value="Нагадування" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="294" y="340" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-relations-heading" value="&lt;b&gt;Зв'язки&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=13;fontStyle=1;" vertex="1" parent="ga-legend" data-kind="legend-heading" data-legend-child="1">
+          <mxGeometry x="16" y="372" width="508" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-relation-association-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=none;dashed=0;" edge="1" parent="ga-legend" data-kind="legend-edge" data-legend-child="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="404" as="sourcePoint" />
+            <mxPoint x="64" y="404" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-legend-relation-association-label" value="association" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="76" y="393" width="448" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-relation-dependency-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;" edge="1" parent="ga-legend" data-kind="legend-edge" data-legend-child="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="426" as="sourcePoint" />
+            <mxPoint x="64" y="426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-legend-relation-dependency-label" value="dependency" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="76" y="415" width="448" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-relation-inheritance-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=none;endArrow=block;endFill=0;dashed=0;" edge="1" parent="ga-legend" data-kind="legend-edge" data-legend-child="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="448" as="sourcePoint" />
+            <mxPoint x="64" y="448" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-legend-relation-inheritance-label" value="inheritance/realization" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="76" y="437" width="448" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-relation-composition-edge" value="" style="edgeStyle=none;html=1;strokeColor=#536273;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;dashed=0;" edge="1" parent="ga-legend" data-kind="legend-edge" data-legend-child="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="470" as="sourcePoint" />
+            <mxPoint x="64" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-legend-relation-composition-label" value="composition" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="76" y="459" width="448" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-legend-multiplicity" value="Кратності позначено біля кінців ребер" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=12;" vertex="1" parent="ga-legend" data-kind="legend-row" data-legend-child="1">
+          <mxGeometry x="16" y="491" width="508" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-state-container" value="&lt;b&gt;State · життєвий цикл UserProgram&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;fontColor=#A96B17;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="planning">
+          <mxGeometry x="40" y="105" width="1320" height="1005" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-facade-container" value="&lt;b&gt;Facade · завершення тренування (E01)&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;fontColor=#A84960;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="execution">
+          <mxGeometry x="40" y="1150" width="1320" height="675" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-prototype-container" value="&lt;b&gt;Prototype · копія шаблону програми&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFF3E2;strokeColor=#A96B17;strokeWidth=2;fontColor=#A96B17;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="planning">
+          <mxGeometry x="1400" y="105" width="1320" height="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-builder-container" value="&lt;b&gt;Builder · факт завершеного тренування&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FDEDF0;strokeColor=#A84960;strokeWidth=2;fontColor=#A84960;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="execution">
+          <mxGeometry x="1400" y="1220" width="1320" height="605" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-decorator-container" value="&lt;b&gt;Decorator · обгортки обробників події&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;fontColor=#7051A1;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="engagement">
+          <mxGeometry x="2760" y="105" width="1320" height="815" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-chain-container" value="&lt;b&gt;Chain of Responsibility · правила досягнень&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F0EBFC;strokeColor=#7051A1;strokeWidth=2;fontColor=#7051A1;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="engagement">
+          <mxGeometry x="2760" y="960" width="1320" height="865" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-client" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramPlanningService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«client»&lt;/i&gt;&lt;hr&gt;activate_user_program(...)&lt;br&gt;archive_user_program(...)&lt;br&gt;create_scheduled_session(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="75" y="185" width="330" height="131" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-completion" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;evaluate_program_completion&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«client · function»&lt;/i&gt;&lt;hr&gt;→ ProgramLifecycle.complete(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="75" y="365" width="330" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-context" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramLifecycle&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«context · State»&lt;/i&gt;&lt;hr&gt;program: UserProgram&lt;br&gt;state: ProgramState&lt;br&gt;transition_to(state)&lt;br&gt;ensure_editable()&lt;br&gt;ensure_can_schedule()&lt;br&gt;activate(...)&lt;br&gt;archive(...)&lt;br&gt;accepts_workouts(): bool&lt;br&gt;complete(...): bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="495" y="185" width="340" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-program" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;UserProgram&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="940" y="205" width="260" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-state" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramState&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«abstract state · State»&lt;/i&gt;&lt;hr&gt;ensure_editable()&lt;br&gt;ensure_can_schedule()&lt;br&gt;activate(lifecycle, ...)&lt;br&gt;archive(lifecycle, ...)&lt;br&gt;accepts_workouts(): bool&lt;br&gt;complete(lifecycle, ...): bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="495" y="525" width="340" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-factory" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;program_state_for&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«function»&lt;/i&gt;&lt;hr&gt;is_archived wins over status" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="940" y="571" width="330" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-draft" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;DraftProgramState&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«concrete state · State»&lt;/i&gt;&lt;hr&gt;ensure_editable()&lt;br&gt;ensure_can_schedule()&lt;br&gt;activate(...) → Active&lt;br&gt;archive(...) → Archived" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="75" y="805" width="290" height="149" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-draft-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-draft" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="760" />
+              <mxPoint x="665" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-st-active" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ActiveProgramState&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«concrete state · State»&lt;/i&gt;&lt;hr&gt;ensure_editable()&lt;br&gt;ensure_can_schedule()&lt;br&gt;accepts_workouts() → True&lt;br&gt;complete(...) → Completed" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="395" y="805" width="290" height="149" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-active-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-active" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="760" />
+              <mxPoint x="665" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-st-completed" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedProgramState&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«concrete state · State»&lt;/i&gt;&lt;hr&gt;archive(...) → Archived" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="715" y="805" width="290" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-completed-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-completed" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="760" />
+              <mxPoint x="665" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-st-archived" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ArchivedProgramState&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#1F4E9A&quot;&gt;«concrete state · State»&lt;/i&gt;&lt;hr&gt;archive(...) → no-op" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#A5C8FF;strokeColor=#1F4E9A;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="State" data-module="planning">
+          <mxGeometry x="1035" y="805" width="290" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-archived-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-archived" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="760" />
+              <mxPoint x="665" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-st-client-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2729;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-client" target="ga-st-context" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-completion-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.9458;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-completion" target="ga-st-context" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-context-program" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.2125;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-context" target="ga-st-program" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-context-program-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="902" y="213" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-context-state" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-context" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-context-state-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="672" y="499" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-factory-state" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5027;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-factory" target="ga-st-state" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-factory-program" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.3939;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-st-factory" target="ga-st-program" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-st-note" value="Проблема: правила життєвого циклу UserProgram були розкидані перевірками status/is_archived у сервісах планування й виконання. Рішення: кожен стан сам вирішує, чи дозволені редагування, планування слотів, активація, архівування, приймання тренувань і завершення (типово — InvalidProgramState); сервіси викликають лише ProgramLifecycle, а program_state_for() обирає початковий стан." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="75" y="995" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-view" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSessionCreateView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«client · DRF view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="520" y="1230" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-facade" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletionService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#B45309&quot;&gt;«facade · Facade»&lt;/i&gt;&lt;hr&gt;complete(...)&lt;br&gt;response_data(fact)&lt;br&gt;_resolve_source(...)&lt;br&gt;_validate_results(...)&lt;br&gt;_estimate_calories(...)&lt;br&gt;_close_slot_and_program(...)&lt;br&gt;_publish(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFC48A;strokeColor=#B45309;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Facade" data-module="execution">
+          <mxGeometry x="520" y="1350" width="360" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-processor" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ExerciseResultProcessor&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;process(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="75" y="1350" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-processor-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.1469;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-processor" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-calories" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CaloriesEstimator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;estimate(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="75" y="1463" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-calories-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-calories" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-builder" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSessionBuilder&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;from_source(...) … build()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="75" y="1576" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-builder-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.8531;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-builder" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-reminder" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ReminderService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#287987&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;close(session)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#287987;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="reminders">
+          <mxGeometry x="965" y="1350" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-reminder-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.1469;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-reminder" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-lifecycle" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramLifecycle&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;accepts_workouts()" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="965" y="1463" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-lifecycle-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-lifecycle" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«subsystem»&lt;/i&gt;&lt;hr&gt;dispatch(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="965" y="1576" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-dispatcher-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.8531;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-facade" target="ga-fa-dispatcher" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-view-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-fa-view" target="ga-fa-facade" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-fa-note" value="Проблема: завершення тренування зачіпає перевірку результатів, калорії, запис факту, нагадування, стан програми й події, а представлення не повинно знати про ці підсистеми. Рішення: CompletedSessionCreateView викликає лише complete() і response_data(); WorkoutCompletionService виконує кроки в одній транзакції." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="75" y="1710" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-client" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramSelectionService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«client»&lt;/i&gt;&lt;hr&gt;create_user_program_from_template(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="1835" y="185" width="430" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-prototype" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramPrototype&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#6B3FA0&quot;&gt;«prototype · Prototype»&lt;/i&gt;&lt;hr&gt;clone(*, user) → UserProgram" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Prototype" data-module="planning">
+          <mxGeometry x="1835" y="335" width="430" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplatePrototype&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#6B3FA0&quot;&gt;«concrete prototype · Prototype»&lt;/i&gt;&lt;hr&gt;template: ProgramTemplate&lt;br&gt;clone(*, user) → UserProgram" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Prototype" data-module="planning">
+          <mxGeometry x="1835" y="505" width="430" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-src-template" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplate&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="1435" y="530.5" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-program" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;UserProgram&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="2365" y="530.5" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-source" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-template" target="ga-pr-src-template" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-source-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="1742" y="538.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-creates" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-template" target="ga-pr-dst-program" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-creates-label" value="«create»" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2285" y="538.5" width="60" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;TemplateWorkoutPrototype&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#6B3FA0&quot;&gt;«concrete prototype · Prototype»&lt;/i&gt;&lt;hr&gt;workout: ProgramTemplateWorkout&lt;br&gt;clone_into(program) → UserProgramWorkout" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Prototype" data-module="planning">
+          <mxGeometry x="1835" y="705" width="430" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-src-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplateWorkout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="1435" y="730.5" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;UserProgramWorkout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="2365" y="730.5" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout-source" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-workout" target="ga-pr-src-workout" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout-source-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="1742" y="738.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout-creates" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-workout" target="ga-pr-dst-workout" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout-creates-label" value="«create»" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2285" y="738.5" width="60" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutExercisePrototype&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#6B3FA0&quot;&gt;«concrete prototype · Prototype»&lt;/i&gt;&lt;hr&gt;exercise: WorkoutExercise&lt;br&gt;clone_into(workout) → UserProgramExercise" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#D7B8FF;strokeColor=#6B3FA0;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Prototype" data-module="planning">
+          <mxGeometry x="1835" y="905" width="430" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-src-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutExercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="1435" y="930.5" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;UserProgramExercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
+          <mxGeometry x="2365" y="930.5" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-exercise-source" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-exercise" target="ga-pr-src-exercise" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-exercise-source-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="1742" y="938.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-exercise-creates" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-exercise" target="ga-pr-dst-exercise" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-exercise-creates-label" value="«create»" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2285" y="938.5" width="60" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-client-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-client" target="ga-pr-prototype" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-realizes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-template" target="ga-pr-prototype" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-template-workout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-template" target="ga-pr-workout" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-workout-exercise" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-workout" target="ga-pr-exercise" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-program-workout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;startArrow=diamond;startFill=1;endArrow=none;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-dst-program" target="ga-pr-dst-workout" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-program-workout-sm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2532" y="598.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-program-workout-tm" value="1..*" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2532" y="704.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-workout-exercise" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;startArrow=diamond;startFill=1;endArrow=none;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-pr-dst-workout" target="ga-pr-dst-exercise" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-workout-exercise-sm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2532" y="798.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-dst-workout-exercise-tm" value="1..*" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2532" y="904.5" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-pr-note" value="Проблема: ProgramSelectionService вручну копіював ProgramTemplate → ProgramTemplateWorkout → WorkoutExercise у персональну програму. Рішення: кожен прототип клонує свій рівень і делегує вкладені рівні, тож UserProgram стає незалежною глибокою копією шаблону; сервіс лише блокує, перевіряє придатність і викликає clone()." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="1435" y="1065" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-director" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletionService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#0E7480&quot;&gt;«director · Builder»&lt;/i&gt;&lt;hr&gt;complete(...)&lt;br&gt;_complete_atomic(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Builder" data-module="execution">
+          <mxGeometry x="1435" y="1300" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSessionBuilder&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#0E7480&quot;&gt;«builder · Builder»&lt;/i&gt;&lt;hr&gt;from_source(...)&lt;br&gt;with_weight(weight)&lt;br&gt;with_calories(estimate)&lt;br&gt;with_idempotency(key, fingerprint)&lt;br&gt;add_results(results)&lt;br&gt;build() → CompletedSession" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#8DE0E6;strokeColor=#0E7480;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Builder" data-module="execution">
+          <mxGeometry x="1920" y="1300" width="420" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-estimate" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CalorieEstimate&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«value object»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="2400" y="1310" width="285" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-validated" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ValidatedExerciseResult&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«value object»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="2400" y="1410" width="285" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-completed" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSession&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="1880" y="1600" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-result" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ExerciseResult&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
+          <mxGeometry x="2320" y="1600" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-director-uses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.4159;exitDx=0;exitDy=0;entryX=0;entryY=0.2541;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-director" target="ga-bu-builder" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder-estimate" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.2216;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-builder" target="ga-bu-estimate" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder-validated" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.7622;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-builder" target="ga-bu-validated" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder-completed" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.2857;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-builder" target="ga-bu-completed" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder-completed-label" value="«create»" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2050" y="1520" width="60" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-builder-result" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8571;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-builder" target="ga-bu-result" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2280" y="1540" />
+              <mxPoint x="2480" y="1540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-bu-builder-result-label" value="«create»" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2490" y="1554" width="60" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-completed-result" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;startArrow=diamond;startFill=1;endArrow=none;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-bu-completed" target="ga-bu-result" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-completed-result-sm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2206" y="1608" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-completed-result-tm" value="1..*" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2282" y="1608" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-bu-note" value="Проблема: CompletedSession має понад двадцять знімкових полів і впорядковані ExerciseResult, які створювалися одним довгим фрагментом сервісу. Рішення: будівельник збирає факт покроково (кожен крок повертає self), перевіряє обов’язкові кроки й одним build() записує факт і результати." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="1435" y="1700" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-dispatcher" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedDispatcher&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«client»&lt;/i&gt;&lt;hr&gt;handlers: list[WorkoutCompletedHandler]&lt;br&gt;register(handler, required)&lt;br&gt;dispatch(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="2795" y="185" width="400" height="131" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-component" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutCompletedHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A3146B&quot;&gt;«component · Decorator»&lt;/i&gt;&lt;hr&gt;handle(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Decorator" data-module="engagement">
+          <mxGeometry x="3400" y="185" width="400" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-decorator" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;HandlerDecorator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A3146B&quot;&gt;«decorator · Decorator»&lt;/i&gt;&lt;hr&gt;inner: WorkoutCompletedHandler&lt;br&gt;handle(event)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Decorator" data-module="engagement">
+          <mxGeometry x="3400" y="435" width="400" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-after-commit" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AfterCommitHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A3146B&quot;&gt;«concrete decorator · Decorator»&lt;/i&gt;&lt;hr&gt;handle(event) → on_commit(inner.handle)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Decorator" data-module="engagement">
+          <mxGeometry x="3200" y="665" width="400" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-isolating" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ErrorIsolatingHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A3146B&quot;&gt;«concrete decorator · Decorator»&lt;/i&gt;&lt;hr&gt;handle(event) → logger.exception on error" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFB3DE;strokeColor=#A3146B;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Decorator" data-module="engagement">
+          <mxGeometry x="3640" y="665" width="400" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-concrete-0" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;PointsLedgerHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«concrete component»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="2795" y="365" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-concrete-0-realizes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-concrete-0" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3350" y="396" />
+              <mxPoint x="3350" y="325" />
+              <mxPoint x="3440" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-de-concrete-1" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«concrete component»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="2795" y="447" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-concrete-1-realizes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-concrete-1" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3350" y="478" />
+              <mxPoint x="3350" y="325" />
+              <mxPoint x="3440" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-de-concrete-2" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeHandler&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«concrete component»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="2795" y="529" width="360" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-concrete-2-realizes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-concrete-2" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3350" y="560" />
+              <mxPoint x="3350" y="325" />
+              <mxPoint x="3440" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-de-dispatcher-handlers" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3588;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-dispatcher" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-dispatcher-handlers-sm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="3202" y="209" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-dispatcher-handlers-tm" value="0..*" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="3360" y="209" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-decorator-realizes" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-decorator" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-decorator-inner" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-decorator" target="ga-de-component" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-decorator-inner-tm" value="1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="3708" y="287" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-decorator-inner-name" value="inner" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="3708" y="350" width="48" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-de-after-commit-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-after-commit" target="ga-de-decorator" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3400" y="605" />
+              <mxPoint x="3600" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-de-isolating-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-de-isolating" target="ga-de-decorator" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3840" y="605" />
+              <mxPoint x="3600" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-de-note" value="Проблема: диспетчер тримав окремі списки обов’язкових і необов’язкових обробників зі спеціальною логікою on_commit і try/except. Рішення: register(handler, required=False) обгортає обробник у AfterCommitHandler(ErrorIsolatingHandler(handler)), тож dispatch() однаково обходить єдиний список handlers, а збій необов’язкового обробника не відкочує транзакцію." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="2795" y="805" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-client" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementEvaluator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«client»&lt;/i&gt;&lt;hr&gt;evaluate(facts, already_earned)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="2795" y="1040" width="380" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-builder" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;build_achievement_chain&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«function»&lt;/i&gt;&lt;hr&gt;→ head: FirstWorkoutRule" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="3260" y="1040" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-handler" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«abstract handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;_next: AchievementRule?&lt;br&gt;set_next(rule) → AchievementRule&lt;br&gt;handle(facts, earned, unlocked) → set&lt;br&gt;code: AchievementCode {abstract}&lt;br&gt;matches(facts): bool {abstract}" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="2795" y="1220" width="420" height="167" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-0" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;FirstWorkoutRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«concrete handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;code = FIRST_WORKOUT&lt;br&gt;matches(): session_count ≥ 1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="3665" y="1040" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-0-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-rule-0" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3600" y="1096.5" />
+              <mxPoint x="3600" y="1303.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-rule-1" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;FiveWorkoutsRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«concrete handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;code = FIVE_WORKOUTS&lt;br&gt;matches(): session_count ≥ 5" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="3665" y="1168" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-1-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-rule-1" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3600" y="1224.5" />
+              <mxPoint x="3600" y="1303.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-rule-2" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;HundredMinutesRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«concrete handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;code = ONE_HUNDRED_MINUTES&lt;br&gt;matches(): total_duration_min ≥ 100" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="3665" y="1296" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-2-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-rule-2" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3600" y="1352.5" />
+              <mxPoint x="3600" y="1303.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-rule-3" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;MarathonerRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«concrete handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;code = MARATHONER&lt;br&gt;matches(): cardio_distance_km ≥ 42.2" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="3665" y="1424" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-3-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-rule-3" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3600" y="1480.5" />
+              <mxPoint x="3600" y="1303.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-rule-4" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;HeavyweightRule&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#5B6B12&quot;&gt;«concrete handler · Chain of Responsibility»&lt;/i&gt;&lt;hr&gt;code = HEAVYWEIGHT&lt;br&gt;matches(): maximum_strength_load_kg ≥ 100" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#C9D98A;strokeColor=#5B6B12;strokeWidth=2.75;" vertex="1" parent="1" data-kind="class" data-pattern="Chain of Responsibility" data-module="engagement">
+          <mxGeometry x="3665" y="1552" width="380" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-rule-4-tree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-rule-4" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3600" y="1608.5" />
+              <mxPoint x="3600" y="1303.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-client-builder" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-client" target="ga-ch-builder" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-client-handler" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5526;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-client" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-builder-handler" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.3571;exitY=1;exitDx=0;exitDy=0;entryX=0.869;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-builder" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3360" y="1180" />
+              <mxPoint x="3160" y="1180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-next" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="ga-ch-handler" target="ga-ch-handler" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2921" y="1427" />
+              <mxPoint x="3089" y="1427" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ga-ch-next-label" value="next 0..1" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="2965" y="1434" width="80" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ga-ch-note" value="Проблема: AchievementEvaluator містив окремий if для кожного досягнення. Рішення: кожне правило перевіряє одне досягнення, пропускає вже отримані коди й передає факти наступному; build_achievement_chain() задає порядок, тож нове досягнення додається новим правилом без змін клієнта. AchievementHandler (Observer) викликає AchievementEvaluator.evaluate()." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="2795" y="1700" width="1250" height="80" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

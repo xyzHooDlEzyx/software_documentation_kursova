@@ -21,6 +21,12 @@ PATTERN_COLOURS = {
     "Strategy": ("#F8B4B4", "#B42318"),
     "Template Method": ("#FFE066", "#B08800"),
     "Observer": ("#8FE3A6", "#1E7B3C"),
+    "State": ("#A5C8FF", "#1F4E9A"),
+    "Prototype": ("#D7B8FF", "#6B3FA0"),
+    "Facade": ("#FFC48A", "#B45309"),
+    "Builder": ("#8DE0E6", "#0E7480"),
+    "Decorator": ("#FFB3DE", "#A3146B"),
+    "Chain of Responsibility": ("#C9D98A", "#5B6B12"),
 }
 MODULE_COLOURS = {
     "identity": ("#EAF2FF", "#345F9A"),
@@ -44,7 +50,9 @@ REQUIRED_GLOBAL_NAMES = {
     "ReportQueryService",
     "StatisticsQueryService",
     "award_program_completion_bonus",
+    "build_achievement_chain",
     "evaluate_program_completion",
+    "program_state_for",
 }
 REQUIRED_PAGE_04_NAMES = {
     "ChallengeAdmin",
@@ -60,6 +68,46 @@ REQUIRED_PAGE_04_NAMES = {
     "average_activity_report",
     "workout_popularity_report",
 }
+EXPECTED_PAGE_COUNT = 5
+REQUIRED_PAGE_05_PARTICIPANTS = {
+    "ProgramState": "State",
+    "DraftProgramState": "State",
+    "ActiveProgramState": "State",
+    "CompletedProgramState": "State",
+    "ArchivedProgramState": "State",
+    "ProgramLifecycle": "State",
+    "ProgramPrototype": "Prototype",
+    "ProgramTemplatePrototype": "Prototype",
+    "TemplateWorkoutPrototype": "Prototype",
+    "WorkoutExercisePrototype": "Prototype",
+    "CompletedSessionBuilder": "Builder",
+    "WorkoutCompletionService": "Facade",
+    "WorkoutCompletedHandler": "Decorator",
+    "HandlerDecorator": "Decorator",
+    "AfterCommitHandler": "Decorator",
+    "ErrorIsolatingHandler": "Decorator",
+    "AchievementRule": "Chain of Responsibility",
+    "FirstWorkoutRule": "Chain of Responsibility",
+    "FiveWorkoutsRule": "Chain of Responsibility",
+    "HundredMinutesRule": "Chain of Responsibility",
+    "MarathonerRule": "Chain of Responsibility",
+    "HeavyweightRule": "Chain of Responsibility",
+}
+REQUIRED_PAGE_05_NAMES = {
+    "AchievementEvaluator",
+    "CompletedSession",
+    "CompletedSessionCreateView",
+    "ExerciseResult",
+    "ProgramSelectionService",
+    "ProgramTemplate",
+    "UserProgram",
+    "UserProgramExercise",
+    "UserProgramWorkout",
+    "WorkoutCompletedDispatcher",
+    "build_achievement_chain",
+    "program_state_for",
+}
+REMOVED_API_FRAGMENTS = {"dispatch_after_commit", "dispatch_required"}
 REQUIRED_MODEL_FIELDS = {
     "Achievement": {"code", "name", "rule_code", "is_archived"},
     "Challenge": {"start_at", "end_at", "goal_kind", "goal_value", "is_archived"},
@@ -82,6 +130,12 @@ LEGEND_PHRASES = {
     "Strategy — взаємозамінний вибір шаблону програми",
     "Template Method — спільний алгоритм перевірки результатів вправ",
     "Observer — реакції на завершення тренування",
+    "State — життєвий цикл персональної програми",
+    "Prototype — глибока копія шаблону в програму користувача",
+    "Builder — покрокове створення факту тренування",
+    "Facade — єдина точка входу для завершення тренування",
+    "Decorator — відкладене й ізольоване виконання обробників",
+    "Chain of Responsibility — ланцюжок правил досягнень",
     "Модуль (блідий фон блоку)",
     "Зв'язки",
     "association",
@@ -109,6 +163,10 @@ TIGHT_CONTAINER_IDS = {
     "ee-observer-container",
     "ee-policy-container",
     "sg-completion",
+    "ga-state-container",
+    "ga-prototype-container",
+    "ga-decorator-container",
+    "ga-chain-container",
 }
 PROHIBITED_NOTE_FRAGMENTS = {
     "Domain dependencies:",
@@ -751,13 +809,32 @@ def check() -> tuple[list[str], list[str]]:
             for pair in sorted(REQUIRED_SERVICE_ENTITY_DEPENDENCIES - dependency_pairs):
                 errors.append(f"[{page_name}] missing service → entity dependency: {pair[0]} → {pair[1]}")
 
+        if page.get("id") == "gof-additional":
+            participants = {
+                (rect.name, cell.get("data-pattern"))
+                for cell in cells
+                if cell.get("data-kind") == "class" and (rect := boxes.get(cell.get("id", ""))) is not None
+            }
+            names = {name for name, _ in participants}
+            for name, pattern in sorted(REQUIRED_PAGE_05_PARTICIPANTS.items()):
+                if (name, pattern) not in participants:
+                    errors.append(f"[{page_name}] missing {pattern} participant: {name}")
+            for missing in sorted(REQUIRED_PAGE_05_NAMES - names):
+                errors.append(f"[{page_name}] missing client/product: {missing}")
+            shown_patterns = {pattern for _, pattern in participants if pattern}
+            for pattern in sorted(set(PATTERN_COLOURS) - {"Strategy", "Template Method", "Observer"} - shown_patterns):
+                errors.append(f"[{page_name}] pattern group has no coloured participant: {pattern}")
+            group_containers = [rect for rect in containers if rect.cell_id.endswith("-container")]
+            if len(group_containers) != 6:
+                errors.append(f"[{page_name}] expected 6 pattern groups, found {len(group_containers)}")
+
         summaries.append(
             f"{page_name}: {class_count} class/function boxes, {enum_count} enums, "
             f"{attribute_count} checked model attributes, {edge_count} edges, {len(legends)} legend"
         )
 
-    if len(pages) != 4:
-        errors.append(f"Expected 4 pages, found {len(pages)}")
+    if len(pages) != EXPECTED_PAGE_COUNT:
+        errors.append(f"Expected {EXPECTED_PAGE_COUNT} pages, found {len(pages)}")
     for missing in sorted(REQUIRED_GLOBAL_NAMES - global_names):
         errors.append(f"Missing required class/function across diagram: {missing}")
     if "NotificationHandler" in global_names:
@@ -765,6 +842,9 @@ def check() -> tuple[list[str], list[str]]:
     all_values = "\n".join(cell.get("value", "") for cell in document.findall(".//mxCell"))
     if "register(handler, required)" not in all_values:
         errors.append("Observer API register(handler, required) is not shown")
+    for fragment in sorted(REMOVED_API_FRAGMENTS):
+        if fragment in all_values:
+            errors.append(f"Removed dispatcher API is still shown: {fragment}")
     for model_name, required_fields in REQUIRED_MODEL_FIELDS.items():
         missing_fields = required_fields - shown_fields.get(model_name, set())
         for field_name in sorted(missing_fields):
