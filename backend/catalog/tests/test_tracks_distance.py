@@ -90,16 +90,15 @@ def test_admin_form_rejects_turning_off_distance_in_use(client: Client):
     client.force_login(admin)
 
     response = client.post(
-        reverse("admin:catalog_exercise_change", args=[run.pk]),
+        reverse("catalog_exercises:edit", args=[run.pk]),
         {
             "name": "Біг",
             "description": "",
             "category": ExerciseCategory.CARDIO,
-            "_save": "Save",
         },
     )
     assert response.status_code == 200
-    assert "tracks_distance" in response.context["adminform"].form.errors
+    assert "tracks_distance" in response.context["form"].errors
     run.refresh_from_db()
     assert run.tracks_distance
 

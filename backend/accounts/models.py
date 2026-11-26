@@ -61,6 +61,16 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.email
 
 
+class BusinessUser(User):
+    """Proxy used by the restricted Wagtail account-status view."""
+
+    class Meta:
+        proxy = True
+        default_permissions = ()
+        verbose_name = "користувач"
+        verbose_name_plural = "користувачі"
+
+
 class Profile(models.Model):
     user = models.OneToOneField(
         "accounts.User",

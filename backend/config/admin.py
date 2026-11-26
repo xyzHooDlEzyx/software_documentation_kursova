@@ -6,6 +6,17 @@ def is_active_staff(request) -> bool:
     return bool(user and user.is_active and user.is_staff)
 
 
+def _technical_admin_permission(request) -> bool:
+    user = request.user
+    return bool(user and user.is_active and user.is_superuser)
+
+
+def restrict_default_admin_to_superusers() -> None:
+    """Keep Django Admin as a technical superuser-only panel."""
+
+    admin.site.has_permission = _technical_admin_permission
+
+
 class AdministratorModelAdmin(admin.ModelAdmin):
     """Require active staff and explicit model permissions; disallow deletion."""
 

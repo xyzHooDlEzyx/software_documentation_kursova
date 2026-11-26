@@ -23,8 +23,18 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "django.contrib.postgres",
     "django.contrib.staticfiles",
+    "taggit",
+    "modelcluster",
+    "wagtail.sites",
+    "wagtail.users",
+    "wagtail.snippets",
+    "wagtail.search",
+    "wagtail.admin",
+    "wagtail",
     "rest_framework",
+    "config.apps.ConfigConfig",
     "accounts.apps.AccountsConfig",
     "catalog.apps.CatalogConfig",
     "planning.apps.PlanningConfig",
@@ -159,5 +169,11 @@ LANGUAGE_CODE = "uk"
 TIME_ZONE = "Europe/Kyiv"
 USE_I18N = True
 USE_TZ = True
+WAGTAIL_SITE_NAME = "Фітнес-трекер — адміністрування"
+WAGTAILADMIN_BASE_URL = os.getenv(
+    "WAGTAILADMIN_BASE_URL", "http://localhost:8000"
+).rstrip("/")
+WAGTAIL_I18N_ENABLED = False
+WAGTAIL_ENABLE_UPDATE_CHECK = False
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

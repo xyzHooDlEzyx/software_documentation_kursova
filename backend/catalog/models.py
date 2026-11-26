@@ -1,6 +1,8 @@
 from decimal import Decimal
 
 from django.db import models
+from modelcluster.fields import ParentalKey
+from modelcluster.models import ClusterableModel
 
 from accounts.models import ExperienceLevel, FitnessGoal
 
@@ -63,6 +65,8 @@ class Exercise(models.Model):
 
     class Meta:
         db_table = "exercises"
+        verbose_name = "вправа"
+        verbose_name_plural = "вправи"
         ordering = ["name", "id"]
         indexes = [
             models.Index(
@@ -100,7 +104,7 @@ class Exercise(models.Model):
         return self.name
 
 
-class Workout(models.Model):
+class Workout(ClusterableModel):
     name = models.CharField(max_length=160)
     description = models.TextField(blank=True, default="", db_default="")
     category = models.CharField(max_length=24, choices=ExerciseCategory.choices)
@@ -114,6 +118,8 @@ class Workout(models.Model):
 
     class Meta:
         db_table = "workouts"
+        verbose_name = "тренування"
+        verbose_name_plural = "тренування"
         ordering = ["name", "id"]
         indexes = [
             models.Index(
@@ -147,7 +153,7 @@ class Workout(models.Model):
 
 
 class WorkoutExercise(models.Model):
-    workout = models.ForeignKey(
+    workout = ParentalKey(
         "catalog.Workout",
         on_delete=models.CASCADE,
         related_name="workout_exercises",
@@ -213,7 +219,7 @@ class WorkoutExercise(models.Model):
         return f"WorkoutExercise(workout={self.workout_id}, pos={self.position})"
 
 
-class ProgramTemplate(models.Model):
+class ProgramTemplate(ClusterableModel):
     name = models.CharField(max_length=160)
     description = models.TextField(blank=True, default="", db_default="")
     fitness_goal = models.CharField(max_length=20, choices=FitnessGoal.choices)
@@ -228,6 +234,8 @@ class ProgramTemplate(models.Model):
 
     class Meta:
         db_table = "program_templates"
+        verbose_name = "шаблон програми"
+        verbose_name_plural = "шаблони програм"
         ordering = ["id"]
         indexes = [
             models.Index(
@@ -261,7 +269,7 @@ class ProgramTemplate(models.Model):
 
 
 class ProgramTemplateWorkout(models.Model):
-    program_template = models.ForeignKey(
+    program_template = ParentalKey(
         "catalog.ProgramTemplate",
         on_delete=models.CASCADE,
         related_name="program_template_workouts",

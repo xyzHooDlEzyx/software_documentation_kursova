@@ -1,7 +1,10 @@
+import json
+
 import pytest
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.models import Group
 from django.db import IntegrityError, transaction
+from django.urls import reverse
 from rest_framework.test import APIClient
 
 User = get_user_model()
@@ -309,16 +312,22 @@ def test_admin_deactivation_requires_explicit_permission():
     target = User.objects.create_user("target@example.test", PASSWORD)
     client = APIClient()
     client.force_login(staff)
-    assert client.get("/admin/accounts/user/").status_code == 403
+    assert client.get("/admin/accounts/users/").status_code == 302
     group = Group.objects.get(name="Administrator")
     staff.groups.add(group)
     staff = User.objects.get(pk=staff.pk)
     client.force_login(staff)
-    assert client.get("/admin/accounts/user/").status_code == 200
-    assert client.get(f"/admin/accounts/user/{target.pk}/change/").status_code == 403
+    staff = User.objects.get(pk=staff.pk)
+    client.force_login(staff)
+    assert client.get("/admin/accounts/users/").status_code == 200
+    assert client.get(f"/admin/accounts/users/edit/{target.pk}/").status_code == 404
     response = client.post(
-        "/admin/accounts/user/",
-        {"action": "deactivate_accounts", "_selected_action": [target.pk, staff.pk]},
+        reverse(
+            "wagtail_bulk_action",
+            args=["accounts", "businessuser", "deactivate"],
+        )
+        + f"?id={target.pk}&id={staff.pk}",
+        {},
     )
     assert response.status_code == 302
     target.refresh_from_db()
@@ -333,11 +342,11 @@ def test_technical_superuser_can_assign_staff_group_without_password_exposure():
     group = Group.objects.get(name="Administrator")
     client = APIClient()
     client.force_login(root)
-    page = client.get(f"/admin/accounts/user/{member.pk}/change/")
+    page = client.get(f"/django-admin/accounts/user/{member.pk}/change/")
     assert page.status_code == 200
     assert "password" not in page.context["adminform"].form.fields
     response = client.post(
-        f"/admin/accounts/user/{member.pk}/change/",
+        f"/django-admin/accounts/user/{member.pk}/change/",
         {"is_active": "on", "is_staff": "on", "groups": [group.pk], "_save": "Save"},
     )
     assert response.status_code == 302
@@ -357,5 +366,84 @@ def test_administrator_group_is_provisioned_by_migration():
         "change_workout",
         "add_programtemplate",
         "change_programtemplate",
+        "access_admin",
     } <= codenames
     assert not any(code.startswith("delete_") for code in codenames)
+
+
+@pytest.mark.django_db
+def test_wagtail_dashboard_and_technical_admin_boundaries(client):
+    administrator = User.objects.create_user(
+        "administrator@example.test", PASSWORD, is_staff=True
+    )
+    administrator.groups.add(Group.objects.get(name="Administrator"))
+    regular = User.objects.create_user("regular@example.test", PASSWORD)
+    root = User.objects.create_superuser("root-dashboard@example.test", PASSWORD)
+
+    client.force_login(regular)
+    assert client.get(reverse("wagtailadmin_home")).status_code == 302
+
+    client.force_login(administrator)
+    dashboard = client.get(reverse("wagtailadmin_home"))
+    assert dashboard.status_code == 200
+    content = dashboard.content.decode()
+    for label in ("Каталог", "Залучення", "Користувачі", "Звіти"):
+        # The sidebar menu is rendered from JSON props with escaped Unicode.
+        assert label in content or json.dumps(label)[1:-1] in content
+    assert client.get("/django-admin/").status_code == 302
+
+    client.force_login(root)
+    assert client.get("/django-admin/").status_code == 200
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/admin/catalog/exercises/delete/1/",
+        "/admin/catalog/workouts/delete/1/",
+        "/admin/catalog/program-templates/delete/1/",
+        "/admin/engagement/challenges/delete/1/",
+        "/admin/engagement/achievements/delete/1/",
+        "/admin/accounts/users/delete/1/",
+    ],
+)
+def test_wagtail_business_delete_urls_are_unavailable(client, url):
+    root = User.objects.create_superuser(
+        f"root-{abs(hash(url))}@example.test", PASSWORD
+    )
+    client.force_login(root)
+    assert client.get(url).status_code == 404
+
+
+@pytest.mark.django_db
+def test_wagtail_user_list_hides_superusers_from_administrator(client):
+    administrator = User.objects.create_user("lister@example.test", PASSWORD)
+    administrator.groups.add(Group.objects.get(name="Administrator"))
+    root = User.objects.create_superuser("hidden-root@example.test", PASSWORD)
+    visible = User.objects.create_user("visible@example.test", PASSWORD)
+
+    client.force_login(administrator)
+    listing = client.get("/admin/accounts/users/")
+    assert listing.status_code == 200
+    content = listing.content.decode()
+    assert visible.email in content
+    assert root.email not in content
+    response = client.post(f"/admin/accounts/users/deactivate/{root.pk}/")
+    # Wagtail turns PermissionDenied into a redirect to the dashboard.
+    assert response.status_code in (302, 403, 404)
+    assert response.status_code != 302 or response.url == "/admin/"
+    root.refresh_from_db()
+    assert root.is_active
+
+
+@pytest.mark.django_db
+def test_wagtail_dashboard_shows_catalog_summary(client):
+    administrator = User.objects.create_user("dashboard@example.test", PASSWORD)
+    administrator.groups.add(Group.objects.get(name="Administrator"))
+    client.force_login(administrator)
+    content = client.get(reverse("wagtailadmin_home")).content.decode()
+    assert "Огляд системи" in content
+    assert "Популярність тренувань" in content
+    # The project has no Wagtail pages, so the page search box is hidden.
+    assert 'role="search"' not in content

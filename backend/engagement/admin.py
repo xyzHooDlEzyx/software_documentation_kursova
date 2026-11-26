@@ -1,27 +1,9 @@
-from django import forms
 from django.contrib import admin
 
 from config.admin import AdministratorModelAdmin
 
+from .admin_forms import ChallengeAdminForm
 from .models import Achievement, Challenge
-
-
-class ChallengeAdminForm(forms.ModelForm):
-    class Meta:
-        model = Challenge
-        fields = "__all__"
-
-    def clean(self):
-        cleaned = super().clean()
-        if self.instance.pk and self.instance.participations.exists():
-            immutable = ("start_at", "end_at", "goal_kind", "goal_value")
-            for field_name in immutable:
-                if field_name in self.changed_data:
-                    self.add_error(
-                        field_name,
-                        "Поле не можна змінювати після появи учасників.",
-                    )
-        return cleaned
 
 
 @admin.register(Challenge)

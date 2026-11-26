@@ -1,0 +1,63 @@
+{% extends "wagtailadmin/base.html" %}
+
+{% block titletag %}{{ report_id }} — {{ title }}{% endblock %}
+
+{% block content %}
+  {% include "wagtailadmin/shared/header.html" with title=title subtitle=report_id icon=header_icon only %}
+  <div class="nice-padding">
+    <form method="get">
+      <ul class="fields" style="max-width:22rem">
+        {{ form.as_ul }}
+      </ul>
+      <div class="w-flex w-flex-wrap w-items-center w-gap-4 w-mt-4">
+        <button type="submit" class="button">Сформувати</button>
+        {% if rows != None %}
+          <a class="button button-secondary" href="?{{ csv_query }}{% if csv_query %}&amp;{% endif %}format=csv">Експортувати CSV</a>
+        {% endif %}
+      </div>
+    </form>
+
+    {% if rows != None %}
+      {% if rows %}
+        <section class="w-panel">
+          <h2>{{ chart_title|default:"Діаграма" }}</h2>
+          <svg viewBox="0 0 900 {% widthratio chart_rows|length 1 52 %}" role="img" aria-label="{{ title }}" style="max-width:900px;width:100%;height:auto;color:var(--w-color-text-context)">
+            {% for row in chart_rows %}
+              <g transform="translate(0 {% widthratio forloop.counter0 1 52 %})">
+                {% if kind == "popularity" %}
+                  <text x="5" y="26" fill="currentColor">{{ row.source_workout__name }}</text>
+                  <rect x="290" y="6" width="{% widthratio row.completed_count chart_max 500 %}" height="32" style="fill:var(--w-color-secondary, #007d7e)"></rect>
+                  <text x="895" y="26" text-anchor="end" fill="currentColor">{{ row.completed_count }}</text>
+                {% else %}
+                  <text x="5" y="26" fill="currentColor">{{ row.0 }}</text>
+                  <rect x="290" y="6" width="{% widthratio row.1 chart_max 500 %}" height="32" style="fill:var(--w-color-secondary, #007d7e)"></rect>
+                  <text x="895" y="26" text-anchor="end" fill="currentColor">{{ row.1 }}</text>
+                {% endif %}
+              </g>
+            {% endfor %}
+          </svg>
+        </section>
+      {% endif %}
+
+      <div class="w-overflow-x-auto">
+        <table class="listing">
+          {% if kind == "popularity" %}
+            <thead><tr><th>ID</th><th>Назва</th><th>Архівне</th><th>Завершення</th></tr></thead>
+            <tbody>{% for row in rows %}<tr><td>{{ row.source_workout_id }}</td><td>{{ row.source_workout__name }}</td><td>{{ row.source_workout__is_archived|yesno:"так,ні" }}</td><td>{{ row.completed_count }}</td></tr>{% empty %}<tr><td colspan="4">Немає даних.</td></tr>{% endfor %}</tbody>
+          {% else %}
+            <thead><tr><th>Показник</th><th>Значення</th></tr></thead>
+            <tbody>{% for row in rows %}<tr><td>{{ row.0 }}</td><td>{{ row.1 }}</td></tr>{% endfor %}</tbody>
+          {% endif %}
+        </table>
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <nav aria-label="Сторінки">
+          {% if page_obj.has_previous %}<a href="?{{ csv_query }}&amp;page={{ page_obj.previous_page_number }}">Попередня</a>{% endif %}
+          <span>Сторінка {{ page_obj.number }} з {{ page_obj.paginator.num_pages }}</span>
+          {% if page_obj.has_next %}<a href="?{{ csv_query }}&amp;page={{ page_obj.next_page_number }}">Наступна</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endblock %}

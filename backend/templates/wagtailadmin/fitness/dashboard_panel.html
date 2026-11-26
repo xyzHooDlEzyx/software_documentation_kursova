@@ -1,0 +1,26 @@
+<section class="w-panel w-mt-8" aria-labelledby="fitness-summary-heading">
+  <div class="w-panel__header">
+    <h2 class="w-panel__heading w-h2" id="fitness-summary-heading">Огляд системи</h2>
+  </div>
+  <div class="w-panel__content">
+    <table class="listing">
+      <thead><tr><th>Розділ</th><th>Опубліковано</th><th>Архівовано</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td><a href="{{ item.url }}">{{ item.label }}</a></td>
+            <td>{{ item.active }}</td>
+            <td>{{ item.archived }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if reports %}
+      <p class="w-mt-4">
+        {% for report in reports %}
+          <a class="button button-secondary w-mr-2" href="{{ report.url }}">{{ report.label }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+  </div>
+</section>

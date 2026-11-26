@@ -1,6 +1,5 @@
 import csv
 
-from django.contrib import admin
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.http import HttpResponse
@@ -11,11 +10,8 @@ from .selectors import ReportQueryService
 
 
 def _require_report_permission(request):
-    if not (
-        request.user.is_active
-        and request.user.is_staff
-        and request.user.has_perm("reporting.view_reports")
-    ):
+    # Wagtail admin access is checked by the admin URLs; reports need their own perm.
+    if not (request.user.is_active and request.user.has_perm("reporting.view_reports")):
         raise PermissionDenied
 
 
@@ -37,22 +33,19 @@ def _csv_response(filename, headers, rows):
     return response
 
 
-def _base_context(request, *, title, form, report_id):
+def _base_context(*, title, form, report_id):
     return {
-        **admin.site.each_context(request),
         "title": title,
         "form": form,
         "report_id": report_id,
-        "opts": {"app_label": "reporting"},
+        "header_icon": "site",
     }
 
 
 def workout_popularity_report(request):
     _require_report_permission(request)
     form = ReportPeriodForm(request.GET or None)
-    context = _base_context(
-        request, title="Популярність тренувань", form=form, report_id="R02"
-    )
+    context = _base_context(title="Популярність тренувань", form=form, report_id="R02")
     if form.is_valid():
         start_at, end_at = form.utc_bounds()
         rows = list(
@@ -85,15 +78,13 @@ def workout_popularity_report(request):
                 "kind": "popularity",
             }
         )
-    return render(request, "admin/reporting/report.html", context)
+    return render(request, "wagtailadmin/reporting/report.html", context)
 
 
 def average_activity_report(request):
     _require_report_permission(request)
     form = ReportPeriodForm(request.GET or None)
-    context = _base_context(
-        request, title="Середня активність", form=form, report_id="R03"
-    )
+    context = _base_context(title="Середня активність", form=form, report_id="R03")
     if form.is_valid():
         start_at, end_at = form.utc_bounds()
         result = ReportQueryService.average_activity(start_at=start_at, end_at=end_at)
@@ -112,9 +103,11 @@ def average_activity_report(request):
             {
                 "rows": rows,
                 "csv_query": request.GET.urlencode().replace("format=csv", ""),
-                "chart_rows": rows,
-                "chart_max": max((float(value) for _, value in rows), default=0),
+                # Only per-user workout averages share one unit, so only they are drawn.
+                "chart_rows": [rows[4], rows[6]],
+                "chart_max": max(float(rows[4][1]), float(rows[6][1])),
+                "chart_title": "Тренувань на одного користувача",
                 "kind": "average",
             }
         )
-    return render(request, "admin/reporting/report.html", context)
+    return render(request, "wagtailadmin/reporting/report.html", context)

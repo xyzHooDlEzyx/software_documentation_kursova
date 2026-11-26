@@ -98,6 +98,8 @@ class Achievement(models.Model):
 
     class Meta:
         db_table = "achievements"
+        verbose_name = "досягнення"
+        verbose_name_plural = "досягнення"
         ordering = ["code"]
         indexes = [
             models.Index(fields=["is_archived", "code"], name="ach_arch_code_idx")
@@ -149,6 +151,8 @@ class Challenge(models.Model):
 
     class Meta:
         db_table = "challenges"
+        verbose_name = "челендж"
+        verbose_name_plural = "челенджі"
         ordering = ["start_at", "id"]
         indexes = [
             models.Index(

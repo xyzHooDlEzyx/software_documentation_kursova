@@ -383,17 +383,19 @@ def test_admin_reports_permission_and_empty_denominators(client):
         "staff@example.test", "SecurePass2026!", is_staff=True
     )
     client.force_login(staff)
-    url = reverse("admin-average-activity-report")
+    url = reverse("reporting_average_activity")
     assert (
         client.get(
             url, {"start_date": "2026-10-01", "end_date": "2026-11-01"}
         ).status_code
-        == 403
+        == 302
     )
     grant_report_permission(staff)
-    index = client.get(reverse("admin:index"))
-    assert reverse("admin-workout-popularity-report").encode() in index.content
-    assert reverse("admin-average-activity-report").encode() in index.content
+    staff = User.objects.get(pk=staff.pk)
+    client.force_login(staff)
+    index = client.get(reverse("wagtailadmin_home"))
+    assert reverse("reporting_workout_popularity").encode() in index.content
+    assert reverse("reporting_average_activity").encode() in index.content
     response = client.get(url, {"start_date": "2020-01-01", "end_date": "2020-02-01"})
     assert response.status_code == 200
     # HTML is localised for uk (decimal comma); CSV stays machine-readable.
@@ -417,7 +419,7 @@ def test_popularity_archived_order_csv_bom_and_formula_escape(phase8, client):
     )
     grant_report_permission(staff)
     client.force_login(staff)
-    url = reverse("admin-workout-popularity-report")
+    url = reverse("reporting_workout_popularity")
     params = {"start_date": "2026-10-01", "end_date": "2026-11-01", "format": "csv"}
     response = client.get(url, params)
     assert response.status_code == 200
@@ -449,7 +451,7 @@ def test_average_activity_includes_deactivated_user_and_half_up(phase8, client):
     grant_report_permission(staff)
     client.force_login(staff)
     response = client.get(
-        reverse("admin-average-activity-report"),
+        reverse("reporting_average_activity"),
         {"start_date": "2026-10-01", "end_date": "2026-11-01"},
     )
     assert response.status_code == 200

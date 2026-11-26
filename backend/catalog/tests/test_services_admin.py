@@ -250,13 +250,13 @@ class TestCatalogPublicationService:
 
 
 @pytest.mark.django_db
-class TestDjangoAdminPublicationAtomicity:
-    """Tests atomic savepoint rollback on invalid inline composition in Django Admin."""
+class TestWagtailAdminPublicationAtomicity:
+    """Tests atomic rollback on invalid inline composition in Wagtail Admin."""
 
     def test_admin_access_restricted_to_staff(
         self, client: Client, admin_user, non_staff_user
     ):
-        admin_url = reverse("admin:catalog_workout_changelist")
+        admin_url = reverse("catalog_workouts:index")
 
         # Unauthenticated -> redirect to login
         res = client.get(admin_url)
@@ -276,7 +276,7 @@ class TestDjangoAdminPublicationAtomicity:
         self, client: Client, admin_user
     ):
         client.force_login(admin_user)
-        add_url = reverse("admin:catalog_workout_add")
+        add_url = reverse("catalog_workouts:add")
 
         initial_count = Workout.objects.count()
 
@@ -302,7 +302,7 @@ class TestDjangoAdminPublicationAtomicity:
         self, client: Client, admin_user
     ):
         client.force_login(admin_user)
-        add_url = reverse("admin:catalog_programtemplate_add")
+        add_url = reverse("catalog_program_templates:add")
 
         initial_count = ProgramTemplate.objects.count()
 
@@ -357,7 +357,7 @@ class TestDjangoAdminPublicationAtomicity:
             program_template=template, workout=workout, position=1
         )
 
-        change_url = reverse("admin:catalog_programtemplate_change", args=[template.pk])
+        change_url = reverse("catalog_program_templates:edit", args=[template.pk])
 
         # Submit update with DELETE flag set on the only workout inline
         post_data = {
@@ -409,12 +409,12 @@ class TestAdminCannotBypassCatalogRules:
         self, client: Client, staff_without_permissions
     ):
         client.force_login(staff_without_permissions)
-        res = client.get(reverse("admin:catalog_workout_changelist"))
-        assert res.status_code == 403
+        res = client.get(reverse("catalog_workouts:index"))
+        assert res.status_code == 302
 
     @pytest.mark.parametrize(
         "url",
-        ["/admin/catalog/workoutexercise/", "/admin/catalog/programtemplateworkout/"],
+        ["/admin/catalog/workout-exercises/", "/admin/catalog/template-workouts/"],
     )
     def test_join_tables_have_no_standalone_admin(
         self, client: Client, admin_user, url
@@ -427,12 +427,12 @@ class TestAdminCannotBypassCatalogRules:
         client.force_login(admin_user)
 
         for url in (
-            reverse("admin:catalog_exercise_change", args=[exercise.pk]),
-            reverse("admin:catalog_workout_change", args=[workout.pk]),
+            reverse("catalog_exercises:edit", args=[exercise.pk]),
+            reverse("catalog_workouts:edit", args=[workout.pk]),
         ):
             page = client.get(url)
             assert page.status_code == 200
-            assert "is_archived" not in page.context["adminform"].form.fields
+            assert "is_archived" not in page.context["form"].fields
 
     def test_category_change_of_used_exercise_is_rejected(self):
         exercise, _ = self._strength_workout()
@@ -449,7 +449,7 @@ class TestAdminCannotBypassCatalogRules:
         client.force_login(admin_user)
 
         response = client.post(
-            reverse("admin:catalog_exercise_change", args=[exercise.pk]),
+            reverse("catalog_exercises:edit", args=[exercise.pk]),
             {
                 "name": exercise.name,
                 "description": "",
@@ -458,7 +458,7 @@ class TestAdminCannotBypassCatalogRules:
             },
         )
         assert response.status_code == 200
-        assert "category" in response.context["adminform"].form.errors
+        assert "category" in response.context["form"].errors
         exercise.refresh_from_db()
         assert exercise.category == ExerciseCategory.STRENGTH
 
@@ -469,12 +469,30 @@ class TestAdminCannotBypassCatalogRules:
         exercise.category = ExerciseCategory.YOGA
         CatalogPublicationService.validate_exercise_category_change(exercise)
 
+    def test_archive_action_uses_service_guard(self, client: Client, admin_user):
+        exercise, workout = self._strength_workout()
+        client.force_login(admin_user)
+
+        rejected = client.post(
+            reverse("catalog_exercises:archive", args=[exercise.pk]),
+            follow=True,
+        )
+        exercise.refresh_from_db()
+        assert rejected.status_code == 200
+        assert not exercise.is_archived
+        assert "Не вдалося архівувати" in rejected.content.decode()
+
+        client.post(reverse("catalog_workouts:archive", args=[workout.pk]))
+        client.post(reverse("catalog_exercises:archive", args=[exercise.pk]))
+        exercise.refresh_from_db()
+        assert exercise.is_archived
+
 
 @pytest.mark.django_db
 def test_exercise_without_met_data_can_be_created_in_admin(client: Client, admin_user):
     client.force_login(admin_user)
     response = client.post(
-        reverse("admin:catalog_exercise_add"),
+        reverse("catalog_exercises:add"),
         {"name": "Розтяжка", "description": "", "category": ExerciseCategory.YOGA},
     )
     assert response.status_code == 302

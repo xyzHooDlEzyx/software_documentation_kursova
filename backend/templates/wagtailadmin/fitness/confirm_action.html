@@ -1,0 +1,16 @@
+{% extends "wagtailadmin/base.html" %}
+{% load wagtailadmin_tags %}
+
+{% block titletag %}{{ title }} — {{ object }}{% endblock %}
+
+{% block content %}
+  {% include "wagtailadmin/shared/header.html" with title=title subtitle=object icon=header_icon only %}
+  <div class="nice-padding">
+    <p>Підтвердьте дію для «{{ object }}».</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="button">{{ action_label }}</button>
+      <a href="{{ index_url }}" class="button button-secondary">Скасувати</a>
+    </form>
+  </div>
+{% endblock %}

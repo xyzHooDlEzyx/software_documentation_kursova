@@ -9,7 +9,6 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.db import IntegrityError, connections, transaction
-from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -507,16 +506,13 @@ def test_admin_permissions_and_private_models_not_registered(base_data):
     user.save(update_fields=["is_staff"])
     client = APIClient()
     client.force_login(user)
-    assert (
-        client.get(reverse("admin:engagement_challenge_changelist")).status_code == 403
-    )
+    assert client.get(reverse("engagement_challenges:index")).status_code == 302
 
     user.groups.add(Group.objects.get(name="Administrator"))
-    assert client.get(reverse("admin:engagement_challenge_add")).status_code == 200
-    assert (
-        client.get(reverse("admin:engagement_achievement_changelist")).status_code
-        == 200
-    )
+    user = User.objects.get(pk=user.pk)
+    client.force_login(user)
+    assert client.get(reverse("engagement_challenges:add")).status_code == 200
+    assert client.get(reverse("engagement_achievements:index")).status_code == 200
     assert admin.site.is_registered(Challenge)
     assert admin.site.is_registered(Achievement)
     for model in (
@@ -539,11 +535,22 @@ def test_view_only_staff_cannot_run_challenge_publish_actions(base_data):
             content_type__app_label="engagement", codename="view_challenge"
         )
     )
-    request = RequestFactory().get(reverse("admin:engagement_challenge_changelist"))
-    request.user = user
-    actions = admin.site.get_model_admin(Challenge).get_actions(request)
-    assert "publish_selected" not in actions
-    assert "unpublish_selected" not in actions
+    client = APIClient()
+    client.force_login(user)
+    challenge = Challenge.objects.create(
+        name="Лише перегляд",
+        start_at=timezone.now(),
+        end_at=timezone.now() + timedelta(days=1),
+        goal_kind="workouts",
+        goal_value=1,
+        is_archived=True,
+    )
+    response = client.post(
+        reverse("engagement_challenges:publish", args=[challenge.pk])
+    )
+    assert response.status_code == 302
+    challenge.refresh_from_db()
+    assert challenge.is_archived
 
 
 @pytest.mark.django_db
@@ -555,14 +562,20 @@ def test_administrator_cannot_delete_or_change_achievement(base_data):
     client = APIClient()
     client.force_login(user)
     achievement = Achievement.objects.get(code=AchievementCode.FIRST_WORKOUT)
-    change_url = reverse("admin:engagement_achievement_change", args=[achievement.pk])
-    delete_url = reverse("admin:engagement_achievement_delete", args=[achievement.pk])
     before = achievement.name
-    response = client.post(change_url, {"name": "Змінено"})
+    response = client.post(
+        f"/admin/engagement/achievements/edit/{achievement.pk}/",
+        {"name": "Змінено"},
+    )
     achievement.refresh_from_db()
-    assert response.status_code == 403
+    assert response.status_code == 404
     assert achievement.name == before
-    assert client.get(delete_url).status_code == 403
+    assert (
+        client.get(
+            f"/admin/engagement/achievements/delete/{achievement.pk}/"
+        ).status_code
+        == 404
+    )
 
 
 @pytest.mark.django_db
@@ -575,40 +588,79 @@ def test_administrator_can_add_change_and_publish_challenge(base_data):
     client.force_login(user)
     now = timezone.localtime().replace(second=0, microsecond=0)
     response = client.post(
-        reverse("admin:engagement_challenge_add"),
+        reverse("engagement_challenges:add"),
         {
             "name": "Адмін-челендж",
-            "start_at_0": now.date().isoformat(),
-            "start_at_1": now.time().isoformat(timespec="minutes"),
-            "end_at_0": (now + timedelta(days=2)).date().isoformat(),
-            "end_at_1": now.time().isoformat(timespec="minutes"),
+            "start_at": now.strftime("%Y-%m-%d %H:%M:%S"),
+            "end_at": (now + timedelta(days=2)).strftime("%Y-%m-%d %H:%M:%S"),
             "goal_kind": "workouts",
             "goal_value": "3",
-            "_save": "Зберегти",
         },
     )
     assert response.status_code == 302
     challenge = Challenge.objects.get(name="Адмін-челендж")
     change = client.post(
-        reverse("admin:engagement_challenge_change", args=[challenge.pk]),
+        reverse("engagement_challenges:edit", args=[challenge.pk]),
         {
             "name": "Оновлений челендж",
-            "start_at_0": timezone.localtime(challenge.start_at).date().isoformat(),
-            "start_at_1": timezone.localtime(challenge.start_at)
-            .time()
-            .isoformat(timespec="minutes"),
-            "end_at_0": timezone.localtime(challenge.end_at).date().isoformat(),
-            "end_at_1": timezone.localtime(challenge.end_at)
-            .time()
-            .isoformat(timespec="minutes"),
+            "start_at": timezone.localtime(challenge.start_at).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "end_at": timezone.localtime(challenge.end_at).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
             "goal_kind": challenge.goal_kind,
             "goal_value": str(challenge.goal_value),
-            "_save": "Зберегти",
         },
     )
     assert change.status_code == 302
     challenge.refresh_from_db()
     assert challenge.name == "Оновлений челендж"
-    assert not admin.site.get_model_admin(Challenge).has_delete_permission(
-        response.wsgi_request, challenge
+    publish = client.post(
+        reverse("engagement_challenges:unpublish", args=[challenge.pk])
     )
+    assert publish.status_code == 302
+    challenge.refresh_from_db()
+    assert challenge.is_archived
+
+
+@pytest.mark.django_db
+def test_challenge_goal_is_immutable_after_participation(base_data):
+    user, other, _, _ = base_data
+    user.is_staff = True
+    user.save(update_fields=["is_staff"])
+    user.groups.add(Group.objects.get(name="Administrator"))
+    now = timezone.now().replace(microsecond=0)
+    challenge = Challenge.objects.create(
+        name="Незмінний челендж",
+        start_at=now,
+        end_at=now + timedelta(days=2),
+        goal_kind="workouts",
+        goal_value=3,
+    )
+    ChallengeParticipation.objects.create(user=other, challenge=challenge)
+    client = APIClient()
+    client.force_login(user)
+
+    page = client.get(reverse("engagement_challenges:edit", args=[challenge.pk]))
+    assert page.status_code == 200
+    assert page.context["form"].fields["goal_value"].disabled
+
+    response = client.post(
+        reverse("engagement_challenges:edit", args=[challenge.pk]),
+        {
+            "name": challenge.name,
+            "start_at": timezone.localtime(challenge.start_at).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "end_at": timezone.localtime(challenge.end_at).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            "goal_kind": "workouts",
+            "goal_value": "9",
+        },
+    )
+    assert response.status_code == 200
+    assert "goal_value" in response.context["form"].errors
+    challenge.refresh_from_db()
+    assert challenge.goal_value == 3

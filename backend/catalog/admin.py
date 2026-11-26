@@ -9,7 +9,6 @@ Enforces:
 - ``is_archived`` changes only through archive actions with their guards
 """
 
-from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin import helpers
 from django.contrib.admin.options import (
@@ -26,6 +25,7 @@ from django.http import HttpResponse
 
 from config.admin import AdministratorModelAdmin, is_active_staff
 
+from .admin_forms import ExerciseAdminForm, WorkoutAdminForm
 from .models import (
     Exercise,
     ProgramTemplate,
@@ -34,45 +34,6 @@ from .models import (
     WorkoutExercise,
 )
 from .services import CatalogPublicationService
-
-
-class MetNullableFormMixin:
-    """Store an empty MET description as NULL.
-
-    ``TextField(null=True)`` form fields keep ``""``, which violates the
-    ``*_met_pkg_consistent`` CHECK (all four MET fields NULL or all present),
-    so records without MET data could not be saved through the admin.
-    """
-
-    def clean_met_activity_description(self):
-        value = self.cleaned_data.get("met_activity_description")
-        return value or None
-
-
-class ExerciseAdminForm(MetNullableFormMixin, forms.ModelForm):
-    class Meta:
-        model = Exercise
-        fields = "__all__"
-
-    def clean(self):
-        cleaned = super().clean()
-        category = cleaned.get("category")
-        if category:
-            # cleaned_data is not yet copied to self.instance at this point.
-            CatalogPublicationService.validate_exercise_category_change(
-                self.instance, new_category=category
-            )
-        if "tracks_distance" in cleaned:
-            CatalogPublicationService.validate_exercise_distance_change(
-                self.instance, tracks_distance=cleaned["tracks_distance"]
-            )
-        return cleaned
-
-
-class WorkoutAdminForm(MetNullableFormMixin, forms.ModelForm):
-    class Meta:
-        model = Workout
-        fields = "__all__"
 
 
 @admin.register(Exercise)
