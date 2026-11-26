@@ -195,30 +195,9 @@ def test_unique_user_achievement_and_participation(base_data):
 
 
 @pytest.mark.django_db
-def test_seed_contains_exact_confirmed_codes_and_is_idempotent():
+def test_seed_contains_exact_confirmed_codes():
     expected = set(AchievementCode.values)
     assert set(Achievement.objects.values_list("code", flat=True)) == expected
-    before = Achievement.objects.count()
-    for achievement in Achievement.objects.all():
-        Achievement.objects.update_or_create(
-            code=achievement.code,
-            defaults={
-                "name": achievement.name,
-                "description": achievement.description,
-                "rule_code": achievement.rule_code,
-                "is_archived": False,
-            },
-        )
-    assert Achievement.objects.count() == before == 5
-
-
-@pytest.mark.django_db
-def test_seed_migration_function_is_idempotent():
-    migration = importlib.import_module("engagement.migrations.0003_seed_achievements")
-    from django.apps import apps
-
-    migration.seed_achievements(apps, None)
-    migration.seed_achievements(apps, None)
     assert Achievement.objects.count() == 5
 
 

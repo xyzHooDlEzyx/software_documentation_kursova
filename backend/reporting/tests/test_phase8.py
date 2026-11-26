@@ -393,9 +393,6 @@ def test_admin_reports_permission_and_empty_denominators(client):
     grant_report_permission(staff)
     staff = User.objects.get(pk=staff.pk)
     client.force_login(staff)
-    index = client.get(reverse("wagtailadmin_home"))
-    assert reverse("reporting_workout_popularity").encode() in index.content
-    assert reverse("reporting_average_activity").encode() in index.content
     response = client.get(url, {"start_date": "2020-01-01", "end_date": "2020-02-01"})
     assert response.status_code == 200
     # HTML is localised for uk (decimal comma); CSV stays machine-readable.

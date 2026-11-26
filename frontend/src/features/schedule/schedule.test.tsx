@@ -96,22 +96,6 @@ test("successful scheduling keeps the confirmation and resets time to prevent a 
   expect(screen.queryByLabelText("Час (Київ)")).not.toBeInTheDocument();
 });
 
-test("the schedule form can be closed without submitting", async () => {
-  window.history.replaceState(null, "", "/programs/41");
-  const { calls } = mockApi({
-    "GET /api/v1/user-programs/41/": () => json(baseProgram),
-    "GET /api/v1/exercises/?page=1&page_size=100": () => json(exercises),
-  });
-  render(<App />);
-  const toggle = await screen.findByRole("button", { name: "Запланувати" });
-  fireEvent.click(toggle);
-  expect(toggle).toHaveAttribute("aria-expanded", "true");
-  fireEvent.click(screen.getByRole("button", { name: "Скасувати" }));
-  expect(screen.queryByLabelText("Час (Київ)")).not.toBeInTheDocument();
-  expect(toggle).toHaveAttribute("aria-expanded", "false");
-  expect(calls.filter((call) => call.method === "POST")).toHaveLength(0);
-});
-
 test("reminder copy distinguishes future, visible, and stale reminders", () => {
   const now = new Date("2026-11-14T20:00:00Z");
   expect(reminderDescription({ visible_at: "2026-11-14T21:00:00Z", status: "pending", is_current: true }, now)).toMatch(

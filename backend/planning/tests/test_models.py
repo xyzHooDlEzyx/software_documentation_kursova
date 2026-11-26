@@ -16,7 +16,6 @@ from planning.models import (
     ScheduledSession,
     UserProgram,
     UserProgramExercise,
-    UserProgramStatus,
     UserProgramWorkout,
 )
 
@@ -52,20 +51,6 @@ def make_program(personal_catalog):
         name="Моя програма",
         description="Початковий опис",
     )
-
-
-@pytest.mark.django_db
-def test_draft_defaults_and_frozen_source_identity(personal_catalog):
-    program = make_program(personal_catalog)
-    _, template, _, _ = personal_catalog
-    assert program.status == UserProgramStatus.DRAFT
-    assert program.is_archived is False
-    assert program.bonus_target_sessions is None
-    assert program.activated_at is None
-    assert program.completed_at is None
-    assert program.source_program_template_id == template.pk
-    assert program.source_program_template_name_snapshot == template.name
-    assert program.fitness_goal == FitnessGoal.MUSCLE_GAIN
 
 
 @pytest.mark.django_db

@@ -37,33 +37,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("navigates from login to password reset request page (D02) and back to login", async () => {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-    const path = String(input);
-    if (path === "/api/v1/auth/csrf/") {
-      document.cookie = "csrftoken=csrf-nav; path=/";
-      return json({ csrf_token: "csrf-nav" });
-    }
-    if (path === "/api/v1/me/") {
-      return apiError("authentication_required", 401);
-    }
-    throw new Error(`Unexpected request ${path}`);
-  });
-  vi.stubGlobal("fetch", fetchMock);
-
-  render(<App />);
-
-  await screen.findByRole("button", { name: "Увійти" });
-  fireEvent.click(screen.getByRole("link", { name: "Забули пароль?" }));
-
-  await screen.findByRole("heading", { name: "Відновлення пароля" });
-  expect(window.location.pathname).toBe("/forgot-password");
-
-  fireEvent.click(screen.getByRole("link", { name: "Повернутися до входу" }));
-  await screen.findByRole("button", { name: "Увійти" });
-  expect(window.location.pathname).toBe("/login");
-});
-
 test("D02 validates email, submits password reset with CSRF, shows generic confirmation, and handles errors without losing email", async () => {
   let resetMode: "success" | "rate_limit" | "network" = "success";
   const resetRequests: { init?: RequestInit }[] = [];

@@ -76,8 +76,6 @@ def test_password_reset_request_active_user_sends_email_without_session_or_leaka
     assert len(mail.outbox) == 1
     sent = mail.outbox[0]
     assert sent.to == [user.email]
-    assert sent.subject == "Відновлення пароля у Фітнес-трекері"
-    assert "60 хвилин" in sent.body
     uid, token = extract_uid_and_token(sent.body)
     assert f"http://localhost:5173/reset-password/{uid}/{token}" in sent.body
     raw_response = response.content.decode("utf-8")

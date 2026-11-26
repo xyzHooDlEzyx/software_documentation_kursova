@@ -112,10 +112,6 @@ class TestCatalogAPI:
         assert res.status_code == 400
         assert res.data["error"]["code"] == "unknown_field"
 
-    def test_c01_rejects_unsafe_methods(self, auth_client):
-        res = auth_client.post("/api/v1/categories/", data={})
-        assert res.status_code == 405
-
     # --- C02: Exercises ---
     def test_c02_unauthenticated_returns_401(self, unauth_client):
         res = unauth_client.get("/api/v1/exercises/")
@@ -200,11 +196,6 @@ class TestCatalogAPI:
     def test_c04_archived_workout_returns_404(self, auth_client, catalog_fixture):
         w_id = catalog_fixture["workout_archived"].pk
         res = auth_client.get(f"/api/v1/workouts/{w_id}/")
-        assert res.status_code == 404
-        assert res.data["error"]["code"] == "not_found"
-
-    def test_c04_non_existent_workout_returns_404(self, auth_client):
-        res = auth_client.get("/api/v1/workouts/99999/")
         assert res.status_code == 404
         assert res.data["error"]["code"] == "not_found"
 

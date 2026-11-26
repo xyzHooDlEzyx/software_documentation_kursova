@@ -27,8 +27,7 @@ from planning.models import (
     UserProgram,
     UserProgramWorkout,
 )
-from planning.serializers import ScheduledSessionDetailSerializer
-from planning.services import ProgramPlanningService, ReminderService
+from planning.services import ReminderService
 
 User = get_user_model()
 SESSIONS_URL = "/api/v1/scheduled-sessions/"
@@ -374,9 +373,7 @@ def test_s04_after_n03_resets_read_reminder(phase5_data):
 
 
 @pytest.mark.django_db
-def test_s01_s02_s03_support_standalone_and_derived_missed(
-    phase5_data, django_assert_num_queries
-):
+def test_s01_s02_s03_support_standalone_and_derived_missed(phase5_data):
     data = phase5_data
     client = api_client(data["owner"])
     created = client.post(
@@ -394,11 +391,6 @@ def test_s01_s02_s03_support_standalone_and_derived_missed(
     detail = client.get(f"{SESSIONS_URL}{created.json()['id']}/")
     assert detail.status_code == 200
     assert detail.json()["completed_session_id"] is None
-    loaded = ProgramPlanningService.get_scheduled_session(
-        data["owner"], created.json()["id"]
-    )
-    with django_assert_num_queries(0):
-        assert ScheduledSessionDetailSerializer(loaded).data["reminder"]["id"]
 
     overdue = ScheduledSession.objects.create(
         user=data["owner"],

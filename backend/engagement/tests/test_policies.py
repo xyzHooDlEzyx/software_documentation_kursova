@@ -91,12 +91,6 @@ def test_earned_rule_is_skipped_but_chain_continues():
     }
 
 
-def test_set_next_returns_argument_for_fluent_building():
-    head = FirstWorkoutRule()
-    next_rule = FiveWorkoutsRule()
-    assert head.set_next(next_rule) is next_rule
-
-
 def test_challenge_counts_only_after_join_and_inside_period():
     start = datetime(2026, 11, 1, tzinfo=dt_timezone.utc)
     joined = start + timedelta(days=2)

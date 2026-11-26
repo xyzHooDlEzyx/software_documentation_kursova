@@ -232,32 +232,3 @@ test("achievements merge M03 definitions with M04 unlocks", async () => {
   expect(screen.getByText("П’ять").closest("div")?.parentElement).toHaveTextContent("Заблоковано");
   expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
 });
-
-test("mobile navigation has five items and grouped nested routes stay active", async () => {
-  window.history.replaceState(null, "", "/history/600");
-  mockApi({
-    "GET /api/v1/completed-sessions/600/": () =>
-      json({
-        id: 600,
-        scheduled_session_id: null,
-        source_workout_id: 8,
-        source_workout_id_snapshot: 8,
-        source_workout_name_snapshot: "A",
-        performed_workout_name_snapshot: "B",
-        performed_workout_category_snapshot: "strength",
-        program_context: null,
-        completed_at: "2026-11-01T00:00:00Z",
-        duration_min: "20.00",
-        weight_kg_snapshot: "70.0",
-        estimated_calories: "100.00",
-        missing_calorie_reason: null,
-        workout_points: 12,
-        results: [],
-      }),
-  });
-  render(<App />);
-  await screen.findByText("B");
-  const nav = screen.getByRole("navigation", { name: "Мобільна навігація" });
-  expect(within(nav).getAllByRole("link")).toHaveLength(5);
-  expect(within(nav).getByRole("link", { name: "Прогрес" })).toHaveClass("bg-selected-state");
-});

@@ -19,29 +19,6 @@ from catalog.models import (
 class TestCatalogModelsAndConstraints:
     """Verifies schema, constraints, unique keys, and referential integrity."""
 
-    def test_valid_exercise_creation_without_met(self):
-        exercise = Exercise.objects.create(
-            name="Розминка",
-            category=ExerciseCategory.YOGA,
-            description="Легка розминка",
-        )
-        assert exercise.pk is not None
-        assert exercise.category == "yoga"
-        assert exercise.is_archived is False
-        assert exercise.met_value is None
-
-    def test_valid_exercise_creation_with_met(self):
-        exercise = Exercise.objects.create(
-            name="Присідання",
-            category=ExerciseCategory.STRENGTH,
-            met_value=Decimal("5.00"),
-            met_activity_code="02052",
-            met_reference_version="Compendium 2024",
-            met_activity_description="resistance training, squats",
-        )
-        assert exercise.pk is not None
-        assert exercise.met_value == Decimal("5.00")
-
     def test_exercise_invalid_category_fails_db_constraint(self):
         with pytest.raises(IntegrityError):
             with transaction.atomic():

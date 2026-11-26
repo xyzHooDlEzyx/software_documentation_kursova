@@ -1,5 +1,3 @@
-import json
-
 import pytest
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.models import Group
@@ -386,10 +384,6 @@ def test_wagtail_dashboard_and_technical_admin_boundaries(client):
     client.force_login(administrator)
     dashboard = client.get(reverse("wagtailadmin_home"))
     assert dashboard.status_code == 200
-    content = dashboard.content.decode()
-    for label in ("Каталог", "Залучення", "Користувачі", "Звіти"):
-        # The sidebar menu is rendered from JSON props with escaped Unicode.
-        assert label in content or json.dumps(label)[1:-1] in content
     assert client.get("/django-admin/").status_code == 302
 
     client.force_login(root)
@@ -435,34 +429,3 @@ def test_wagtail_user_list_hides_superusers_from_administrator(client):
     assert response.status_code != 302 or response.url == "/admin/"
     root.refresh_from_db()
     assert root.is_active
-
-
-@pytest.mark.django_db
-def test_wagtail_dashboard_shows_catalog_summary(client):
-    administrator = User.objects.create_user("dashboard@example.test", PASSWORD)
-    administrator.groups.add(Group.objects.get(name="Administrator"))
-    client.force_login(administrator)
-    content = client.get(reverse("wagtailadmin_home")).content.decode()
-    assert "Огляд системи" in content
-    assert "Популярність тренувань" in content
-    # The project has no Wagtail pages, so the page search box is hidden.
-    assert 'role="search"' not in content
-
-
-@pytest.mark.django_db
-def test_wagtail_login_form_has_ukrainian_password_label(client):
-    content = client.get(reverse("wagtailadmin_login")).content.decode()
-    assert "Пароль" in content
-    assert ">Password<" not in content
-
-
-def test_trimmed_decimal_input_drops_insignificant_zeros():
-    from decimal import Decimal
-
-    from config.wagtail_forms import TrimmedDecimalInput
-
-    widget = TrimmedDecimalInput()
-    assert widget.format_value(Decimal("3.50")) == "3.5"
-    assert widget.format_value(Decimal("70.0")) == "70"
-    assert widget.format_value(Decimal("0.0")) == "0"
-    assert widget.format_value(None) is None

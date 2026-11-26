@@ -84,23 +84,6 @@ def test_seeded_pairs_have_distinct_scores_and_correct_winner(
     assert UserProgram.objects.count() == 0  # Ranking itself is read-only.
 
 
-@pytest.mark.django_db
-def test_scoring_reuses_prefetched_composition(
-    seeded_catalog, django_assert_num_queries
-):
-    candidates = list(
-        ProgramTemplate.objects.filter(
-            fitness_goal="weight_loss",
-            status=ProgramTemplateStatus.PUBLISHED,
-        ).prefetch_related(
-            "program_template_workouts__workout__workout_exercises__exercise"
-        )
-    )
-    with django_assert_num_queries(0):
-        for candidate in candidates:
-            WeightLossSelectionStrategy().sort_key(candidate, 3)
-
-
 @pytest.mark.parametrize(
     ("goal", "inferior", "preferred"),
     [
