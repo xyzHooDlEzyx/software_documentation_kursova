@@ -53,7 +53,7 @@ GROUPS = [
     ("execution", "Виконання і прогрес", 205, 785, 650, 287, "#F4F3FF"),
     ("social", "Соціальні функції", 205, 1090, 650, 200, "#FFF1F3"),
     ("reminders", "Нагадування", 205, 1307, 260, 111, "#ECFDFF"),
-    ("admin", "Адміністрування (Django Admin)", 605, 75, 260, 495, "#F2F4F7"),
+    ("admin", "Адміністрування (Wagtail admin)", 605, 75, 260, 495, "#F2F4F7"),
 ]
 
 # id, label, x (centre), y (feet), side the lines leave from

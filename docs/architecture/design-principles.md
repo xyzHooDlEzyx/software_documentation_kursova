@@ -26,12 +26,13 @@
 
 ### 1.2. Шари та напрям залежностей
 
-**Статус: `PARTIAL`; шари й імпорти підтверджено для реалізованих A/P/C/G/S/N-зрізів, решта — `DESIGNED`.** React/TypeScript відображає стан і викликає API; DRF автентифікує, перевіряє форму запиту/базові permissions та формує HTTP-відповідь; application services координують один use case, власність, транзакцію і стан; pure policies утримують повторювані правила, selectors — read-only проєкції; Django ORM/PostgreSQL зберігають сутності, FK/UQ/CHECK та виконують запити. Django Admin є окремим HTTP-входом для дозволеного адміністрування каталогу.
+**Статус: `PARTIAL`; шари й імпорти підтверджено для реалізованих A/P/C/G/S/N-зрізів, решта — `DESIGNED`.** React/TypeScript відображає стан і викликає API; DRF автентифікує, перевіряє форму запиту/базові permissions та формує HTTP-відповідь; application services координують один use case, власність, транзакцію і стан; pure policies утримують повторювані правила, selectors — read-only проєкції; Django ORM/PostgreSQL зберігають сутності, FK/UQ/CHECK та виконують запити. Wagtail 8.1 admin (`/admin/`, D-2026-11-26-W) є другим HTTP-адаптером поряд із DRF: Django-застосунки Wagtail встановлено в той самий проєкт, вони працюють з тією самою PostgreSQL, тими самими User/Group і модельними правами та викликають ті самі application services (`CatalogPublicationService` для каталогу, `ReportQueryService` для R02/R03), тому адмінка не дублює бізнес-правила. Wagtail не замінює Django/DRF і не обслуговує публічних сторінок; React лишається єдиним UI кінцевого User. Django Admin перенесено на `/django-admin/` як технічну панель лише для superuser.
 
 ```mermaid
 flowchart TB
-  UI["React / TypeScript"] --> API["DRF API; Django Admin"]
+  UI["React / TypeScript"] --> API["DRF API"]
   API --> APP["Application Services: Profile, Selection, Planning, Completion, Reminder"]
+  ADM["Wagtail admin: Administrator"] --> APP
   APP --> DOM["Domain rules: SelectionStrategy, ExerciseResultProcessor, CaloriesEstimator, PointsPolicy"]
   APP --> EVT["Local WorkoutCompletedDispatcher / handlers"]
   APP --> Q["Read-only query services"]
@@ -61,7 +62,7 @@ flowchart TB
 
 ### 1.6. Lightweight Command/Query Separation
 
-**Статус: `IMPLEMENTED`; повний CQRS — `NOT_APPLICABLE` для поточного обсягу.** Команди змінюють доменний стан через application services, а selectors/query services повертають read-only проєкції. `StatisticsQueryService`, `LeaderboardQueryService`, `ReportQueryService` реалізовано у `reporting/selectors.py`. R02/R03 використовують `ReportQueryService` тільки через custom read-only Django Admin views для active staff із dedicated `reporting.view_reports`; REST routes і React-екрани для них не проєктуються (D-2026-11-14, D-2026-11-16). Усі query-шляхи користуються тими самими Django ORM-моделями та PostgreSQL; окремих command/read model і асинхронної синхронізації немає.
+**Статус: `IMPLEMENTED`; повний CQRS — `NOT_APPLICABLE` для поточного обсягу.** Команди змінюють доменний стан через application services, а selectors/query services повертають read-only проєкції. `StatisticsQueryService`, `LeaderboardQueryService`, `ReportQueryService` реалізовано у `reporting/selectors.py`. R02/R03 використовують `ReportQueryService` тільки через read-only звіти Wagtail admin для активних членів групи `Administrator` із dedicated `reporting.view_reports`; REST routes і React-екрани для них не проєктуються (D-2026-11-14, D-2026-11-16; канал — D-2026-11-26-W). Усі query-шляхи користуються тими самими Django ORM-моделями та PostgreSQL; окремих command/read model і асинхронної синхронізації немає.
 
 ## 2. GRASP Patterns
 
@@ -216,7 +217,7 @@ Trade-offs: Strategy потребує реєстрації й збереженн
 |---|---|---|---|---|
 | GRASP Controller / thin HTTP | E01/G03/S02 DRF views | Немає багатокрокового ORM workflow у views/serializers | Code review + API integration tests | View передає actor/input сервісу й формує HTTP. |
 | Service Layer / SRP | `WorkoutCompletionService` | Один транзакційний сценарій; формули й типова валідація делеговані | Code review за причинами зміни | Сервіс координує, `CaloriesEstimator`/`PointsPolicy`/processor виконують власні правила. |
-| Ownership | `ProfileService`, `ProgramPlanningService`, `WorkoutCompletionService` | Вкладені ID належать actor; чужі записи недоступні | Cross-user і role denial тести, також Django Admin | Чужий ресурс не читається/не змінюється; staff не одержує приватну історію. |
+| Ownership | `ProfileService`, `ProgramPlanningService`, `WorkoutCompletionService` | Вкладені ID належать actor; чужі записи недоступні | Cross-user і role denial тести, також Wagtail admin і `/django-admin/` | Чужий ресурс не читається/не змінюється; Administrator не одержує приватну історію й не відкриває технічну Django Admin. |
 | Transaction owner | E01 та `ProgramPlanningService`/`ReminderService` | `atomic()`, lock до факту, slot/reminder ідентичні; rollback required handler | PostgreSQL integration + concurrency/failure tests | Немає часткових фактів, балів, нагород, дубльованого бонусу чи reminder. |
 | OCP / Strategy | `SelectionStrategy` | Новий критерій не переписує основний алгоритм і не міняє BR-005 порядок | Contract + парні шаблони для трьох цілей | Обирається очікуваний шаблон; зміна registry явна. |
 | LSP / Template Method | `ExerciseResultProcessor` та 3 підкласи | Однакові загальні кроки, результат/помилка, без записів до валідного результату | Параметризовані contract tests BR-004/033 | Кожен тип нормалізує значення й відхиляє invalid actuals до E01 write. |
@@ -267,7 +268,7 @@ Phase 5 G07/G08/S01–S04/N01–N03 і Phase 7 S05/G09/E01 мають інтег
 | Decorator, OCP | `HandlerDecorator`, `AfterCommitHandler`, `ErrorIsolatingHandler` | Optional handlers як `AfterCommitHandler(ErrorIsolatingHandler(h))` | BR-030, NFR-007 | UML «05 · Додаткові GoF-патерни» | `IMPLEMENTED`; PostgreSQL verification pending |
 | Chain of Responsibility, OCP | `AchievementRule`, п'ять конкретних правил, `build_achievement_chain()` | `AchievementEvaluator` делегує ланцюгу | FR-027, BR-021, NFR-007 | UML «05 · Додаткові GoF-патерни» | `IMPLEMENTED` |
 | Information Expert, історична незмінність | `UserProgram`, `ScheduledSession`, `CompletedSession`, `ExerciseResult` | Відділено змінний план і факт | FR-012/015/018/022, BR-006/020/029 | UML Planning та Execution pages | `PARTIAL` щодо поведінки сутностей |
-| Pure Fabrication, read-only queries | `StatisticsQueryService`, `LeaderboardQueryService`, `ReportQueryService` | Проєкції з фактів/ledger без таблиці `Statistics`; R02/R03 лише через read-only Django Admin views | FR-028/031–035/040, BR-017–020/027, NFR-002, D-2026-11-14/16 | UML services page | `IMPLEMENTED`; PostgreSQL runtime `NEEDS_VERIFICATION` |
+| Pure Fabrication, read-only queries | `StatisticsQueryService`, `LeaderboardQueryService`, `ReportQueryService` | Проєкції з фактів/ledger без таблиці `Statistics`; R02/R03 лише через read-only звіти Wagtail admin | FR-028/031–035/040, BR-017–020/027, NFR-002, D-2026-11-14/16, D-2026-11-26-W | UML services page | `IMPLEMENTED`; PostgreSQL runtime `NEEDS_VERIFICATION` |
 | DIP щодо ORM; Low Coupling | application services і Django ORM | Прямий ORM для одного PostgreSQL, без загального repository layer | NFR-002/004; якість дизайну | UML services ↔ entity pages, ERD | `PARTIAL` |
 | `AR-01`: Controller, SRP, Low Coupling | `ProgramPlanningService`, `WorkoutCompletionService`, `UserProgram`, `ScheduledSession`, `PointTransaction`; S05/E01/G08 | Спільна оцінка BR-007 після E01/S05 | FR-015/016/017/030, BR-006/007/008/015/030 | UML Planning/Execution і services pages; перехід `active→completed` | `IMPLEMENTED`; PostgreSQL verification pending |
 | `AR-02`: Information Expert, High Cohesion, DIP | `UserProgramWorkout`/`UserProgramExercise`, `Workout`/`WorkoutExercise`, `ExerciseResultProcessor`, `WorkoutCompletionService`; G06/E01 | Останній committed personal склад після lock для програмного, shared для standalone; source Workout для R02 | FR-012/018/019/022/033, BR-004/009/010/020/029/033 | UML Catalog/Planning, Execution, services/GoF pages | `IMPLEMENTED` для G06/E01; R02 належить Phase 8 |
@@ -297,7 +298,7 @@ Phase 5 G07/G08/S01–S04/N01–N03 і Phase 7 S05/G09/E01 мають інтег
 ### 9.1. Порядок реалізації
 
 - Розширювати наявні Django/DRF, PostgreSQL і React/TypeScript зрізи наступними модулями та рештою ORM-моделей за вже визначеними FR/BR.
-- Для наступних фаз реалізувати query services і три звіти з перевіркою прав та PostgreSQL-обмежень; R02/R03 — custom read-only Django Admin views із dedicated report permission, не REST/React. `ProfileService`, catalog reads і `ProgramSelectionService`/Strategy вже працюють.
+- Для наступних фаз реалізувати query services і три звіти з перевіркою прав та PostgreSQL-обмежень; R02/R03 — read-only звіти Wagtail admin із dedicated report permission, не REST/React (D-2026-11-26-W). `ProfileService`, catalog reads і `ProgramSelectionService`/Strategy вже працюють.
 - Business Decision Gate фази 6 пройдено 14.11.2026: BR-021/022 підтверджені, тому можна створювати production seed рівно п'яти Achievement та реалізовувати залежні evaluators/handlers і Challenge Admin/API без демопорогів.
 - Для S05/E01 зробити вузьку спільну оцінку BR-007 у транзакції відповідного use case. Зберегти заморожений поріг G07, один snapshot і максимум один бонус; відповідь S05 лишити про слот/reminder, стан програми читати G08.
 - Для G06/E01 під одним program lock використовувати останній committed персональний склад; для standalone — shared склад. Source Workout і фактичний snapshot зберігати окремо.
@@ -309,7 +310,7 @@ Phase 5 G07/G08/S01–S04/N01–N03 і Phase 7 S05/G09/E01 мають інтег
 - Послідовність E01: owner/idempotency → program lock → active/composition/slot check → ≥1 валідний `ExerciseResult` → факт/snapshots/workout points → спільна оцінка/умовний бонус → required handlers → commit → optional callback. Required/optional registrations dispatcher мають бути явними.
 - Зібрати Strategy/processors/handlers у простому registry або composition root; тримати `CaloriesEstimator`, `PointsPolicy`, `AchievementEvaluator`, `ChallengeProgressEvaluator` вузькими. Окремий DI framework не потрібен.
 - Виконати contract tests поліморфних контрактів, state-transition/cross-user/race/rollback тести S05/E01/G06/G07/G09 та PostgreSQL integration tests reminders і bonus за §7. Після коду звірити UML/Domain Model з фактичними класами та імпортами.
-- Звірити Django Admin записи `ProgramTemplate` та деактивацію з інваріантами доступу й атомарності application services.
+- Звірити записи `ProgramTemplate` у Wagtail admin та деактивацію з інваріантами доступу й атомарності application services.
 
 ### 9.3. Необов'язкові майбутні вдосконалення
 

@@ -2,9 +2,9 @@
 
 ## 1. Призначення і статус
 
-Контракт для React/TypeScript ↔ Django REST Framework у модульному моноліті та двох read-only Django Admin reports. Джерела: [вимоги](../analysis/requirements.md), [бізнес-правила](../analysis/business-rules.md), [Domain Model](./domain-model.md), [ERD](./erd.md), [додаткові GoF-патерни](./additional-gof-proposals.md) та [UML Class Diagram](../diagrams/class-diagram.drawio). У разі розбіжності пріоритет мають CONFIRMED вимоги та бізнес-рішення. **IMPLEMENTED: усі 47 REST-операцій і два окремі адмін-звіти R02/R03. D-2026-11-16 підтвердило BR-017–020/027/028, tie-break, half-up display і period filter/table/server-rendered chart/CSV для R02/R03. PostgreSQL runtime verification Phase 8 лишається reviewer gate.** Нижче `CONFIRMED` означає успадковане правило; маршрути, форми JSON і HTTP-політика є `PROPOSED`, якщо їх раніше не погоджено.
+Контракт для React/TypeScript ↔ Django REST Framework у модульному моноліті та двох read-only адмін-звітів у Wagtail admin (D-2026-11-26-W). Джерела: [вимоги](../analysis/requirements.md), [бізнес-правила](../analysis/business-rules.md), [Domain Model](./domain-model.md), [ERD](./erd.md), [додаткові GoF-патерни](./additional-gof-proposals.md) та [UML Class Diagram](../diagrams/class-diagram.drawio). У разі розбіжності пріоритет мають CONFIRMED вимоги та бізнес-рішення. **IMPLEMENTED: усі 47 REST-операцій і два окремі адмін-звіти R02/R03. D-2026-11-16 підтвердило BR-017–020/027/028, tie-break, half-up display і period filter/table/server-rendered chart/CSV для R02/R03; D-2026-11-26-W переносить R02/R03 і решту бізнес-адмінки з Django Admin у Wagtail 8.1 admin без зміни їхнього змісту й REST API. PostgreSQL runtime verification Phase 8 лишається reviewer gate.** Нижче `CONFIRMED` означає успадковане правило; маршрути, форми JSON і HTTP-політика є `PROPOSED`, якщо їх раніше не погоджено.
 
-Актори: Guest, автентифікований User, Administrator через Django Group/Permissions, System як внутрішній процес. View/serializer розбирає JSON, перевіряє форму й права, форматує HTTP. Application Service виконує бізнес-операцію, блокування та `transaction.atomic()`; Django ORM і PostgreSQL додають FK/UQ/CHECK захист. Адміністрування спільного каталогу, деактивація акаунта і read-only R02/R03 — обмежений Django Admin, а не публічні CRUD/report-маршрути.
+Актори: Guest, автентифікований User, Administrator через Django Group/Permissions, System як внутрішній процес. View/serializer розбирає JSON, перевіряє форму й права, форматує HTTP. Application Service виконує бізнес-операцію, блокування та `transaction.atomic()`; Django ORM і PostgreSQL додають FK/UQ/CHECK захист. Адміністрування спільного каталогу, челенджів, деактивація акаунта і read-only R02/R03 — Wagtail admin на `/admin/` над тими самими application services (D-2026-11-26-W), а не публічні CRUD/report-маршрути. Django Admin `/django-admin/` — лише технічна панель superuser і не входить у контракт.
 
 ```mermaid
 flowchart LR
@@ -12,6 +12,7 @@ flowchart LR
   DRF --> Services["Application Services"]
   Services --> ORM["Django ORM"]
   ORM --> PG[("PostgreSQL")]
+  Wagtail["Wagtail admin: каталог, залучення, користувачі, звіти R02/R03"] --> Services
   Services -. "Strategy: template selection" .-> Strategy["SelectionStrategy"]
   Services -. "Template Method: result validation" .-> Processor["ExerciseResultProcessor"]
   Services -. "Observer: local completion event" .-> Dispatcher["WorkoutCompletedDispatcher"]
@@ -24,7 +25,7 @@ flowchart LR
 
 ## 2. Інвентар операцій і каналів
 
-Інвентар містить **47 REST-операцій + 2 адмін-звіти**: A01–R01 мають REST-контракт, а R02/R03 зберігають operation ID для простежуваності, але є custom read-only Django Admin views за D-2026-11-14. REST-шляхи мають префікс `/api/v1/`. `G` = Guest; `U` = власний ресурс автентифікованого User; `A` = staff у групі `Administrator` з окремим report permission. Канали в таблиці точно відповідають §4.
+Інвентар містить **47 REST-операцій + 2 адмін-звіти**: A01–R01 мають REST-контракт, а R02/R03 зберігають operation ID для простежуваності, але є read-only звіти Wagtail admin (D-2026-11-14, канал змінено D-2026-11-26-W). REST-шляхи мають префікс `/api/v1/`. `G` = Guest; `U` = власний ресурс автентифікованого User; `A` = член групи `Administrator` з окремим report permission. Канали в таблиці точно відповідають §4.
 
 | ID | Модуль | Метод | Шлях після префікса | Призначення | Доступ | FR/BR |
 |---|---|---|---|---|---|---|
@@ -75,8 +76,8 @@ flowchart LR
 | N02 | Notifications | GET | `notifications/{id}/` | Видимий reminder | U | FR-024, BR-024 |
 | N03 | Notifications | POST | `notifications/{id}/read/` | Позначити прочитаним | U | FR-025, BR-024 |
 | R01 | Statistics/Reports | GET | `statistics/overview/` | Власні підсумки | U | FR-032, BR-019 |
-| R02 | Django Admin Reports | Admin view | `admin/reports/workout-popularity/` | Звіт 2: популярність | A | FR-033/040, BR-020, D-2026-11-14 |
-| R03 | Django Admin Reports | Admin view | `admin/reports/average-activity/` | Звіт 3: середня активність | A | FR-034/040, BR-018, D-2026-11-14 |
+| R02 | Wagtail admin «Звіти» | Admin view | `/admin/reports/workout-popularity/` (меню «Звіти» → «Популярність тренувань») | Звіт 2: популярність | A | FR-033/040, BR-020, D-2026-11-14, D-2026-11-26-W |
+| R03 | Wagtail admin «Звіти» | Admin view | `/admin/reports/average-activity/` (меню «Звіти» → «Середня активність») | Звіт 3: середня активність | A | FR-034/040, BR-018, D-2026-11-14, D-2026-11-26-W |
 
 ## 3. Загальні домовленості
 
@@ -99,7 +100,7 @@ flowchart LR
 |---|---|---|
 | `{id}`, `{entry_id}` | Деталі й вкладене особисте входження | Додатне ціле; власність перевіряється перед використанням. |
 | `page`, `page_size` | Пагіновані GET списки | Додатні цілі; default 1/20, max page_size 100. |
-| `start_date`, `end_date` | Історія, календар, статистика, звіти | ISO date `YYYY-MM-DD`, обидва разом, `start_date<end_date`, локальні межі Kyiv `[start,end)`. Для P04/E02/M02/S01 optional пара, для P05/R01 REST і R02/R03 Django Admin обов'язкова. |
+| `start_date`, `end_date` | Історія, календар, статистика, звіти | ISO date `YYYY-MM-DD`, обидва разом, `start_date<end_date`, локальні межі Kyiv `[start,end)`. Для P04/E02/M02/S01 optional пара, для P05/R01 REST і R02/R03 у Wagtail admin обов'язкова. |
 | `scheduled_at` | S02/S04 | ISO 8601 timestamp з offset; сервер нормалізує до цілих секунд, відповідь має `YYYY-MM-DDTHH:MM:SSZ`; минулий час відхиляється за CONFIRMED BR-026 (D-2026-11-14). |
 | `duration_min`, `actual_duration_min` | E01 | Decimal-рядок з двома знаками, `>0` і `≤300`; фактична загальна тривалість обов'язкова. |
 | `weight_kg`, `height_cm`, `actual_load_kg` | P02/P03/E01 | Decimal-рядок з одним знаком; profile межі BR-001, load ≥0. |
@@ -119,7 +120,7 @@ flowchart LR
 
 [Документація DRF](https://www.django-rest-framework.org/api-guide/authentication/) підтверджує поведінку session/CSRF, відмінність 401/403 та можливість власного `authenticate_header()`. Звичайна DRF `SessionAuthentication` повертає 403 для анонімного запиту; цей **PROPOSED** контракт використовує мінімальну session-auth subclass із `WWW-Authenticate: Session realm="api"`, щоб `NotAuthenticated` і невірні credentials мали 401. **Кожна 401-відповідь включає цей header.** Login/register потребують стандартної Django CSRF-перевірки окремо: DRF session CSRF за замовчуванням застосовується лише до вже автентифікованих запитів. Не покладатися на один лише DRF permission для захисту login від CSRF.
 
-Guest бачить A01–A03/A07–A08 і неархівний каталог C01–C04 (**публічність каталогу PROPOSED**). User бачить тільки власні приватні ресурси. R02/R03 не мають REST routes: їхні Django Admin views доступні лише staff у групі `Administrator` з окремим report permission; `is_staff` сам по собі недостатній. Адміністратор не отримує чужий Profile, WeightEntry чи CompletedSession через API або admin report context. Приватний ID іншого користувача та неіснуючий ID однаково дають 404 після фільтра `user=request.user`; 403 використовується для відомої за роллю забороненої дії. Всі id з URL перевіряються на власність; вкладений `entry_id` має належати програмі з URL.
+Guest бачить A01–A03/A07–A08 і неархівний каталог C01–C04 (**публічність каталогу PROPOSED**). User бачить тільки власні приватні ресурси. R02/R03 не мають REST routes: їхні звіти Wagtail admin доступні лише членам групи `Administrator` з окремим report permission; доступ до адмінки (`wagtailadmin.access_admin`) сам по собі недостатній. Адміністратор не отримує чужий Profile, WeightEntry чи CompletedSession через API або admin report context. Приватний ID іншого користувача та неіснуючий ID однаково дають 404 після фільтра `user=request.user`; 403 використовується для відомої за роллю забороненої дії. Всі id з URL перевіряються на власність; вкладений `entry_id` має належати програмі з URL.
 
 ### 3.2. Стандартна помилка
 
@@ -335,16 +336,16 @@ E01 не приймає клієнтські `points,estimated_calories,weight_k
 
 ### 4.11. Особиста статистика й системні звіти
 
-Усі розрахунки читають committed факти, не таблицю Statistics. P05 — обов'язковий графік ваги, R02 — популярність, R03 — середня активність. R01 доповнює їх власними показниками. Деактивовані User враховуються у знаменнику R03; фізично видалені — ні. R02/R03 є custom read-only Django Admin views з окремим report permission, без REST routes і React-екранів; вони показують лише агрегати, не чужу сиру історію (D-2026-11-14).
+Усі розрахунки читають committed факти, не таблицю Statistics. P05 — обов'язковий графік ваги, R02 — популярність, R03 — середня активність. R01 доповнює їх власними показниками. Деактивовані User враховуються у знаменнику R03; фізично видалені — ні. R02/R03 є read-only звіти Wagtail admin з окремим report permission, без REST routes і React-екранів; вони показують лише агрегати, не чужу сиру історію (D-2026-11-14).
 
 #### R01. Особистий підсумок
 **Метод/URL:** `GET /api/v1/statistics/overview/`. **Доступ:** U. **FR/BR:** FR-031/032, BR-019/027/029. **Query:** обов'язкові `start_date,end_date` Kyiv. **Успіх:** 200 `{"period":{"start_date":"2026-10-01","end_date":"2026-11-01","timezone":"Europe/Kyiv"},"completed_workouts":2,"performed_exercises":3,"total_duration_min":"85.00","estimated_calories_total":"420.50","workouts_without_calorie_estimate":1,"weekly_activity":[{"week_start":"2026-09-28","completed_workouts":0,"total_duration_min":"0.00"},{"week_start":"2026-10-05","completed_workouts":1,"total_duration_min":"40.00"},{"week_start":"2026-10-12","completed_workouts":0,"total_duration_min":"0.00"},{"week_start":"2026-10-19","completed_workouts":0,"total_duration_min":"0.00"},{"week_start":"2026-10-26","completed_workouts":1,"total_duration_min":"45.00"}]}`. **Помилки:** 400 період, 401. **Виконання:** `StatisticsQueryService` рахує `CompletedSession` і фактичні `ExerciseResult`; невідомі kcal не додаються як виміряний нуль, кількість відсутніх оцінок окрема. `weekly_activity` є технічним розширенням R01 для activity-частини FR-031 у межах D-2026-11-16: один PostgreSQL query генерує всі Kyiv-тижні від понеділка 00:00, що перетинають requested `[start,end)`, кліпує кожен bucket до requested period, групує завершення за DST-safe локальними межами та повертає нульові buckets без прогалин у висхідному порядку. `week_start` лишається датою понеділка навіть для неповного першого/останнього тижня. Плани без факту не враховуються. Порожній період → загальні числа 0, Decimal-рядки `"0.00"` і тижневі buckets з нулями.
 
 #### R02. Звіт 2 — популярні Workout
-**Канал/URL:** custom read-only Django Admin view `admin/reports/workout-popularity/`; публічного `/api/v1/reports/workout-popularity/` немає. **Доступ:** active staff з `reporting.view_reports`; `is_staff` без права недостатньо. **FR/BR:** FR-033/040, BR-020/028, D-2026-11-14/16. **Форма-фільтр:** обов'язкові `start_date,end_date` Kyiv, `page`; confirmed порядок count DESC, назва, ID. **Результат:** read-only таблиця, server-rendered inline SVG і CSV export із рядками `source_workout_id`, `source_workout_name`, `is_archived`, `completed_count`; порожній період показує порожню таблицю. **Помилки:** невалідний період відображається як помилка форми; User або staff без права не отримує view. **Виконання:** `ReportQueryService` групує `CompletedSession.source_workout_id` за `completed_at` у періоді; один факт = один completion початковому спільному Workout незалежно від персонального складу, планів чи кількості User. Архівні Workout лишаються; у context немає чужих сирих фактів.
+**Канал/URL:** read-only звіт «Популярність тренувань» у меню «Звіти» Wagtail admin (`/admin/reports/workout-popularity/`, CSV — той самий URL з `format=csv`); маршрут Django Admin вилучено, URL тепер обслуговує Wagtail; публічного `/api/v1/reports/workout-popularity/` немає. **Доступ:** активний користувач з `wagtailadmin.access_admin` і `reporting.view_reports`; доступ до адмінки без права недостатній. **FR/BR:** FR-033/040, BR-020/028, D-2026-11-14/16, D-2026-11-26-W. **Форма-фільтр:** обов'язкові `start_date,end_date` Kyiv, `page`; confirmed порядок count DESC, назва, ID. **Результат:** read-only таблиця, server-rendered inline SVG і CSV export із рядками `source_workout_id`, `source_workout_name`, `is_archived`, `completed_count`; порожній період показує порожню таблицю. **Помилки:** невалідний період відображається як помилка форми; User або користувач адмінки без права не отримує view. **Виконання:** `ReportQueryService` групує `CompletedSession.source_workout_id` за `completed_at` у періоді; один факт = один completion початковому спільному Workout незалежно від персонального складу, планів чи кількості User. Архівні Workout лишаються; у context немає чужих сирих фактів.
 
 #### R03. Звіт 3 — середня активність
-**Канал/URL:** custom read-only Django Admin view `admin/reports/average-activity/`; публічного `/api/v1/reports/average-activity/` немає. **Доступ:** active staff з `reporting.view_reports`; `is_staff` без права недостатньо. **FR/BR:** FR-034/040, BR-018/028/032, D-2026-11-14/16. **Форма-фільтр:** обов'язкові `start_date,end_date` Kyiv. **Результат:** read-only таблиця, server-rendered inline SVG і CSV export для `total_users`, `active_users`, `total_completed`, `total_minutes`, `average_workouts`, `average_duration_min`, `average_among_active`; нульові знаменники показують `0.00`. **Помилки:** невалідний період відображається як помилка форми; User або staff без права не отримує view. **Виконання:** `ReportQueryService` бере User з `registered_at < end` і збереженими даними на час запиту; включає deactivated, виключає фізично видалених. Завершення/хвилини лише з `CompletedSession.completed_at∈[start,end)`; `AverageWorkouts=TotalCompleted/TotalUsers`, `AverageDuration=TotalMinutes/TotalUsers`, `AverageAmongActive=TotalCompleted/ActiveUsers`; нульовий знаменник → `0.00`. Decimal округлено half-up до двох знаків за confirmed BR-018; новий User останнього дня рахується повністю.
+**Канал/URL:** read-only звіт «Середня активність» у меню «Звіти» Wagtail admin (`/admin/reports/average-activity/`, CSV — той самий URL з `format=csv`); маршрут Django Admin вилучено, URL тепер обслуговує Wagtail; публічного `/api/v1/reports/average-activity/` немає. **Доступ:** активний користувач з `wagtailadmin.access_admin` і `reporting.view_reports`; доступ до адмінки без права недостатній. **FR/BR:** FR-034/040, BR-018/028/032, D-2026-11-14/16, D-2026-11-26-W. **Форма-фільтр:** обов'язкові `start_date,end_date` Kyiv. **Результат:** read-only таблиця, server-rendered inline SVG і CSV export для `total_users`, `active_users`, `total_completed`, `total_minutes`, `average_workouts`, `average_duration_min`, `average_among_active`; нульові знаменники показують `0.00`. **Помилки:** невалідний період відображається як помилка форми; User або користувач адмінки без права не отримує view. **Виконання:** `ReportQueryService` бере User з `registered_at < end` і збереженими даними на час запиту; включає deactivated, виключає фізично видалених. Завершення/хвилини лише з `CompletedSession.completed_at∈[start,end)`; `AverageWorkouts=TotalCompleted/TotalUsers`, `AverageDuration=TotalMinutes/TotalUsers`, `AverageAmongActive=TotalCompleted/ActiveUsers`; нульовий знаменник → `0.00`. Decimal округлено half-up до двох знаків за confirmed BR-018; новий User останнього дня рахується повністю.
 
 ## 5. Наскрізні API-сценарії
 
@@ -355,7 +356,7 @@ E01 не приймає клієнтські `points,estimated_calories,weight_k
 | C — завершення заняття | S03 200 слот → E01 201 факт `id=600`, workout points і статус програми → E03 200 snapshots → M02 200 workout transaction → M04 200 нагороди. Ідентичний E01 із тим самим ключем → 200 `id=600`; з іншим body → 409. |
 | D — завершення програми | Перед останнім слотом G08 показує `completed_planned=1,total_planned=2`; E01 201 останній факт → G08 200 `status=completed,completion_snapshot.progress_percent_at_completion="100.0"`. Якщо `bonus_target_sessions=3`, `bonus_earned=false`; при 3/3 з frozen target=3 M02 містить один `program_completion` +50 і G08 дає true. Ручного endpoint завершення немає. |
 | E — перенесення | S03 200 `id=92,reminder.id=501` → S04 200 з тим самим ID, старим UTC часом у `reschedule_history`, новим `visible_at` → S01 з локальним періодом 200 показує оновлену дату → N01 після нового `visible_at` 200 показує той самий reminder. |
-| F — історія і звіти | E02 200 власні факти → R01 200 власні kcal/вправи/частоту → P05 200 графік ваги → staff Administrator з report permission відкриває Django Admin R02/R03. User і staff без права не бачать admin views; REST routes R02/R03 відсутні. |
+| F — історія і звіти | E02 200 власні факти → R01 200 власні kcal/вправи/частоту → P05 200 графік ваги → Administrator з report permission відкриває R02/R03 у Wagtail admin. User і користувач адмінки без права не бачать admin views; REST routes R02/R03 відсутні. |
 | G — закриття після скасування | G07 заморожує поріг → E01 завершує частину слотів → S05 скасовує останній planned → G08 200 показує `completed,100.0%`; M02 має +50 лише якщо `completed_planned>=bonus_target_sessions`. Нового WorkoutCompleted немає. |
 | H — персональний склад | G06 замінює shared `#18` на особисту `#45` після S02 → E01 201 з `#45`, 400 з вилученою `#18`; E03 зберігає snapshot, R02 рахує первісний source Workout. |
 | I — активація перед фактом | S02 draft-слот → E01 409 `invalid_state` без записів → G07 200 active → E01 201; ідентичний повтор після completed/archived → 200 той самий факт. |
@@ -393,7 +394,7 @@ sequenceDiagram
 | S01–S05/N01–N03 | `ProgramPlanningService`, `ReminderService` | ScheduledSession, Notification | BR-008/023–026/030; S02/S04/S05 атомарно оновлюють слот і той самий reminder; S05 викликає спільну оцінку BR-007 без WorkoutCompleted. N03 атомарний read transition. |
 | E01 | `WorkoutCompletionService` (Facade), `CompletedSessionBuilder`, `ProgramLifecycle`, `ExerciseResultProcessor`, `CaloriesEstimator`, `PointsPolicy`, `WorkoutCompletedDispatcher` з обов'язковими handlers | CompletedSession, ExerciseResult, PointTransaction, ScheduledSession, UserProgram, UserAchievement, ChallengeParticipation, Notification | BR-010–016/029/030/033; одна `atomic()`, повтор за ключем до перевірки поточного стану, lock програми до факту, активний стан і останній committed персональний склад; спільна з S05 оцінка BR-007; UQ idempotency/slot/bonus, optional інформація лише після commit. |
 | E02/E03/M01–M04 | owner queries, `StatisticsQueryService` для сум | CompletedSession, ExerciseResult, PointTransaction, Achievement, UserAchievement | BR-015/016/021/029; тільки читання. |
-| R02/R03 | custom Django Admin views + `ReportQueryService` | CompletedSession, Workout, User | BR-018/020/028; read-only aggregates, staff group `Administrator` + dedicated report permission, без REST routes. |
+| R02/R03 | звіти Wagtail admin + `ReportQueryService` | CompletedSession, Workout, User | BR-018/020/028; read-only aggregates, група `Administrator` + dedicated report permission, без REST routes. |
 | H01–H04 | application logic участі, `ChallengeProgressEvaluator` | Challenge, ChallengeParticipation, CompletedSession | BR-022; H03 унікальний вступ; H04 прогрес із фактів. |
 | L01 | `LeaderboardQueryService` | PointTransaction, User, CompletedSession для tie | BR-017/028; read-only, лише opt-in. |
 
@@ -408,7 +409,7 @@ sequenceDiagram
 - **Авторизація.** Фільтр `user=request.user` до пошуку приватного ID, додатково object-level permission; вкладені ID звіряють між собою. 404 для чужого/відсутнього, 403 для недостатньої ролі. Мінімальна session-auth subclass з §3.1 повертає 401 із `WWW-Authenticate` для відсутньої сесії (**PROPOSED**).
 - **Mass assignment.** Кожен serializer має явний whitelist writable полів; `id,user_id,status,source_*,snapshots,points,bonus_earned,age,visible_at,read_at` недоступні для довільного запису. Винятки — тільки описані domain actions.
 - **Приватність.** Лише власник читає профіль, вагу, програми, календар, історію, бали, нагороди, участь і reminder. Реальні імена з Profile не стають публічними. Рейтинг повертає alias, points, rank лише opt-in; `self` видимий тільки самому User. Адмін-звіти агреговані, без drill-down до чужих фактів.
-- **Admin.** Group/Permissions без поля role; `is_staff` не дає автоматично права R02/R03. Каталог, Challenge/Achievement і деактивація — обмежений Django Admin. Деактивація FR-036 вимагає окремого права, без загального `change_user`; поточні сесії деактивованого User більше не працюють. Остаточне каскадне видалення FR-041 — після MVP, без REST DELETE.
+- **Admin.** Group/Permissions без поля role; вхід до Wagtail admin (`wagtailadmin.access_admin`) не дає автоматично права R02/R03. Каталог, Challenge/Achievement і деактивація — Wagtail admin з тими самими модельними правами, без видалення будь-якої моделі (D-2026-11-26-W); Django Admin `/django-admin/` доступний лише superuser. Деактивація FR-036 вимагає окремого права, без загального `change_user`; поточні сесії деактивованого User більше не працюють. Остаточне каскадне видалення FR-041 — після MVP, без REST DELETE.
 - **Валідація й обсяг.** Decimal як рядок, timezone-aware timestamp, суворі enum/діапазони, page_size≤100, whitelist фільтрів, ніяких stack trace/SQL помилок. Rate limiting login/register/password reset та E01 — **PROPOSED** технічна політика; конкретні пороги після вимірювання, без нового інфраструктурного сервісу.
 - **Повтори.** E01 ключ + fingerprint + DB UQ; відповідь повтору 200 з тим самим фактом. Не сприймати ключ як доказ власності. Server time не входить у body fingerprint; сумнівна/зламана сесія не може читати чужий результат.
 - **Історія.** E03 і M02 тільки читання. Виняткове повне видалення User за BR-032 не є звичайним API-редагуванням фактів.
@@ -422,7 +423,7 @@ sequenceDiagram
 | T03 | P03/P04 | Зміна ваги двічі | 200; два датовані записи, старий збережений | 001 |
 | T04 | Будь-який U endpoint | Без сесії | 401 за контрактом | 028 |
 | T05 | G04/S03/E01/E03/N02 | ID іншого User | 404 однаково з відсутнім ID; E01 не створює факт | 028/030 |
-| T06 | R02/R03 Django Admin views | User, staff без групи або без report permission | доступ заборонено без витоку агрегату; REST route відсутній | 028 |
+| T06 | R02/R03 у Wagtail admin | User, користувач адмінки без групи або без report permission | доступ заборонено без витоку агрегату; REST route відсутній | 028 |
 | T07 | G01 | Немає exact goal+level | 404 recommendation_unavailable; копії немає | 005 |
 | T08 | G03/G06 | Архівний шаблон / невалідна вправа | 404 / 400; shared catalog незмінний | 003/004/005 |
 | T09 | G07 | Нуль нескасованих слотів | 400, поріг не заморожено | 006 |
@@ -470,7 +471,7 @@ sequenceDiagram
 - Django + DRF, React/TypeScript, PostgreSQL, modular monolith/Service Layer; GoF: Strategy, Observer, Template Method, а також State, Prototype, Facade, Builder, Decorator, Chain of Responsibility (NFR-002/007, D-2026-11-26).
 - Сім фітнес-полів Profile плюс два необов’язкові приватні іменні поля, відновлення пароля за email без обов'язкового checkbox під час реєстрації (D-2026-10-31 (Profile/recovery), BR-034/035); історичний WeightEntry, обов'язковий Profile для E01, вікова межа нового профілю, відсутня kcal-оцінка після 60 років або без MET (BR-001/011–013, D-2026-11-14).
 - Незалежний UserProgram, `status` + `is_archived`, поточний прогрес, frozen bonus threshold та окремий критерій +50; архівація активної програми й відновлення поза MVP (BR-005–009).
-- Атомарне й ідемпотентне завершення, тривалість до 300 хв, незмінна історія та ledger, CONFIRMED формула workout points, локальний reminder у транзакції зі слотом, opt-in рейтинг, п'ять досягнень, правила челенджів і три звіти; R02/R03 — лише Django Admin (BR-008/010–016/021–030, D-2026-11-14).
+- Атомарне й ідемпотентне завершення, тривалість до 300 хв, незмінна історія та ledger, CONFIRMED формула workout points, локальний reminder у транзакції зі слотом, opt-in рейтинг, п'ять досягнень, правила челенджів і три звіти; R02/R03 — лише Wagtail admin (BR-008/010–016/021–030, D-2026-11-14, D-2026-11-26-W).
 - D-2026-10-31 підтверджує AR-01–AR-04: закриття після E01/S05, поточний персональний склад після lock, активний стан для нового програмного E01 та `409 planned_sessions_exist` для G09 draft із planned слотами.
 - D-2026-11-16 підтвердило періоди, відображення й tie-break у BR-017–020/027/028; окремі `PROPOSED` деталі інших правил зберігають свій статус.
 
@@ -492,9 +493,9 @@ sequenceDiagram
 
 ### Implementation Risks
 
-- Перевірити на PostgreSQL атомарне створення валідного `published` ProgramTemplate через Admin inlines/management command і невидимість невалідного committed складу; REST його не створює.
+- Перевірити на PostgreSQL атомарне створення валідного `published` ProgramTemplate через inline-тренування Wagtail admin/management command і невидимість невалідного committed складу; REST його не створює.
 - Перевірити гонки E01/S05/G06/G07/G09/S02/S04 для одного слота, ключа та програми: lock `UserProgram` до факту, повторне читання стану, один бонус. Канонізацію payload для SHA-256 зафіксувати для всієї `v1`, щоб майбутня зміна serializer не зламала ідентичні повтори.
-- Перевірити, що deactivated User втрачає доступ і зі старою сесією; Django Admin не розкриває Profile/історію через search/autocomplete.
+- Перевірити, що deactivated User втрачає доступ і зі старою сесією; Wagtail admin не розкриває Profile/історію через search/autocomplete, а список «Користувачі» не показує superuser.
 - Перевірити CSRF/session behavior для React build і DST на межах Kyiv; `start_date,end_date` повинні відповідати рівно одному UTC-інтервалу.
 - `reschedule_history JSONB` є прикладною історією, не захищеним аудитом; не подавати її як доказ недоступності зміни.
 - Для H04 `expired` без фонового процесу є ефективним read-only статусом після завершення Challenge; перевірити, що фільтр і відображення однакові до й після будь-якого пізнішого збереження persisted статусу.
@@ -510,9 +511,9 @@ sequenceDiagram
 | FR-004 | P02–P05 | 001/012/019 | ProfileService, StatisticsQueryService |
 | FR-005 | Усі U/A; 401/403/404 | 028 | DRF permissions + Service Layer |
 | FR-006 | C01/C02/C03 | 002 | catalog selector |
-| FR-007 | C02 read; create/edit через Django Admin | 002/003 | Admin catalog validation |
+| FR-007 | C02 read; create/edit через Wagtail admin | 002/003 | Admin catalog validation |
 | FR-008 | C03/C04 | 002/003 | catalog selector |
-| FR-009 | C04/G06/E01; shared parameters через Django Admin | 004/033 | Admin, ProgramPlanningService, ExerciseResultProcessor |
+| FR-009 | C04/G06/E01; shared parameters через Wagtail admin | 004/033 | Admin, ProgramPlanningService, ExerciseResultProcessor |
 | FR-010 | C02/C03 | 003 | catalog selector |
 | FR-011 | G01/G03 | 005 | ProgramSelectionService + Strategy |
 | FR-012 | G04–G06/G09/S02/S04 | 006/009 | ProgramPlanningService |
@@ -536,18 +537,18 @@ sequenceDiagram
 | FR-030 | E01/M01/M02 | 014/015/030 | PointsPolicy, WorkoutCompletionService |
 | FR-031 | P04/P05 | 019 | StatisticsQueryService |
 | FR-032 | R01/E02 | 019/029 | StatisticsQueryService |
-| FR-033 | R02 custom Django Admin view | 020 | ReportQueryService + Admin view |
-| FR-034 | R03 custom Django Admin view | 018 | ReportQueryService + Admin view |
+| FR-033 | R02 звіт Wagtail admin | 020 | ReportQueryService + Admin view |
+| FR-034 | R03 звіт Wagtail admin | 018 | ReportQueryService + Admin view |
 | FR-035 | M01/L01 | 017 | LeaderboardQueryService |
-| FR-036 | Обмежена Django Admin deactivation; без REST | 032/028 | AccountDeactivationService |
-| FR-037 | C02–C04 read; create/edit/archive через Django Admin | 003/028 | Admin catalog validation |
-| FR-038 | G01/G03 read/copy; create/edit/archive через Django Admin і management command | 003/005 | ProgramSelectionService, Admin |
-| FR-039 | M03/H01/H02 read; definitions через Django Admin | 021/022/028 | Admin |
-| FR-040 | R02/R03 custom Django Admin views; без REST | 018/020/028 | ReportQueryService + dedicated Admin permission |
+| FR-036 | Обмежена дія «Деактивувати» у Wagtail admin; без REST | 032/028 | AccountDeactivationService |
+| FR-037 | C02–C04 read; create/edit/archive через Wagtail admin | 003/028 | Admin catalog validation |
+| FR-038 | G01/G03 read/copy; create/edit/archive через Wagtail admin і management command | 003/005 | ProgramSelectionService, Admin |
+| FR-039 | M03/H01/H02 read; definitions через Wagtail admin | 021/022/028 | Admin |
+| FR-040 | R02/R03 звіти Wagtail admin; без REST | 018/020/028 | ReportQueryService + dedicated Admin permission |
 | FR-041 | Після MVP: окремий авторизований механізм; **жодного REST DELETE** | 032 | майбутній AccountDeletionService |
 | FR-042 | A07/A08; React reset route | 035 | `PasswordResetService` у `accounts` (**PROPOSED** тонкий координатор Django auth/reset) |
 
-FR-023/026 — внутрішні ефекти S02/S04/S05, а не окреме створення Notification клієнтом. FR-016 — внутрішнє закриття через E01 або S05, без ручного endpoint. FR-007/037/038/039/040/036 обслуговуються Django Admin там, де це підтверджено архітектурою; каталог REST залишається read-only, R02/R03 не мають REST routes. Отже всі FR-001–042 мають API-контракт, внутрішній ефект, Django Admin або явно позначену після-MVP межу.
+FR-023/026 — внутрішні ефекти S02/S04/S05, а не окреме створення Notification клієнтом. FR-016 — внутрішнє закриття через E01 або S05, без ручного endpoint. FR-007/037/038/039/040/036 обслуговуються Wagtail admin (D-2026-11-26-W) там, де це підтверджено архітектурою; каталог REST залишається read-only, R02/R03 не мають REST routes. Отже всі FR-001–042 мають API-контракт, внутрішній ефект, Wagtail admin або явно позначену після-MVP межу.
 
 ## 11. Контроль узгодженості
 

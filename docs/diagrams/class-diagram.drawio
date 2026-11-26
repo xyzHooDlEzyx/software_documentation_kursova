@@ -816,19 +816,19 @@
         <mxCell id="cp-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Exercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«entity»&lt;/i&gt;&lt;hr&gt;name: str&lt;br&gt;description: str&lt;br&gt;category: str&lt;br&gt;met_value: decimal?&lt;br&gt;met_activity_code: str?&lt;br&gt;met_reference_version: str?&lt;br&gt;met_activity_description: str?&lt;br&gt;tracks_distance: bool&lt;br&gt;is_archived: bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="770" y="210" width="300" height="240" as="geometry" />
         </mxCell>
-        <mxCell id="cp-workout-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutExercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«association»&lt;/i&gt;&lt;hr&gt;workout: Workout&lt;br&gt;exercise: Exercise&lt;br&gt;position: int&lt;br&gt;recommended_sets: int?&lt;br&gt;recommended_reps: int?&lt;br&gt;recommended_load_kg: decimal?&lt;br&gt;recommended_duration_min: decimal?&lt;br&gt;recommended_distance_km: decimal?" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+        <mxCell id="cp-workout-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutExercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«association · ParentalKey»&lt;/i&gt;&lt;hr&gt;workout: Workout&lt;br&gt;exercise: Exercise&lt;br&gt;position: int&lt;br&gt;recommended_sets: int?&lt;br&gt;recommended_reps: int?&lt;br&gt;recommended_load_kg: decimal?&lt;br&gt;recommended_duration_min: decimal?&lt;br&gt;recommended_distance_km: decimal?" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="1110" y="210" width="390" height="222" as="geometry" />
         </mxCell>
-        <mxCell id="cp-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Workout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«entity»&lt;/i&gt;&lt;hr&gt;name: str&lt;br&gt;description: str&lt;br&gt;category: str&lt;br&gt;met_value: decimal?&lt;br&gt;met_activity_code: str?&lt;br&gt;met_reference_version: str?&lt;br&gt;met_activity_description: str?&lt;br&gt;is_archived: bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+        <mxCell id="cp-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Workout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«entity · ClusterableModel»&lt;/i&gt;&lt;hr&gt;name: str&lt;br&gt;description: str&lt;br&gt;category: str&lt;br&gt;met_value: decimal?&lt;br&gt;met_activity_code: str?&lt;br&gt;met_reference_version: str?&lt;br&gt;met_activity_description: str?&lt;br&gt;is_archived: bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="1540" y="210" width="300" height="222" as="geometry" />
         </mxCell>
         <mxCell id="cp-category" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ExerciseCategory&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«enum»&lt;/i&gt;&lt;hr&gt;CARDIO&lt;br&gt;STRENGTH&lt;br&gt;YOGA" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="1870" y="210" width="185" height="131" as="geometry" />
         </mxCell>
-        <mxCell id="cp-template" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplate&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«entity»&lt;/i&gt;&lt;hr&gt;name: str&lt;br&gt;description: str&lt;br&gt;fitness_goal: str&lt;br&gt;experience_level: str&lt;br&gt;workouts_per_week: int&lt;br&gt;status: str" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+        <mxCell id="cp-template" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplate&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«entity · ClusterableModel»&lt;/i&gt;&lt;hr&gt;name: str&lt;br&gt;description: str&lt;br&gt;fitness_goal: str&lt;br&gt;experience_level: str&lt;br&gt;workouts_per_week: int&lt;br&gt;status: str" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="770" y="700" width="300" height="185" as="geometry" />
         </mxCell>
-        <mxCell id="cp-template-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplateWorkout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«association»&lt;/i&gt;&lt;hr&gt;program_template: ProgramTemplate&lt;br&gt;workout: Workout&lt;br&gt;position: int&lt;br&gt;suggested_weekday: int?" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+        <mxCell id="cp-template-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplateWorkout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«association · ParentalKey»&lt;/i&gt;&lt;hr&gt;program_template: ProgramTemplate&lt;br&gt;workout: Workout&lt;br&gt;position: int&lt;br&gt;suggested_weekday: int?" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
           <mxGeometry x="1110" y="700" width="390" height="149" as="geometry" />
         </mxCell>
         <mxCell id="cp-template-status" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplateStatus&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«enum»&lt;/i&gt;&lt;hr&gt;PUBLISHED&lt;br&gt;ARCHIVED" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
@@ -1359,15 +1359,15 @@
     </mxGraphModel>
   </diagram>
   <diagram id="services-gof" name="04 · Шари, прикладні сервіси та GoF">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="6800" pageHeight="2264" math="0" shadow="0">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="8130" pageHeight="2264" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="sg-title" value="&lt;b style=&quot;font-size:30px&quot;&gt;04 · Шари, прикладні сервіси та GoF&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px&quot;&gt;Вертикальні use-case lanes: view/admin → service → key models&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontColor=#162C48;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;" vertex="1" parent="1" data-kind="title">
-          <mxGeometry x="40" y="15" width="6720" height="80" as="geometry" />
+          <mxGeometry x="40" y="15" width="8050" height="80" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend" value="" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;container=1;collapsible=0;fillColor=#F9FAFC;strokeColor=#7A8797;strokeWidth=2;" vertex="1" parent="1" data-kind="legend">
-          <mxGeometry x="6220" y="105" width="540" height="525" as="geometry" />
+          <mxGeometry x="7550" y="105" width="540" height="525" as="geometry" />
         </mxCell>
         <mxCell id="sg-legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#24374F;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;overflow=hidden;fontSize=16;fontStyle=1;" vertex="1" parent="sg-legend" data-kind="legend-title" data-legend-child="1">
           <mxGeometry x="16" y="16" width="508" height="20" as="geometry" />
@@ -1525,8 +1525,8 @@
         <mxCell id="sg-statistics" value="&lt;b&gt;Статистика та рейтинг&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F9FAFC;strokeColor=#52606D;strokeWidth=2;fontColor=#52606D;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="neutral">
           <mxGeometry x="4000" y="320" width="900" height="1120" as="geometry" />
         </mxCell>
-        <mxCell id="sg-admin" value="&lt;b&gt;Django Admin та звіти&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F9FAFC;strokeColor=#52606D;strokeWidth=2;fontColor=#52606D;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="neutral">
-          <mxGeometry x="4930" y="320" width="1030" height="1680" as="geometry" />
+        <mxCell id="sg-admin" value="&lt;b&gt;Wagtail admin та звіти&lt;/b&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F9FAFC;strokeColor=#52606D;strokeWidth=2;fontColor=#52606D;fontSize=22;fontFamily=Arial;align=center;verticalAlign=top;spacingLeft=16;spacingTop=12;" vertex="1" parent="1" data-kind="container" data-module="neutral">
+          <mxGeometry x="4930" y="320" width="2560" height="1720" as="geometry" />
         </mxCell>
         <mxCell id="sg-program-view" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramRecommendationView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A96B17&quot;&gt;«DRF view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A96B17;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="planning">
           <mxGeometry x="250" y="410" width="360" height="62" as="geometry" />
@@ -1883,96 +1883,291 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="sg-user-admin" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;UserAdmin&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#345F9A&quot;&gt;«admin»&lt;/i&gt;&lt;hr&gt;deactivate_accounts(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="identity">
-          <mxGeometry x="4970" y="410" width="280" height="94" as="geometry" />
+        <mxCell id="sg-wt-action-view" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ModelActionView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«admin view»&lt;/i&gt;&lt;hr&gt;action: ObjectAction&lt;br&gt;dispatch(request, pk)&lt;br&gt;GET: підтвердження · POST: callback" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="4970" y="410" width="320" height="132" as="geometry" />
         </mxCell>
-        <mxCell id="sg-workout-admin" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutAdmin&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«admin»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
-          <mxGeometry x="5290" y="410" width="300" height="62" as="geometry" />
+        <mxCell id="sg-wt-object-action" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ObjectAction&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«dataclass»&lt;/i&gt;&lt;hr&gt;name, label, icon_name&lt;br&gt;callback(request, obj)&lt;br&gt;condition(obj) → bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5330" y="410" width="320" height="132" as="geometry" />
         </mxCell>
-        <mxCell id="sg-challenge-admin" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeAdmin&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«admin»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
-          <mxGeometry x="5630" y="410" width="280" height="62" as="geometry" />
+        <mxCell id="sg-wt-base" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessModelViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail ModelViewSet»&lt;/i&gt;&lt;hr&gt;action_definitions: tuple[ObjectAction]&lt;br&gt;available_actions(user, instance)&lt;br&gt;get_urlpatterns(): без delete + ModelActionView" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5690" y="410" width="640" height="132" as="geometry" />
         </mxCell>
-        <mxCell id="sg-user-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;User&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#345F9A&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="identity">
-          <mxGeometry x="4970" y="640" width="280" height="62" as="geometry" />
+        <mxCell id="sg-wt-policy-ro" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ReadOnlyModelPermissionPolicy&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«permission policy»&lt;/i&gt;&lt;hr&gt;лише view / change (inspect)&lt;br&gt;реєструється для Achievement" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="6410" y="410" width="320" height="113" as="geometry" />
         </mxCell>
-        <mxCell id="sg-catalog-service" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CatalogPublicationService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«service»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
-          <mxGeometry x="5290" y="640" width="300" height="62" as="geometry" />
+        <mxCell id="sg-wt-policy" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;NoDeleteModelPermissionPolicy&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail permission policy»&lt;/i&gt;&lt;hr&gt;user_has_permission(user, action)&lt;br&gt;delete → False · каталог, Challenge" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="6770" y="410" width="320" height="113" as="geometry" />
         </mxCell>
-        <mxCell id="sg-challenge-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Challenge&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
-          <mxGeometry x="5630" y="640" width="280" height="62" as="geometry" />
+        <mxCell id="sg-wt-policy-user" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessUserPermissionPolicy&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«permission policy»&lt;/i&gt;&lt;hr&gt;view / change ⇐ deactivate_user&lt;br&gt;реєструється для BusinessUser" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="7130" y="410" width="320" height="113" as="geometry" />
         </mxCell>
-        <mxCell id="sg-workout-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Workout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
-          <mxGeometry x="5230" y="870" width="220" height="62" as="geometry" />
+        <mxCell id="sg-wt-bulk" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessBulkAction&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail BulkAction»&lt;/i&gt;&lt;hr&gt;execute_action(objects, ...)&lt;br&gt;↳ ArchiveCatalogBulkAction&lt;br&gt;↳ PublishChallengeBulkAction&lt;br&gt;↳ UnpublishChallengeBulkAction&lt;br&gt;↳ DeactivateUserBulkAction" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="4970" y="650" width="320" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-exercise" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ExerciseViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«viewset · CatalogViewSetGroup»&lt;/i&gt;&lt;hr&gt;form: ExerciseAdminForm&lt;br&gt;action: archive" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="5330" y="650" width="320" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-workout" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;WorkoutViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«viewset · CatalogViewSetGroup»&lt;/i&gt;&lt;hr&gt;form: WorkoutAdminForm&lt;br&gt;inline: workout_exercises&lt;br&gt;action: archive" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="5690" y="650" width="320" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-template" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplateViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«viewset · CatalogViewSetGroup»&lt;/i&gt;&lt;hr&gt;form: ProgramTemplateAdminForm&lt;br&gt;inline: program_template_workouts&lt;br&gt;action: archive" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="6050" y="650" width="320" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-challenge" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ChallengeViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«viewset · EngagementViewSetGroup»&lt;/i&gt;&lt;hr&gt;form: ChallengeAdminForm&lt;br&gt;actions: publish, unpublish" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="6410" y="650" width="320" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-readonly" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ReadOnlyModelViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«viewset»&lt;/i&gt;&lt;hr&gt;лише index та inspect" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="6770" y="650" width="320" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-user-base" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessUserModelViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«viewset»&lt;/i&gt;&lt;hr&gt;меню лише з deactivate_user" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="7130" y="650" width="320" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-create" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AggregateCreateView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail CreateView»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5690" y="880" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-edit" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AggregateEditView&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail EditView»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="6050" y="880" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-achievement" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AchievementViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«viewset · EngagementViewSetGroup»&lt;/i&gt;&lt;hr&gt;inspect: code, name, rule_code" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="6770" y="880" width="320" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-users" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessUserViewSet&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#345F9A&quot;&gt;«viewset»&lt;/i&gt;&lt;hr&gt;action: deactivate" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="identity">
+          <mxGeometry x="7130" y="880" width="320" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-mixin" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;AggregateValidationMixin&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«mixin»&lt;/i&gt;&lt;hr&gt;aggregate_validator(instance)&lt;br&gt;save_instance() → validator&lt;br&gt;ValidationError → помилки форми" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5870" y="1010" width="320" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-catalog-service" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CatalogPublicationService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«service»&lt;/i&gt;&lt;hr&gt;validate_persisted_workout(...)&lt;br&gt;validate_persisted_program_template(...)&lt;br&gt;archive_exercise(...) · archive_workout(...)&lt;br&gt;archive_program_template(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="5450" y="1200" width="700" height="151" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-business-user-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;BusinessUser&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#345F9A&quot;&gt;«proxy model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="identity">
+          <mxGeometry x="7160" y="1200" width="260" height="62" as="geometry" />
         </mxCell>
         <mxCell id="sg-exercise-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Exercise&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
-          <mxGeometry x="5490" y="870" width="220" height="62" as="geometry" />
+          <mxGeometry x="5360" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-e-user-admin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-user-admin" target="sg-user-model" data-kind="edge">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="sg-workout-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Workout&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model · ClusterableModel»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="5720" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-e-workout-admin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-workout-admin" target="sg-catalog-service" data-kind="edge">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="sg-template-model-ref" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ProgramTemplate&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#277450&quot;&gt;«model · ClusterableModel»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#277450;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="catalog">
+          <mxGeometry x="6080" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-e-challenge-admin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-challenge-admin" target="sg-challenge-model" data-kind="edge">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="sg-challenge-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Challenge&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="6440" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-e-catalog-workout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-catalog-service" target="sg-workout-model" data-kind="edge">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="5440" y="830" />
-              <mxPoint x="5340" y="830" />
-            </Array>
-          </mxGeometry>
+        <mxCell id="sg-achievement-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;Achievement&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#7051A1&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#7051A1;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="engagement">
+          <mxGeometry x="6800" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-e-catalog-exercise" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-catalog-service" target="sg-exercise-model" data-kind="edge">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="5440" y="830" />
-              <mxPoint x="5600" y="830" />
-            </Array>
-          </mxGeometry>
+        <mxCell id="sg-user-model" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;User&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#345F9A&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#345F9A;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="identity">
+          <mxGeometry x="7160" y="1440" width="260" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-r02" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;workout_popularity_report&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«admin view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
-          <mxGeometry x="4980" y="1170" width="420" height="62" as="geometry" />
+        <mxCell id="sg-r02" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;workout_popularity_report&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail admin view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="4970" y="1580" width="320" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="sg-r03" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;average_activity_report&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«admin view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
-          <mxGeometry x="5450" y="1170" width="420" height="62" as="geometry" />
+        <mxCell id="sg-r03" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;average_activity_report&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«Wagtail admin view»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5330" y="1580" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-dashboard-panel" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;FitnessSummaryPanel&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«dashboard panel»&lt;/i&gt;&lt;hr&gt;get_context_data(...)&lt;br&gt;активні / архівні записи, R02/R03" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
+          <mxGeometry x="5690" y="1580" width="320" height="113" as="geometry" />
         </mxCell>
         <mxCell id="sg-report-service" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ReportQueryService&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«query service»&lt;/i&gt;&lt;hr&gt;workout_popularity(...)&lt;br&gt;average_activity(...)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
-          <mxGeometry x="5220" y="1370" width="420" height="113" as="geometry" />
+          <mxGeometry x="5100" y="1740" width="420" height="113" as="geometry" />
         </mxCell>
         <mxCell id="sg-report-completed" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;CompletedSession&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#A84960&quot;&gt;«model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#A84960;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="execution">
-          <mxGeometry x="4980" y="1630" width="360" height="62" as="geometry" />
+          <mxGeometry x="4970" y="1930" width="320" height="62" as="geometry" />
         </mxCell>
         <mxCell id="sg-report-access" value="&lt;b style=&quot;font-size:17px;color:#162C48&quot;&gt;ReportAccess&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;color:#52606D&quot;&gt;«permission-only model»&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=14;fontFamily=Arial;fontColor=#24374F;fillColor=#FFFFFF;strokeColor=#52606D;strokeWidth=2;" vertex="1" parent="1" data-kind="class" data-module="neutral">
-          <mxGeometry x="5490" y="1630" width="360" height="62" as="geometry" />
+          <mxGeometry x="5330" y="1930" width="320" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-admin-note" value="Бізнес-адміністрування виконується у Wagtail 8.1 (/admin/): каталог, челенджі, досягнення, статус акаунтів і звіти. Django Admin (/django-admin/) лишився лише технічною панеллю суперкористувача, тому його ModelAdmin-класи тут не показано.&lt;br&gt;Workout і ProgramTemplate — ClusterableModel: склад редагується через InlinePanel (ParentalKey); AggregateCreateView / AggregateEditView атомарно зберігають агрегат і викликають CatalogPublicationService.validate_persisted_*. Фізичне видалення вимкнено політиками дозволів; одиночні й масові дії спільно використовують ObjectAction." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="6050" y="1580" width="1400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-report-note" value="ReportAccess — модель без керованої таблиці, призначена лише для дозволу reporting.view_reports; R02/R03 читають агрегати через ReportQueryService і віддають HTML або CSV." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
+          <mxGeometry x="6050" y="1705" width="1400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-base-action-tm" value="0..*" style="html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;fontFamily=Arial;fontColor=#40536A;" vertex="1" parent="1" data-kind="edge-label">
+          <mxGeometry x="5654" y="452" width="32" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-action-view" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-action-view" target="sg-wt-object-action" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-base-action" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=none;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-base" target="sg-wt-object-action" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-policy-ro" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-policy-ro" target="sg-wt-policy" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-policy-user" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-policy-user" target="sg-wt-policy" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-wt-tree-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-exercise" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5490" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-wt-tree-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-workout" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5850" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-wt-tree-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-template" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6210" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-wt-tree-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-challenge" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6570" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-wt-tree-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-readonly" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6930" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-wt-tree-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-user-base" target="sg-wt-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="7290" y="605" />
+              <mxPoint x="6010" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-bulk-action" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-bulk" target="sg-wt-object-action" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5130" y="570" />
+              <mxPoint x="5410" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-user-policy" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-user-base" target="sg-wt-policy-user" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-workout-create" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-workout" target="sg-wt-create" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-template-edit" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-template" target="sg-wt-edit" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-workout-edit" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-workout" target="sg-wt-edit" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5946" y="815" />
+              <mxPoint x="6146" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-template-create" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-template" target="sg-wt-create" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6114" y="845" />
+              <mxPoint x="5914" y="845" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-create-mixin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-create" target="sg-wt-mixin" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5850" y="976" />
+              <mxPoint x="6030" y="976" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-edit-mixin" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-edit" target="sg-wt-mixin" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6210" y="976" />
+              <mxPoint x="6030" y="976" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-achievement-readonly" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-achievement" target="sg-wt-readonly" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-users-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-users" target="sg-wt-user-base" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-exercise-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.0571;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-exercise" target="sg-catalog-service" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-mixin-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8286;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-mixin" target="sg-catalog-service" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-catalog-model-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-catalog-service" target="sg-exercise-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5800" y="1395" />
+              <mxPoint x="5490" y="1395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-catalog-model-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-catalog-service" target="sg-workout-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5800" y="1395" />
+              <mxPoint x="5850" y="1395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-catalog-model-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-catalog-service" target="sg-template-model-ref" data-kind="edge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5800" y="1395" />
+              <mxPoint x="6210" y="1395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sg-e-wt-challenge-model" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-challenge" target="sg-challenge-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-achievement-model" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-achievement" target="sg-achievement-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-users-model" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-wt-users" target="sg-business-user-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sg-e-business-user" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=block;endFill=0;dashed=0;strokeWidth=1.5;" edge="1" parent="1" source="sg-business-user-model" target="sg-user-model" data-kind="edge">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="sg-e-r02" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-r02" target="sg-report-service" data-kind="edge">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5190" y="1330" />
-              <mxPoint x="5430" y="1330" />
+              <mxPoint x="5130" y="1700" />
+              <mxPoint x="5310" y="1700" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-e-r03" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-r03" target="sg-report-service" data-kind="edge">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5660" y="1330" />
-              <mxPoint x="5430" y="1330" />
+              <mxPoint x="5490" y="1700" />
+              <mxPoint x="5310" y="1700" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="sg-e-report-completed" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#536273;endArrow=open;endFill=0;dashed=1;dashPattern=8 8;strokeWidth=1.5;" edge="1" parent="1" source="sg-report-service" target="sg-report-completed" data-kind="edge">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="5430" y="1590" />
-              <mxPoint x="5160" y="1590" />
+              <mxPoint x="5310" y="1895" />
+              <mxPoint x="5130" y="1895" />
             </Array>
           </mxGeometry>
-        </mxCell>
-        <mxCell id="sg-report-note" value="ReportAccess — модель без керованої таблиці, призначена лише для дозволу; R02/R03 читають агрегати через ReportQueryService." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=9;fontSize=13;fontFamily=Arial;fontColor=#24374F;fillColor=#FFF9E8;strokeColor=#B8A96A;strokeWidth=1.5;" vertex="1" parent="1" data-kind="note">
-          <mxGeometry x="4980" y="1840" width="870" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

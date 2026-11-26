@@ -1,6 +1,6 @@
 # Фітнес-трекер — курсова робота, варіант 4
 
-Веб-додаток для планування тренувань і відстеження прогресу (дисципліна «Документування ПЗ та шаблони проєктування», варіант 4). Стек: Django + DRF, PostgreSQL, React + TypeScript + Vite.
+Веб-додаток для планування тренувань і відстеження прогресу (дисципліна «Документування ПЗ та шаблони проєктування», варіант 4). Стек: Django + DRF, PostgreSQL, React + TypeScript + Vite; адмін-частина — Wagtail 8.1 admin.
 
 ## Поточний стан
 
@@ -8,14 +8,14 @@
 |---|---|---|
 | Backend (REST) | 47 з 47 REST-операцій контракту та 2 адмін-звіти R02/R03; Phase 8 додає owner-scoped read projections, статистику й leaderboard | PostgreSQL runtime-перевірка Phase 8 у reviewer environment |
 | БД | 20 з 20 таблиць ERD, включно з immutable execution snapshots, ledger, досягненнями й челенджами | прикладні сценарії наступних фаз не потребують нових базових сутностей ERD |
-| Адмін-частина | Django Admin: каталог, деактивація, челенджі, view-only досягнення та агреговані R02/R03 з period filter, таблицею, inline SVG і CSV | — |
+| Адмін-частина | Wagtail 8.1 admin (рішення D-2026-11-26-W): «Каталог» (вправи, тренування й шаблони програм з inline-складом, архівація без видалення), «Залучення» (челенджі з публікацією, view-only досягнення), «Користувачі» (деактивація), «Звіти» R02/R03 з period filter, таблицею, inline SVG і CSV; Django Admin — лише технічна панель superuser | — |
 | Frontend | реєстрація, вхід, вихід, відновлення пароля, налаштування рейтингу; профіль та історія ваги (P01–P04), каталог тренувань і вправ (C01–C04), рекомендація, персональні програми, активація й прогрес (G01–G08), тижневий розклад і планування (S01–S04), нагадування з непрочитаним badge (N01–N03) | скасування слотів і архівація програм (S05/G09), виконання тренувань, статистика, соціальні функції, звіти |
 
 Документація: [вимоги](docs/analysis/requirements.md), [Use Case діаграма](docs/analysis/use-case-diagram.md), [бізнес-правила](docs/analysis/business-rules.md), [доменна модель](docs/architecture/domain-model.md), [ERD](docs/architecture/erd.md), [REST API](docs/architecture/rest-api.md), [принципи й GoF](docs/architecture/design-principles.md), [діаграма класів](docs/diagrams/class-diagram.drawio) (PNG: [огляд](docs/diagrams/class-diagram-overview.png), [каталог і планування](docs/diagrams/class-diagram-catalog-planning.png), [виконання й залучення](docs/diagrams/class-diagram-execution-engagement.png), [сервіси та GoF](docs/diagrams/class-diagram-services-gof.png), [додаткові GoF](docs/diagrams/class-diagram-gof-additional.png)), [рев'ю стану](docs/review/senior-review-2026-11-14.md), [скриншоти](docs/screenshots/README.md).
 
 ## Передумови та версії
 
-- Python 3.14 (перевірено 3.14.4; `pyproject.toml` налаштовано на `py314`); Django 6.0.9, DRF 3.18.3, psycopg 3.3.6. Для розробки: pytest 9.2.0, pytest-django 4.14.0, Ruff 0.17.3. Версії зафіксовано в `backend/requirements*.txt` і `backend/requirements-dev.lock`.
+- Python 3.14 (перевірено 3.14.4; `pyproject.toml` налаштовано на `py314`); Django 6.0.9, DRF 3.18.3, Wagtail 8.1, psycopg 3.3.6. Для розробки: pytest 9.2.0, pytest-django 4.14.0, Ruff 0.17.3. Версії зафіксовано в `backend/requirements*.txt` і `backend/requirements-dev.lock`.
 - Node.js 22.13+ або 24+ з npm, що постачається разом із Node (локально перевірено Node 22.22.1). React 19.3.1, Vite 8.3.5, TypeScript 6.0.2; точні версії — у `frontend/package-lock.json`.
 - PostgreSQL 17: локальний сервер або Docker Compose (`compose.yaml`).
 
@@ -69,9 +69,9 @@ backend/.venv/bin/python backend/manage.py seed_catalog
 backend/.venv/bin/python backend/manage.py createsuperuser
 ```
 
-- `migrate` створює всі таблиці та групу `Administrator` із правами на каталог, деактивацію користувачів і агреговані звіти (`reporting.view_reports`).
+- `migrate` створює всі таблиці (включно з технічними таблицями Wagtail) та групу `Administrator` із правами на каталог, челенджі, деактивацію користувачів, агреговані звіти (`reporting.view_reports`) і вхід до Wagtail admin (`wagtailadmin.access_admin`).
 - `seed_catalog` заповнює каталог вправ, тренувань і опублікованих шаблонів програм; усі початкові вправи й тренування мають узгоджені код, значення та опис MET за Compendium 2024. Без нього каталог і рекомендації програм будуть порожні.
-- `createsuperuser` створює технічного суперкористувача. Робочих адміністраторів він призначає в Django Admin: позначка `is_staff` + група `Administrator`.
+- `createsuperuser` створює технічного суперкористувача: він має доступ і до Wagtail admin, і до технічної панелі Django Admin `/django-admin/`. Робочих адміністраторів він призначає, додаючи користувача до групи `Administrator` у Wagtail admin («Налаштування» → «Користувачі») або в `/django-admin/`; сам Administrator працює лише у Wagtail admin.
 
 ### 4. Запуск
 
@@ -90,10 +90,11 @@ npm --prefix frontend run dev
 | Що | Адреса |
 |---|---|
 | Користувацький інтерфейс | http://localhost:5173 |
-| Адмін-частина (Django Admin) | http://localhost:8000/admin/ |
+| Адмін-частина (Wagtail admin) | http://localhost:8000/admin/ |
+| Технічна панель Django Admin (лише superuser) | http://localhost:8000/django-admin/ |
 | REST API | http://localhost:5173/api/v1/… (через Vite proxy) |
 
-Vite пересилає `/api/v1/*` на Django `:8000`, тому браузер працює з одним origin `:5173`, а CSRF/session cookie лишаються same-origin. Django Admin відкривається напряму на `:8000`.
+Vite пересилає `/api/v1/*` на Django `:8000`, тому браузер працює з одним origin `:5173`, а CSRF/session cookie лишаються same-origin. Wagtail admin і Django Admin відкриваються напряму на `:8000`.
 
 ### Відновлення пароля локально
 
@@ -147,12 +148,12 @@ DJANGO_EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
 
 ## Адміністративні звіти
 
-Після входу staff-користувача з permission `reporting.view_reports` звіти доступні з індексу Django Admin:
+Після входу до Wagtail admin (http://localhost:8000/admin/) користувача з permission `reporting.view_reports` звіти доступні в меню «Звіти»:
 
-- R02: `/admin/reports/workout-popularity/`;
-- R03: `/admin/reports/average-activity/`.
+- R02: «Популярність тренувань»;
+- R03: «Середня активність».
 
-Обидва вимагають `start_date` і `end_date`, показують лише агрегати, inline SVG без JavaScript і дають CSV у UTF-8 з BOM. Міграція `reporting.0002_administrator_report_permission` додає permission групі `Administrator`; сам `is_staff` доступу не дає.
+Обидва вимагають `start_date` і `end_date`, показують лише агрегати, inline SVG без JavaScript і дають CSV у UTF-8 з BOM. Міграція `reporting.0002_administrator_report_permission` додає permission групі `Administrator`; сам доступ до адмінки (`wagtailadmin.access_admin`) звітів не відкриває. Колишні маршрути `/admin/reports/…` Django Admin вилучено.
 
 Безпека: session-автентифікація (`sessionid` HttpOnly), CSRF для всіх змінних запитів, вільний CORS не використовується. Реєстрація не виконує автоматичний вхід; мінімальна довжина пароля — 12 символів. Ліміти запитів налаштовуються змінними `DJANGO_THROTTLE_*`. `DJANGO_NUM_PROXIES` — кількість довірених reverse proxy перед Django: `0` (типово) означає, що IP береться з `REMOTE_ADDR`, а заголовок `X-Forwarded-For` від клієнта ігнорується.
 

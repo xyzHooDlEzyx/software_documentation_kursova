@@ -55,16 +55,29 @@ REQUIRED_GLOBAL_NAMES = {
     "program_state_for",
 }
 REQUIRED_PAGE_04_NAMES = {
-    "ChallengeAdmin",
+    "AchievementViewSet",
+    "AggregateCreateView",
+    "AggregateEditView",
+    "AggregateValidationMixin",
+    "BusinessBulkAction",
+    "BusinessModelViewSet",
+    "BusinessUserViewSet",
+    "CatalogPublicationService",
     "ChallengeJoinView",
+    "ChallengeViewSet",
     "CompletedSessionCreateView",
+    "ExerciseViewSet",
+    "FitnessSummaryPanel",
     "LeaderboardView",
+    "ModelActionView",
+    "NoDeleteModelPermissionPolicy",
+    "ObjectAction",
     "ProgramRecommendationView",
+    "ProgramTemplateViewSet",
     "ScheduledSessionListCreateView",
     "StatisticsOverviewView",
-    "UserAdmin",
     "WeightChartView",
-    "WorkoutAdmin",
+    "WorkoutViewSet",
     "average_activity_report",
     "workout_popularity_report",
 }
@@ -145,7 +158,8 @@ LEGEND_PHRASES = {
     "Кратності позначено біля кінців ребер",
 }
 CLASS_NAME_EXCEPTIONS = {"APIView", "AbstractBaseUser", "PermissionsMixin"}
-FIELD_CALLS = {"ForeignKey", "OneToOneField", "ManyToManyField"}
+FIELD_CALLS = {"ForeignKey", "OneToOneField", "ManyToManyField", "ParentalKey"}
+MODEL_BASES = {"Model", "AbstractBaseUser", "ClusterableModel"}
 MAX_BENDS = 3
 MAX_EMPTY_HEIGHT_FRACTION = 0.55
 MAX_EMPTY_HEIGHT_PIXELS = 60
@@ -245,7 +259,7 @@ def backend_facts() -> BackendFacts:
                     for target in statement.targets
                     if isinstance(target, ast.Name) and target.id.isupper()
                 }
-            if "Model" not in bases and "AbstractBaseUser" not in bases:
+            if not bases & MODEL_BASES:
                 continue
             fields = {"id", "pk"}
             for statement in node.body:

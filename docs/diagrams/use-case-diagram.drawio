@@ -23,7 +23,7 @@
         <mxCell id="group-reminders" value="Нагадування" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ECFDFF;strokeColor=#98A2B3;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=12;fontColor=#475467;" vertex="1" parent="1">
           <mxGeometry x="205" y="1307" width="260" height="111" as="geometry" />
         </mxCell>
-        <mxCell id="group-admin" value="Адміністрування (Django Admin)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#98A2B3;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=12;fontColor=#475467;" vertex="1" parent="1">
+        <mxCell id="group-admin" value="Адміністрування (Wagtail admin)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#98A2B3;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=12;fontColor=#475467;" vertex="1" parent="1">
           <mxGeometry x="605" y="75" width="260" height="495" as="geometry" />
         </mxCell>
         <mxCell id="UC-001" value="UC-001&lt;br&gt;Реєстрація" style="ellipse=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#344054;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
