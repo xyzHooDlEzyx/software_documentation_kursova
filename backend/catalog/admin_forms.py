@@ -1,5 +1,7 @@
 from wagtail.admin.forms.models import WagtailAdminModelForm
 
+from config.wagtail_forms import TrimmedDecimalFormMixin
+
 from .models import Exercise, ProgramTemplate, Workout
 from .services import CatalogPublicationService
 
@@ -12,7 +14,9 @@ class MetNullableFormMixin:
         return value or None
 
 
-class ExerciseAdminForm(MetNullableFormMixin, WagtailAdminModelForm):
+class ExerciseAdminForm(
+    TrimmedDecimalFormMixin, MetNullableFormMixin, WagtailAdminModelForm
+):
     class Meta:
         model = Exercise
         fields = "__all__"
@@ -31,7 +35,9 @@ class ExerciseAdminForm(MetNullableFormMixin, WagtailAdminModelForm):
         return cleaned
 
 
-class WorkoutAdminForm(MetNullableFormMixin, WagtailAdminModelForm):
+class WorkoutAdminForm(
+    TrimmedDecimalFormMixin, MetNullableFormMixin, WagtailAdminModelForm
+):
     class Meta:
         model = Workout
         fields = "__all__"

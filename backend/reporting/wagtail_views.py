@@ -54,7 +54,7 @@ def workout_popularity_report(request):
         if request.GET.get("format") == "csv":
             return _csv_response(
                 "workout-popularity.csv",
-                ("ID тренування", "Назва", "Архівне", "Кількість завершень"),
+                ("ID тренування", "Назва", "В архіві", "Кількість завершень"),
                 (
                     (
                         row["source_workout_id"],

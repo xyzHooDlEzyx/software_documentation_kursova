@@ -107,7 +107,12 @@ class AchievementViewSet(ReadOnlyModelViewSet):
     list_display = (
         "name",
         # AchievementCode labels are display names; show the raw code here.
-        Column("code", label="Код", accessor=lambda obj: str(obj.code)),
+        Column(
+            "code",
+            label="Код",
+            sort_key="code",
+            accessor=lambda obj: str(obj.code),
+        ),
         "rule_code",
         "is_archived",
     )
@@ -116,7 +121,7 @@ class AchievementViewSet(ReadOnlyModelViewSet):
         "code": "Код",
         "name": "Назва",
         "rule_code": "Код правила",
-        "is_archived": "Архівне",
+        "is_archived": "В архіві",
     }
     inspect_view_fields = ("code", "name", "rule_code", "is_archived")
 

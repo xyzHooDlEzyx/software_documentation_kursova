@@ -12,6 +12,7 @@ from config.wagtail_admin import (
     ObjectAction,
     YesNoFieldPanel,
 )
+from config.wagtail_forms import format_decimal
 
 from .admin_forms import (
     EXPERIENCE_LEVEL_CHOICES_UK,
@@ -26,7 +27,7 @@ from .services import CatalogPublicationService
 
 
 class ExerciseFilterSet(WagtailFilterSet):
-    is_archived = django_filters.BooleanFilter(label="Архівна")
+    is_archived = django_filters.BooleanFilter(label="В архіві")
     category = django_filters.ChoiceFilter(
         label="Категорія", choices=Exercise._meta.get_field("category").choices
     )
@@ -38,7 +39,7 @@ class ExerciseFilterSet(WagtailFilterSet):
 
 
 class WorkoutFilterSet(WagtailFilterSet):
-    is_archived = django_filters.BooleanFilter(label="Архівне")
+    is_archived = django_filters.BooleanFilter(label="В архіві")
     category = django_filters.ChoiceFilter(
         label="Категорія", choices=Workout._meta.get_field("category").choices
     )
@@ -94,7 +95,12 @@ class ExerciseViewSet(BusinessModelViewSet):
     list_display = (
         "name",
         "category",
-        "met_value",
+        Column(
+            "met_value",
+            label="MET",
+            sort_key="met_value",
+            accessor=lambda obj: format_decimal(obj.met_value),
+        ),
         "met_activity_code",
         "met_reference_version",
         "tracks_distance",
@@ -110,7 +116,7 @@ class ExerciseViewSet(BusinessModelViewSet):
         "met_activity_code": "Код активності MET",
         "met_reference_version": "Версія довідника MET",
         "tracks_distance": "Вимірюється дистанцією",
-        "is_archived": "Архівна",
+        "is_archived": "В архіві",
     }
     edit_handler = ObjectList(
         [
@@ -122,7 +128,7 @@ class ExerciseViewSet(BusinessModelViewSet):
             FieldPanel("met_reference_version", heading="Версія довідника MET"),
             FieldPanel("met_activity_description", heading="Опис активності MET"),
             FieldPanel("tracks_distance", heading="Вимірюється дистанцією"),
-            YesNoFieldPanel("is_archived", heading="Архівна", read_only=True),
+            YesNoFieldPanel("is_archived", heading="В архіві", read_only=True),
         ],
         base_form_class=ExerciseAdminForm,
     )
@@ -146,7 +152,7 @@ workout_panels = [
     FieldPanel("met_activity_code", heading="Код активності MET"),
     FieldPanel("met_reference_version", heading="Версія довідника MET"),
     FieldPanel("met_activity_description", heading="Опис активності MET"),
-    YesNoFieldPanel("is_archived", heading="Архівна", read_only=True),
+    YesNoFieldPanel("is_archived", heading="В архіві", read_only=True),
     InlinePanel(
         "workout_exercises",
         heading="Вправи тренування",
@@ -195,7 +201,7 @@ class WorkoutViewSet(BusinessModelViewSet):
     column_labels = {
         "name": "Назва",
         "category": "Категорія",
-        "is_archived": "Архівне",
+        "is_archived": "В архіві",
     }
     edit_handler = ObjectList(workout_panels, base_form_class=WorkoutAdminForm)
     add_view_class = WorkoutCreateView
@@ -256,11 +262,13 @@ class ProgramTemplateViewSet(BusinessModelViewSet):
         "name",
         Column(
             "fitness_goal",
+            sort_key="fitness_goal",
             label="Фітнес-ціль",
             accessor=lambda obj: dict(FITNESS_GOAL_CHOICES_UK)[obj.fitness_goal],
         ),
         Column(
             "experience_level",
+            sort_key="experience_level",
             label="Рівень досвіду",
             accessor=lambda obj: dict(EXPERIENCE_LEVEL_CHOICES_UK)[
                 obj.experience_level
@@ -269,6 +277,7 @@ class ProgramTemplateViewSet(BusinessModelViewSet):
         "workouts_per_week",
         Column(
             "status",
+            sort_key="status",
             label="Статус",
             accessor=lambda obj: dict(PROGRAM_STATUS_CHOICES_UK)[obj.status],
         ),

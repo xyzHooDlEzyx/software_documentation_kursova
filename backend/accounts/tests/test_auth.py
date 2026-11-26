@@ -447,3 +447,22 @@ def test_wagtail_dashboard_shows_catalog_summary(client):
     assert "Популярність тренувань" in content
     # The project has no Wagtail pages, so the page search box is hidden.
     assert 'role="search"' not in content
+
+
+@pytest.mark.django_db
+def test_wagtail_login_form_has_ukrainian_password_label(client):
+    content = client.get(reverse("wagtailadmin_login")).content.decode()
+    assert "Пароль" in content
+    assert ">Password<" not in content
+
+
+def test_trimmed_decimal_input_drops_insignificant_zeros():
+    from decimal import Decimal
+
+    from config.wagtail_forms import TrimmedDecimalInput
+
+    widget = TrimmedDecimalInput()
+    assert widget.format_value(Decimal("3.50")) == "3.5"
+    assert widget.format_value(Decimal("70.0")) == "70"
+    assert widget.format_value(Decimal("0.0")) == "0"
+    assert widget.format_value(None) is None

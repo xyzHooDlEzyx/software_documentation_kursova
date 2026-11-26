@@ -175,5 +175,6 @@ WAGTAILADMIN_BASE_URL = os.getenv(
 ).rstrip("/")
 WAGTAIL_I18N_ENABLED = False
 WAGTAIL_ENABLE_UPDATE_CHECK = False
+WAGTAILADMIN_USER_LOGIN_FORM = "config.wagtail_forms.FitnessLoginForm"
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
