@@ -24,7 +24,6 @@ from engagement.ledger import award_program_completion_bonus
 
 from .errors import (
     InvalidProgramState,
-    PlannedSessionsExist,
     RecommendationMismatch,
     RecommendationUnavailable,
 )
@@ -36,7 +35,6 @@ from .models import (
     ScheduledSessionStatus,
     UserProgram,
     UserProgramExercise,
-    UserProgramStatus,
     UserProgramWorkout,
 )
 from .policies import (
@@ -47,6 +45,8 @@ from .policies import (
     should_record_reschedule,
 )
 from .program_completion import evaluate_program_completion
+from .program_states import ProgramLifecycle
+from .prototypes import ProgramTemplatePrototype
 from .selectors import with_program_progress
 from .strategies import get_selection_strategy
 
@@ -143,47 +143,7 @@ class ProgramSelectionService:
         if winner.pk != program_template_id:
             raise RecommendationMismatch()
 
-        user_program = UserProgram.objects.create(
-            user=user,
-            source_program_template=winner,
-            fitness_goal=winner.fitness_goal,
-            name=winner.name,
-            description=winner.description,
-            status=UserProgramStatus.DRAFT,
-            is_archived=False,
-            source_program_template_name_snapshot=winner.name,
-            bonus_target_sessions=None,
-        )
-
-        ptws = sorted(
-            winner.program_template_workouts.all(),
-            key=lambda item: (item.position, item.id),
-        )
-        for ptw in ptws:
-            upw = UserProgramWorkout.objects.create(
-                user_program=user_program,
-                source_workout=ptw.workout,
-                position=ptw.position,
-                name=ptw.workout.name,
-                category=ptw.workout.category,
-            )
-            wes = sorted(
-                ptw.workout.workout_exercises.all(),
-                key=lambda item: (item.position, item.id),
-            )
-            for we in wes:
-                UserProgramExercise.objects.create(
-                    user_program_workout=upw,
-                    exercise=we.exercise,
-                    position=we.position,
-                    recommended_sets=we.recommended_sets,
-                    recommended_reps=we.recommended_reps,
-                    recommended_load_kg=we.recommended_load_kg,
-                    recommended_duration_min=we.recommended_duration_min,
-                    recommended_distance_km=we.recommended_distance_km,
-                )
-
-        return user_program
+        return ProgramTemplatePrototype(winner).clone(user=user)
 
 
 class ProgramPlanningService:
@@ -249,8 +209,7 @@ class ProgramPlanningService:
         if not program:
             raise NotFound()
 
-        if program.is_archived or program.status == UserProgramStatus.COMPLETED:
-            raise InvalidProgramState()
+        ProgramLifecycle(program).ensure_editable()
 
         if name is not None:
             clean_name = name.strip()
@@ -287,8 +246,7 @@ class ProgramPlanningService:
         if not program:
             raise NotFound()
 
-        if program.is_archived or program.status == UserProgramStatus.COMPLETED:
-            raise InvalidProgramState()
+        ProgramLifecycle(program).ensure_editable()
 
         workout = program.workouts.filter(pk=entry_id).first()
         if not workout:
@@ -410,21 +368,13 @@ class ProgramPlanningService:
         )
         if not program:
             raise NotFound()
-        if program.is_archived or program.status != UserProgramStatus.DRAFT:
-            raise InvalidProgramState()
-
         initial_count = program.scheduled_sessions.exclude(
             status=ScheduledSessionStatus.CANCELLED
         ).count()
-        if initial_count < 1:
-            raise ValidationError(
-                {"non_field_errors": ["Для активації потрібен хоча б один слот."]}
-            )
-
-        program.status = UserProgramStatus.ACTIVE
-        program.activated_at = timezone.now()
-        program.bonus_target_sessions = max(3, initial_count)
-        program.save(update_fields=["status", "activated_at", "bonus_target_sessions"])
+        ProgramLifecycle(program).activate(
+            initial_count=initial_count,
+            now=timezone.now(),
+        )
         return with_program_progress(UserProgram.objects.filter(pk=program.pk)).get()
 
     @classmethod
@@ -446,19 +396,12 @@ class ProgramPlanningService:
         )
         if not program:
             raise NotFound()
-        if program.is_archived:
-            return program
-        if program.status == UserProgramStatus.ACTIVE:
-            raise InvalidProgramState()
-        if (
-            program.status == UserProgramStatus.DRAFT
-            and program.scheduled_sessions.filter(
-                status=ScheduledSessionStatus.PLANNED
-            ).exists()
-        ):
-            raise PlannedSessionsExist()
-        program.is_archived = True
-        program.save(update_fields=["is_archived"])
+        has_planned_sessions = program.scheduled_sessions.filter(
+            status=ScheduledSessionStatus.PLANNED
+        ).exists()
+        ProgramLifecycle(program).archive(
+            has_planned_sessions=has_planned_sessions,
+        )
         return program
 
     @classmethod
@@ -491,10 +434,8 @@ class ProgramPlanningService:
             return cls._load_session(session.pk)
         if session.status == ScheduledSessionStatus.COMPLETED:
             raise InvalidProgramState()
-        if program and (
-            program.is_archived or program.status == UserProgramStatus.COMPLETED
-        ):
-            raise InvalidProgramState()
+        if program:
+            ProgramLifecycle(program).ensure_can_schedule()
 
         cancelled_at = timezone.now()
         session.status = ScheduledSessionStatus.CANCELLED
@@ -537,8 +478,7 @@ class ProgramPlanningService:
             )
             if not program:
                 raise NotFound()
-            if program.is_archived or program.status == UserProgramStatus.COMPLETED:
-                raise InvalidProgramState()
+            ProgramLifecycle(program).ensure_can_schedule()
             program_workout = (
                 UserProgramWorkout.objects.filter(
                     pk=user_program_workout_id, user_program=program
@@ -593,8 +533,7 @@ class ProgramPlanningService:
             )
             if not program:
                 raise NotFound()
-            if program.is_archived or program.status == UserProgramStatus.COMPLETED:
-                raise InvalidProgramState()
+            ProgramLifecycle(program).ensure_can_schedule()
 
         session = (
             ScheduledSession.objects.select_for_update()

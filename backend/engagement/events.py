@@ -25,43 +25,51 @@ class WorkoutCompletedHandler(Protocol):
     def handle(self, event: WorkoutCompleted) -> None: ...
 
 
-class WorkoutCompletedDispatcher:
-    def __init__(self):
-        self.required_handlers: list[WorkoutCompletedHandler] = []
-        self.optional_handlers: list[WorkoutCompletedHandler] = []
+class HandlerDecorator:
+    """Decorator: delegate workout-completed handling to an inner handler."""
 
-    def register(
-        self, handler: WorkoutCompletedHandler, *, required: bool = True
-    ) -> None:
-        handlers = self.required_handlers if required else self.optional_handlers
-        handlers.append(handler)
+    def __init__(self, inner: WorkoutCompletedHandler):
+        self.inner = inner
 
-    def dispatch_required(self, event: WorkoutCompleted) -> None:
-        if not connection.in_atomic_block:
-            raise RuntimeError("Required workout handlers need transaction.atomic().")
-        User = get_user_model()
-        User.objects.select_for_update(no_key=True).only("pk").get(pk=event.user_id)
-        for handler in self.required_handlers:
-            handler.handle(event)
+    def handle(self, event: WorkoutCompleted) -> None:
+        self.inner.handle(event)
 
-    def dispatch_after_commit(self, event: WorkoutCompleted) -> None:
-        for handler in self.optional_handlers:
-            transaction.on_commit(
-                lambda current=handler: self._handle_optional(current, event)
-            )
 
-    def dispatch(self, event: WorkoutCompleted) -> None:
-        self.dispatch_required(event)
-        self.dispatch_after_commit(event)
+class AfterCommitHandler(HandlerDecorator):
+    """Decorator: defer a handler until the surrounding transaction commits."""
 
-    @staticmethod
-    def _handle_optional(
-        handler: WorkoutCompletedHandler, event: WorkoutCompleted
-    ) -> None:
+    def handle(self, event: WorkoutCompleted) -> None:
+        transaction.on_commit(lambda: self.inner.handle(event))
+
+
+class ErrorIsolatingHandler(HandlerDecorator):
+    """Decorator: log handler failures without propagating them."""
+
+    def handle(self, event: WorkoutCompleted) -> None:
         try:
-            handler.handle(event)
+            self.inner.handle(event)
         except Exception:
             logger.exception(
                 "Optional workout-completed handler failed",
                 extra={"session_id": event.session_id},
             )
+
+
+class WorkoutCompletedDispatcher:
+    def __init__(self):
+        self.handlers: list[WorkoutCompletedHandler] = []
+
+    def register(
+        self, handler: WorkoutCompletedHandler, *, required: bool = True
+    ) -> None:
+        if not required:
+            handler = AfterCommitHandler(ErrorIsolatingHandler(handler))
+        self.handlers.append(handler)
+
+    def dispatch(self, event: WorkoutCompleted) -> None:
+        if not connection.in_atomic_block:
+            raise RuntimeError("Required workout handlers need transaction.atomic().")
+        User = get_user_model()
+        User.objects.select_for_update(no_key=True).only("pk").get(pk=event.user_id)
+        for handler in self.handlers:
+            handler.handle(event)

@@ -10,6 +10,11 @@ from engagement.policies import (
     AchievementFacts,
     ChallengeFact,
     ChallengeProgressEvaluator,
+    FirstWorkoutRule,
+    FiveWorkoutsRule,
+    HeavyweightRule,
+    HundredMinutesRule,
+    MarathonerRule,
 )
 
 
@@ -62,6 +67,34 @@ def test_achievement_skips_already_earned():
     assert AchievementCode.FIRST_WORKOUT not in AchievementEvaluator.evaluate(
         facts, {AchievementCode.FIRST_WORKOUT}
     )
+
+
+def test_achievement_chain_result_is_order_independent():
+    facts = AchievementFacts(5, Decimal("100"), Decimal("42.2"), Decimal("100"))
+    forward = FirstWorkoutRule()
+    forward.set_next(FiveWorkoutsRule()).set_next(HundredMinutesRule()).set_next(
+        MarathonerRule()
+    ).set_next(HeavyweightRule())
+    reverse = HeavyweightRule()
+    reverse.set_next(MarathonerRule()).set_next(HundredMinutesRule()).set_next(
+        FiveWorkoutsRule()
+    ).set_next(FirstWorkoutRule())
+    assert forward.handle(facts, set(), set()) == reverse.handle(facts, set(), set())
+
+
+def test_earned_rule_is_skipped_but_chain_continues():
+    facts = AchievementFacts(5, Decimal("1"), Decimal("0"), None)
+    head = FirstWorkoutRule()
+    head.set_next(FiveWorkoutsRule())
+    assert head.handle(facts, {AchievementCode.FIRST_WORKOUT}, set()) == {
+        AchievementCode.FIVE_WORKOUTS
+    }
+
+
+def test_set_next_returns_argument_for_fluent_building():
+    head = FirstWorkoutRule()
+    next_rule = FiveWorkoutsRule()
+    assert head.set_next(next_rule) is next_rule
 
 
 def test_challenge_counts_only_after_join_and_inside_period():

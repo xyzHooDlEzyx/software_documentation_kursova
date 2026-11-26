@@ -1,3 +1,4 @@
 Django==6.0.9
 djangorestframework==3.18.3
 psycopg[binary]==3.3.6
+wagtail==8.1

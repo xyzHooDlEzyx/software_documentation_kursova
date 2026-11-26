@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
@@ -17,15 +18,24 @@ from planning.models import (
     ScheduledSessionStatus,
     UserProgram,
     UserProgramExercise,
-    UserProgramStatus,
 )
-from planning.program_completion import evaluate_program_completion
+from planning.program_completion import (
+    ProgramCompletionEvaluation,
+    evaluate_program_completion,
+)
+from planning.program_states import ProgramLifecycle
 from planning.selectors import program_progress, with_program_progress
 from planning.services import ReminderService
 
+from .builders import CompletedSessionBuilder
 from .errors import DuplicateCompletion, IdempotencyConflict, InvalidCompletionState
-from .models import CompletedSession, ExerciseResult
-from .policies import CalorieSegment, CaloriesEstimator, validate_duration
+from .models import CompletedSession
+from .policies import (
+    CalorieEstimate,
+    CalorieSegment,
+    CaloriesEstimator,
+    validate_duration,
+)
 from .processors import PROCESSORS, ValidatedExerciseResult
 
 
@@ -36,6 +46,8 @@ class CompletionOutcome:
 
 
 class WorkoutCompletionService:
+    """Facade: one entry point for E01 over validation, persistence, and reactions."""
+
     @classmethod
     def complete(
         cls,
@@ -105,9 +117,7 @@ class WorkoutCompletionService:
             return CompletionOutcome(raced, False)
         if slot and CompletedSession.objects.filter(scheduled_session=slot).exists():
             raise DuplicateCompletion()
-        if program and (
-            program.status != UserProgramStatus.ACTIVE or program.is_archived
-        ):
+        if program and not ProgramLifecycle(program).accepts_workouts():
             raise InvalidCompletionState()
         if slot and slot.status != ScheduledSessionStatus.PLANNED:
             if slot.status == ScheduledSessionStatus.COMPLETED:
@@ -128,6 +138,59 @@ class WorkoutCompletionService:
             if slot
             else Workout.objects.get(pk=data["source_workout_id"])
         )
+        weight, estimate = cls._estimate_calories(
+            user=user,
+            profile=profile,
+            completed_at=completed_at,
+            duration=duration,
+            validated_results=validated_results,
+            workout=workout,
+        )
+        fact = (
+            CompletedSessionBuilder(
+                user=user,
+                completed_at=completed_at,
+                duration_min=duration,
+            )
+            .from_source(
+                workout=workout,
+                slot=slot,
+                program=program,
+                performed_name=performed_name,
+                performed_category=performed_category,
+            )
+            .with_weight(weight)
+            .with_calories(estimate)
+            .with_idempotency(key=idempotency_key, fingerprint=fingerprint)
+            .add_results(validated_results)
+            .build()
+        )
+        evaluation = cls._close_slot_and_program(
+            slot=slot,
+            program=program,
+            completed_at=completed_at,
+        )
+        cls._publish(
+            fact=fact,
+            user=user,
+            slot=slot,
+            program=program,
+            completed_at=completed_at,
+            duration=duration,
+            evaluation=evaluation,
+        )
+        return CompletionOutcome(fact, True)
+
+    @staticmethod
+    def _estimate_calories(
+        *,
+        user: Any,
+        profile: Profile,
+        completed_at: datetime,
+        duration: Decimal,
+        validated_results: list[ValidatedExerciseResult],
+        workout: Workout,
+    ) -> tuple[WeightEntry | None, CalorieEstimate]:
         weight = (
             WeightEntry.objects.filter(user=user, measured_at__lte=completed_at)
             .order_by("-measured_at", "-id")
@@ -145,66 +208,35 @@ class WorkoutCompletionService:
             ],
             workout_met_value=workout.met_value,
         )
+        return weight, estimate
 
-        fact = CompletedSession.objects.create(
-            user=user,
-            scheduled_session=slot,
-            source_workout=workout,
-            source_workout_id_snapshot=workout.pk,
-            source_workout_name_snapshot=workout.name,
-            performed_workout_name_snapshot=performed_name,
-            performed_workout_category_snapshot=performed_category,
-            source_program_template_id_snapshot=(
-                program.source_program_template_id if program else None
-            ),
-            source_program_template_name_snapshot=(
-                program.source_program_template_name_snapshot if program else None
-            ),
-            user_program_id_snapshot=program.pk if program else None,
-            user_program_name_snapshot=program.name if program else None,
-            completed_at=completed_at,
-            duration_min=duration,
-            weight_kg_snapshot=weight.weight_kg if weight else None,
-            weight_entry_id_snapshot=weight.pk if weight else None,
-            workout_met_value_snapshot=workout.met_value,
-            workout_met_activity_code_snapshot=workout.met_activity_code,
-            workout_met_reference_version_snapshot=workout.met_reference_version,
-            workout_met_description_snapshot=workout.met_activity_description,
-            estimated_calories=estimate.value,
-            missing_calorie_reason=estimate.reason,
-            idempotency_key=idempotency_key,
-            request_payload_sha256=fingerprint,
-        )
-        for item in validated_results:
-            exercise = item.exercise
-            ExerciseResult.objects.create(
-                completed_session=fact,
-                source_exercise=exercise,
-                source_exercise_id_snapshot=exercise.pk,
-                exercise_name_snapshot=exercise.name,
-                exercise_category_snapshot=exercise.category,
-                position=item.position,
-                actual_sets=item.actual_sets,
-                actual_reps=item.actual_reps,
-                actual_load_kg=item.actual_load_kg,
-                actual_duration_min=item.actual_duration_min,
-                actual_distance_km=item.actual_distance_km,
-                met_value_snapshot=exercise.met_value,
-                met_activity_code_snapshot=exercise.met_activity_code,
-                met_reference_version_snapshot=exercise.met_reference_version,
-                met_activity_description_snapshot=exercise.met_activity_description,
-            )
+    @staticmethod
+    def _close_slot_and_program(
+        *,
+        slot: ScheduledSession | None,
+        program: UserProgram | None,
+        completed_at: datetime,
+    ) -> ProgramCompletionEvaluation | None:
+        if slot is None:
+            return None
+        slot.status = ScheduledSessionStatus.COMPLETED
+        slot.save(update_fields=["status"])
+        ReminderService.close(slot)
+        if program is None:
+            return None
+        return evaluate_program_completion(program, completed_at=completed_at)
 
-        evaluation = None
-        if slot:
-            slot.status = ScheduledSessionStatus.COMPLETED
-            slot.save(update_fields=["status"])
-            ReminderService.close(slot)
-            if program:
-                evaluation = evaluate_program_completion(
-                    program, completed_at=completed_at
-                )
-
+    @staticmethod
+    def _publish(
+        *,
+        fact: CompletedSession,
+        user: Any,
+        slot: ScheduledSession | None,
+        program: UserProgram | None,
+        completed_at: datetime,
+        duration: Decimal,
+        evaluation: ProgramCompletionEvaluation | None,
+    ) -> None:
         event = WorkoutCompleted(
             session_id=fact.pk,
             user_id=user.pk,
@@ -215,7 +247,6 @@ class WorkoutCompletionService:
             program_completed=bool(evaluation and evaluation.bonus_eligible),
         )
         default_workout_completed_dispatcher().dispatch(event)
-        return CompletionOutcome(fact, True)
 
     @staticmethod
     def _resolve_source(*, user: Any, data: dict[str, Any]):
