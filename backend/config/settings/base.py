@@ -45,7 +45,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
+    "config.sessions.PathScopedSessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -143,6 +143,8 @@ SESSION_SAVE_EVERY_REQUEST = False
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = False  # React reads csrftoken for X-CSRFToken.
 SESSION_COOKIE_SAMESITE = "Lax"
+# Separate session for Wagtail admin and Django Admin (see config/sessions.py).
+ADMIN_SESSION_COOKIE_NAME = "admin_sessionid"
 CSRF_COOKIE_SAMESITE = "Lax"
 # "same-origin": no referrer leaves the site (reset tokens stay private), while
 # same-origin POSTs keep a real Origin header. With "no-referrer" Firefox sends

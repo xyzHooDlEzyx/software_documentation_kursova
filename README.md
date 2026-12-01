@@ -94,7 +94,7 @@ npm --prefix frontend run dev
 | Технічна панель Django Admin (лише superuser) | http://localhost:8000/django-admin/ |
 | REST API | http://localhost:5173/api/v1/… (через Vite proxy) |
 
-Vite пересилає `/api/v1/*` на Django `:8000`, тому браузер працює з одним origin `:5173`, а CSRF/session cookie лишаються same-origin. Wagtail admin і Django Admin відкриваються напряму на `:8000`.
+Vite пересилає `/api/v1/*` на Django `:8000`, тому браузер працює з одним origin `:5173`, а CSRF/session cookie лишаються same-origin. Wagtail admin і Django Admin відкриваються напряму на `:8000`. Адмін-частина має окрему cookie сесії (`admin_sessionid`, `config/sessions.py`): браузер не розділяє cookie за портами одного хоста, тож без цього вхід або вихід в адмінці діяв би й на сайт.
 
 ### Відновлення пароля локально
 

@@ -450,3 +450,38 @@ def test_stale_csrf_on_admin_form_reopens_page_but_api_keeps_json_error():
     )
     assert api.status_code == 403
     assert api.json()["error"]["code"] == "csrf_failed"
+
+
+@pytest.mark.django_db
+def test_admin_and_site_sessions_are_separate():
+    administrator = User.objects.create_user("separate@example.test", PASSWORD)
+    administrator.groups.add(Group.objects.get(name="Administrator"))
+
+    # Logging into the admin does not log the account into the React site.
+    admin_client = Client()
+    response = admin_client.post(
+        "/admin/login/", {"username": administrator.email, "password": PASSWORD}
+    )
+    assert response.status_code == 302
+    assert "admin_sessionid" in admin_client.cookies
+    assert admin_client.get("/admin/").status_code == 200
+    assert admin_client.get("/api/v1/me/").status_code == 401
+
+    # Logging into the site does not open the admin.
+    site_client = Client()
+    login = site_client.post(
+        "/api/v1/auth/login/",
+        {"email": administrator.email, "password": PASSWORD},
+        content_type="application/json",
+    )
+    assert login.status_code == 200
+    assert site_client.get("/api/v1/me/").status_code == 200
+    assert site_client.get("/admin/").status_code == 302
+
+    # Logging out of the admin keeps the site session of the same browser.
+    site_client.cookies["admin_sessionid"] = admin_client.cookies[
+        "admin_sessionid"
+    ].value
+    site_client.post("/admin/logout/")
+    assert site_client.get("/api/v1/me/").status_code == 200
+    assert site_client.get("/admin/").status_code == 302
