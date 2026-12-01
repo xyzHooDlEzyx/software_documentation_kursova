@@ -1,6 +1,7 @@
 import secrets
 
-from django.http import JsonResponse
+from django.contrib import messages
+from django.http import HttpResponseRedirect, JsonResponse
 from rest_framework import status
 from rest_framework.exceptions import (
     APIException,
@@ -127,6 +128,16 @@ def exception_handler(exc, context):
 
 
 def csrf_failure(request, reason=""):
+    if not request.path.startswith("/api/"):
+        # HTML forms (Wagtail admin, Django Admin): the page usually kept a token
+        # that was rotated by a login/logout in another tab on the same host.
+        # Reopen the same page with a fresh token instead of showing JSON.
+        messages.error(
+            request,
+            "Форма застаріла (CSRF-токен змінився в іншій вкладці). "
+            "Сторінку оновлено — повторіть дію.",
+        )
+        return HttpResponseRedirect(request.get_full_path())
     return JsonResponse(
         error_body("csrf_failed", "CSRF-перевірка не пройдена."), status=403
     )

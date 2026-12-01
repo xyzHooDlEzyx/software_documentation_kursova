@@ -2,6 +2,7 @@ import pytest
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.models import Group
 from django.db import IntegrityError, transaction
+from django.test import Client
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -429,3 +430,23 @@ def test_wagtail_user_list_hides_superusers_from_administrator(client):
     assert response.status_code != 302 or response.url == "/admin/"
     root.refresh_from_db()
     assert root.is_active
+
+
+@pytest.mark.django_db
+def test_stale_csrf_on_admin_form_reopens_page_but_api_keeps_json_error():
+    client = Client(enforce_csrf_checks=True)
+    response = client.post(
+        "/admin/login/", {"username": "x@example.test", "password": "wrong"}
+    )
+    # A rejected admin form is reopened with a fresh token; nobody is logged in.
+    assert response.status_code == 302
+    assert response.url == "/admin/login/"
+    assert "_auth_user_id" not in client.session
+
+    api = client.post(
+        "/api/v1/auth/login/",
+        {"email": "x@example.test", "password": "wrong"},
+        content_type="application/json",
+    )
+    assert api.status_code == 403
+    assert api.json()["error"]["code"] == "csrf_failed"

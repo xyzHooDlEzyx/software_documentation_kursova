@@ -144,7 +144,10 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = False  # React reads csrftoken for X-CSRFToken.
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
-SECURE_REFERRER_POLICY = "no-referrer"
+# "same-origin": no referrer leaves the site (reset tokens stay private), while
+# same-origin POSTs keep a real Origin header. With "no-referrer" Firefox sends
+# "Origin: null" and Django's CSRF origin check rejects every form/API POST.
+SECURE_REFERRER_POLICY = "same-origin"
 PASSWORD_RESET_TIMEOUT = int(os.getenv("DJANGO_PASSWORD_RESET_TIMEOUT", str(60 * 60)))
 FRONTEND_ORIGIN = os.getenv("DJANGO_FRONTEND_ORIGIN", "http://localhost:5173").rstrip(
     "/"
